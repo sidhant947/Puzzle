@@ -220,9 +220,12 @@ class GameTile extends ConsumerWidget {
                   L10nGameHelpers.getGameTitle(context, game.id),
                   maxLines: 1,
                   style: theme.textTheme.titleLarge?.copyWith(
+                    fontFamily: DesignSystem.fontDisplay,
+                    fontFamilyFallback:
+                        DesignSystem.useSystemFont ? null : const ['IBMPlexSans'],
                     fontWeight: FontWeight.w700,
-                    fontSize: isMobile ? 20.0 : 24.0,
-                    letterSpacing: 0.3,
+                    fontSize: isMobile ? 22.0 : 26.0,
+                    letterSpacing: 0.8,
                     height: 1.1,
                   ),
                 ),

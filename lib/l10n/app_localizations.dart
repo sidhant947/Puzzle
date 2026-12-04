@@ -10658,6 +10658,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exceptional visuospatial working memory manipulation and reverse sequencing!'**
   String get corsiBackwardSpanWinMessage;
+
+  /// No description provided for @dailyWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Workout'**
+  String get dailyWorkout;
 }
 
 class _AppLocalizationsDelegate

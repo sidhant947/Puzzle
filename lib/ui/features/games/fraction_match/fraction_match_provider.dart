@@ -1,14 +1,19 @@
+import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'fraction_match_engine.dart';
 
 part 'fraction_match_provider.g.dart';
 
 class FractionMatchState {
+  static const int totalSeconds = 60;
+
   final int numerator;
   final int denominator;
   final List<String> options;
   final String correctAnswer;
   final int score;
+  final int timeLeft;
+  final bool isTimeUp;
   final bool isGameOver;
   final bool isLoading;
 
@@ -18,6 +23,8 @@ class FractionMatchState {
     this.options = const [],
     this.correctAnswer = '',
     this.score = 0,
+    this.timeLeft = totalSeconds,
+    this.isTimeUp = false,
     this.isGameOver = false,
     this.isLoading = true,
   });
@@ -28,6 +35,8 @@ class FractionMatchState {
     List<String>? options,
     String? correctAnswer,
     int? score,
+    int? timeLeft,
+    bool? isTimeUp,
     bool? isGameOver,
     bool? isLoading,
   }) {
@@ -37,6 +46,8 @@ class FractionMatchState {
       options: options ?? this.options,
       correctAnswer: correctAnswer ?? this.correctAnswer,
       score: score ?? this.score,
+      timeLeft: timeLeft ?? this.timeLeft,
+      isTimeUp: isTimeUp ?? this.isTimeUp,
       isGameOver: isGameOver ?? this.isGameOver,
       isLoading: isLoading ?? this.isLoading,
     );
@@ -46,10 +57,37 @@ class FractionMatchState {
 @riverpod
 class FractionMatchNotifier extends _$FractionMatchNotifier {
   final _engine = FractionMatchEngine();
+  Timer? _timer;
 
   @override
   FractionMatchState build() {
+    ref.onDispose(_stopTimer);
     return FractionMatchState();
+  }
+
+  void _stopTimer() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  void _startTimer() {
+    _stopTimer();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (state.isGameOver) {
+        _stopTimer();
+        return;
+      }
+      if (state.timeLeft <= 1) {
+        _stopTimer();
+        state = state.copyWith(
+          timeLeft: 0,
+          isTimeUp: true,
+          isGameOver: true,
+        );
+      } else {
+        state = state.copyWith(timeLeft: state.timeLeft - 1);
+      }
+    });
   }
 
   void initGame() {
@@ -59,8 +97,10 @@ class FractionMatchNotifier extends _$FractionMatchNotifier {
       denominator: level.denominator,
       options: level.options,
       correctAnswer: level.correctAnswer,
+      timeLeft: FractionMatchState.totalSeconds,
       isLoading: false,
     );
+    _startTimer();
   }
 
   void onOptionTap(String option) {
@@ -77,12 +117,12 @@ class FractionMatchNotifier extends _$FractionMatchNotifier {
         correctAnswer: nextLevel.correctAnswer,
       );
     } else {
+      _stopTimer();
       state = state.copyWith(isGameOver: true);
     }
   }
 
   void resetGame() {
-    state = FractionMatchState(score: 0, isLoading: false);
     initGame();
   }
 }

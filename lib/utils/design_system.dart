@@ -91,7 +91,7 @@ class DesignSystem {
   static const double recommendedTouchTarget = 56.0;
 
   static bool useSystemFont = false;
-  static String? get fontDisplay => useSystemFont ? null : 'IBMPlexSans';
+  static String? get fontDisplay => useSystemFont ? null : 'BebasNeue';
   static String? get fontBody => useSystemFont ? null : 'IBMPlexSans';
 
   static ThemeData get lightTheme => _buildTheme(Brightness.light, useSystemFont: useSystemFont);
@@ -108,7 +108,8 @@ class DesignSystem {
     final Color subInk = isDark ? darkInkSlate : inkSlate;
     final Color outColor = isDark ? darkOutline : outline;
     final Color outVarColor = isDark ? darkOutlineVariant : outlineVariant;
-    final String? displayFont = useSystemFont ? null : 'IBMPlexSans';
+    final String? displayFont = useSystemFont ? null : 'BebasNeue';
+    final List<String>? displayFallback = useSystemFont ? null : const ['IBMPlexSans'];
     final String? bodyFont = useSystemFont ? null : 'IBMPlexSans';
 
     return ThemeData(
@@ -149,6 +150,7 @@ class DesignSystem {
         scrolledUnderElevation: 0,
         titleTextStyle: TextStyle(
           fontFamily: displayFont,
+          fontFamilyFallback: displayFallback,
           color: mainInk,
           fontSize: fontSizeXL,
           fontWeight: FontWeight.w700,
@@ -156,12 +158,12 @@ class DesignSystem {
         ),
       ),
       textTheme: TextTheme(
-        displayLarge: TextStyle(fontFamily: displayFont, fontSize: fontSizeHero, fontWeight: FontWeight.w700, letterSpacing: 1.0, color: mainInk, height: 1.15),
-        displayMedium: TextStyle(fontFamily: displayFont, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.15),
-        displaySmall: TextStyle(fontFamily: displayFont, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.2),
-        headlineLarge: TextStyle(fontFamily: displayFont, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.2),
-        headlineMedium: TextStyle(fontFamily: displayFont, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
-        headlineSmall: TextStyle(fontFamily: displayFont, fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
+        displayLarge: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSizeHero, fontWeight: FontWeight.w700, letterSpacing: 1.0, color: mainInk, height: 1.15),
+        displayMedium: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.15),
+        displaySmall: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.2),
+        headlineLarge: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.2),
+        headlineMedium: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
+        headlineSmall: TextStyle(fontFamily: displayFont, fontFamilyFallback: displayFallback, fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
         titleLarge: TextStyle(fontFamily: bodyFont, fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.2, color: mainInk, height: 1.25),
         titleMedium: TextStyle(fontFamily: bodyFont, fontSize: fontSizeLG, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),
         titleSmall: TextStyle(fontFamily: bodyFont, fontSize: fontSizeMD, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),

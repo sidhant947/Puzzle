@@ -26,15 +26,18 @@ class _FractionMatchScreenState extends ConsumerState<FractionMatchScreen> {
     });
   }
 
-  void _showCompletionDialog() {
+  void _showCompletionDialog(FractionMatchState state) {
     final l10n = AppLocalizations.of(context)!;
+    final isWin = state.isTimeUp && state.score > 0;
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) => GameCompletionDialog(
-        title: l10n.fractionMatchLoseTitle,
-        message: l10n.fractionMatchLoseMessage(ref.read(fractionMatchNotifierProvider).correctAnswer),
-        isVictory: false,
+        title: state.isTimeUp ? l10n.timeUp : l10n.fractionMatchLoseTitle,
+        message: state.isTimeUp
+            ? '${l10n.score.toUpperCase()}: ${state.score}'
+            : l10n.fractionMatchLoseMessage(state.correctAnswer),
+        isVictory: isWin,
         onHome: () {
           Navigator.of(context).pop();
           Navigator.of(context).pop();
@@ -56,13 +59,17 @@ class _FractionMatchScreenState extends ConsumerState<FractionMatchScreen> {
 
     ref.listen(fractionMatchNotifierProvider, (previous, next) async {
       if (next.isGameOver && !(previous?.isGameOver ?? false)) {
-        HapticFeedbackUtil.vibrate();
-        _showCompletionDialog();
+        if (next.isTimeUp && next.score > 0) {
+          HapticFeedbackUtil.heavyImpact();
+          await ref
+              .read(gameStreakNotifierProvider.notifier)
+              .completeGame('fraction_match');
+        } else {
+          HapticFeedbackUtil.vibrate();
+        }
+        if (mounted) _showCompletionDialog(next);
       } else if (next.score > (previous?.score ?? 0)) {
         HapticFeedbackUtil.selectionClick();
-        if (next.score % 5 == 0) {
-          await ref.read(gameStreakNotifierProvider.notifier).completeGame('fraction_match');
-        }
       }
     });
 
@@ -87,12 +94,48 @@ class _FractionMatchScreenState extends ConsumerState<FractionMatchScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   radius: DesignSystem.radiusMD,
                   color: colorScheme.surface,
-                  child: Text(
-                    '${l10n.score.toUpperCase()}: ${state.score}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 160),
+                    transitionBuilder: (child, animation) => ScaleTransition(
+                      scale: animation,
+                      child: child,
                     ),
+                    child: Text(
+                      '${l10n.score.toUpperCase()}: ${state.score}',
+                      key: ValueKey(state.score),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        color: DesignSystem.primary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: DesignSystem.spaceMD),
+                TangibleContainer(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  radius: DesignSystem.radiusMD,
+                  color: colorScheme.surface,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.timer_rounded,
+                        size: 16,
+                        color: state.timeLeft <= 10
+                            ? DesignSystem.error
+                            : colorScheme.onSurface.withValues(alpha: 0.7),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '${state.timeLeft}s',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: state.timeLeft <= 10
+                              ? DesignSystem.error
+                              : colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -101,7 +144,21 @@ class _FractionMatchScreenState extends ConsumerState<FractionMatchScreen> {
           Expanded(
             flex: 2,
             child: Center(
-              child: _buildVisualFraction(context, state.numerator, state.denominator),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                switchInCurve: Curves.easeOutBack,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.9, end: 1.0).animate(animation),
+                    child: child,
+                  ),
+                ),
+                child: KeyedSubtree(
+                  key: ValueKey('${state.numerator}/${state.denominator}_${state.score}'),
+                  child: _buildVisualFraction(context, state.numerator, state.denominator),
+                ),
+              ),
             ),
           ),
           Expanded(

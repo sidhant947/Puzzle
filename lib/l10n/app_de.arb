@@ -2381,7 +2381,7 @@
       }
     }
   },
- "snackbarIncorrectSwapped": "Falsch! Vertauschte Elemente sind grün markiert.",
+  "snackbarIncorrectSwapped": "Falsch! Vertauschte Elemente sind grün markiert.",
   "snackbarIncorrectDestination": "Falsch! Das endgültige Ziel war ({x}, {y}).",
   "@snackbarIncorrectDestination": {
     "placeholders": {
@@ -3117,5 +3117,6 @@
   "corsiBackwardSpanTitle": "Corsi Rückwärts",
   "corsiBackwardSpanSubtitle": "Beobachte ein sequenzielles räumliches Block-Tippmuster und gib es in exakter umgekehrter Reihenfolge wieder.",
   "corsiBackwardSpanWinTitle": "RÜCKWÄRTS-SPANNE-PROFI!",
-  "corsiBackwardSpanWinMessage": "Außergewöhnliche visuell-räumliche Arbeitsgedächtnismanipulation und umgekehrte Sequenzierung!"
+  "corsiBackwardSpanWinMessage": "Außergewöhnliche visuell-räumliche Arbeitsgedächtnismanipulation und umgekehrte Sequenzierung!",
+  "dailyWorkout": "Tägliches Workout"
 }

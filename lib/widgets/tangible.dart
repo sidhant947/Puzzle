@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../utils/design_system.dart';
 
-/// A minimalistic, highly readable card container.
-/// It uses flat, high-contrast borders and perfect accessibility proportions.
 class TangibleContainer extends StatelessWidget {
   final Widget child;
   final Color? color;
@@ -39,10 +37,9 @@ class TangibleContainer extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final resolvedColor = color ?? colorScheme.surface;
 
-    // Check if background color is default to decide border coloring
-    final isDefaultBg = resolvedColor == colorScheme.surface || 
-                        resolvedColor == theme.scaffoldBackgroundColor ||
-                        resolvedColor == Colors.transparent;
+    final isDefaultBg = resolvedColor == colorScheme.surface ||
+        resolvedColor == theme.scaffoldBackgroundColor ||
+        resolvedColor == Colors.transparent;
 
     Widget content = Container(
       width: width,
@@ -54,7 +51,7 @@ class TangibleContainer extends StatelessWidget {
             ? Border.all(
                 color: isDefaultBg
                     ? colorScheme.outline.withValues(alpha: 0.8)
-                    : resolvedColor, // Avoid dirty grey outline on colored boxes
+                    : resolvedColor,
                 width: 1.5,
               )
             : null,
@@ -67,10 +64,10 @@ class TangibleContainer extends StatelessWidget {
       return Semantics(
         button: true,
         label: semanticsLabel,
-        child: GestureDetector(
+        child: _PressScale(
+          pressedScale: 0.98,
           onTap: onTap,
           onLongPress: onLongPress,
-          behavior: HitTestBehavior.opaque,
           child: content,
         ),
       );
@@ -83,9 +80,7 @@ class TangibleContainer extends StatelessWidget {
   }
 }
 
-/// A clean, flat button widget with modern micro-scale animations.
-/// Ensures touch targets meet standard accessibility requirements (>= 48dp).
-class TangibleButton extends StatefulWidget {
+class TangibleButton extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -116,41 +111,38 @@ class TangibleButton extends StatefulWidget {
   });
 
   @override
-  State<TangibleButton> createState() => _TangibleButtonState();
-}
-
-class _TangibleButtonState extends State<TangibleButton> {
-  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
-    // Default to primary color for button if not specified
-    final resolvedColor = widget.color ?? colorScheme.primary;
-    final isEnabled = widget.onTap != null || widget.onLongPress != null;
+    final resolvedColor = color ?? colorScheme.primary;
+    final isEnabled = onTap != null || onLongPress != null;
 
     return Semantics(
       button: true,
-      label: widget.semanticsLabel,
-      child: GestureDetector(
-        onTap: widget.onTap,
-        onLongPress: widget.onLongPress,
-        behavior: HitTestBehavior.opaque,
+      label: semanticsLabel,
+      child: _PressScale(
+        pressedScale: 0.96,
+        onTap: onTap,
+        onLongPress: onLongPress,
         child: RepaintBoundary(
           child: TangibleContainer(
-            color: isEnabled ? resolvedColor : colorScheme.surface.withValues(alpha: 0.5),
-            radius: widget.radius,
-            drawBorder: widget.drawBorder,
-            width: widget.width,
-            height: widget.height,
-            padding: widget.padding ?? const EdgeInsets.symmetric(
-              horizontal: DesignSystem.spaceLG,
-              vertical: DesignSystem.spaceMD,
-            ),
+            color: isEnabled
+                ? resolvedColor
+                : colorScheme.surface.withValues(alpha: 0.5),
+            radius: radius,
+            drawBorder: drawBorder,
+            width: width,
+            height: height,
+            padding: padding ??
+                const EdgeInsets.symmetric(
+                  horizontal: DesignSystem.spaceLG,
+                  vertical: DesignSystem.spaceMD,
+                ),
             child: DefaultTextStyle(
               style: TextStyle(
                 color: isEnabled
-                    ? (resolvedColor == colorScheme.surface || resolvedColor == Colors.transparent
+                    ? (resolvedColor == colorScheme.surface ||
+                            resolvedColor == Colors.transparent
                         ? colorScheme.onSurface
                         : Colors.white)
                     : colorScheme.onSurface.withValues(alpha: 0.3),
@@ -158,10 +150,55 @@ class _TangibleButtonState extends State<TangibleButton> {
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
               ),
-              child: widget.child,
+              child: child,
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _PressScale extends StatefulWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final double pressedScale;
+
+  const _PressScale({
+    required this.child,
+    required this.pressedScale,
+    this.onTap,
+    this.onLongPress,
+  });
+
+  @override
+  State<_PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<_PressScale> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (_pressed == value) return;
+    setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEnabled = widget.onTap != null || widget.onLongPress != null;
+    return GestureDetector(
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      onTapDown: isEnabled ? (_) => _setPressed(true) : null,
+      onTapUp: isEnabled ? (_) => _setPressed(false) : null,
+      onTapCancel: isEnabled ? () => _setPressed(false) : null,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedScale(
+        scale: _pressed ? widget.pressedScale : 1.0,
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOutCubic,
+        child: widget.child,
       ),
     );
   }

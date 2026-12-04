@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/data/game_registry.dart';
@@ -11,7 +10,6 @@ import 'package:puzzle/utils/design_system.dart';
 import 'package:puzzle/utils/haptic_feedback.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:puzzle/utils/navigation_utils.dart';
-import 'package:puzzle/widgets/tangible.dart';
 import 'widgets/category_button.dart';
 import 'widgets/empty_games_state.dart';
 import 'widgets/game_guide_screen.dart';
@@ -28,7 +26,8 @@ class CategoryGamesScreen extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<CategoryGamesScreen> createState() => _CategoryGamesScreenState();
+  ConsumerState<CategoryGamesScreen> createState() =>
+      _CategoryGamesScreenState();
 }
 
 class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
@@ -104,25 +103,31 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
     final streaks = ref.watch(gameStreakNotifierProvider);
-    final isBigScreen = !DesignSystem.isMobile(context);
-    final isDesktop = DesignSystem.isDesktop(context);
-    final favoriteIds = ref.watch(userDataNotifierProvider.select((d) => (d.favoriteGameIds ?? []).toSet()));
-    final hiddenIds = ref.watch(userDataNotifierProvider.select((d) => (d.hiddenGameIds ?? []).toSet()));
+    final favoriteIds = ref.watch(
+        userDataNotifierProvider.select((d) => (d.favoriteGameIds ?? []).toSet()));
+    final hiddenIds = ref.watch(
+        userDataNotifierProvider.select((d) => (d.hiddenGameIds ?? []).toSet()));
     final categoryStyle = getCategoryStyle(widget.initialCategory);
 
     final categoryGames = widget.initialCategory == 'ALL'
         ? allGamesMetadata
-        : allGamesMetadata.where((g) => g.category == widget.initialCategory).toList();
+        : allGamesMetadata
+            .where((g) => g.category == widget.initialCategory)
+            .toList();
 
-    final availableGames = categoryGames.where((g) => !hiddenIds.contains(g.id)).toList();
-    final hiddenInThisCategory = categoryGames.where((g) => hiddenIds.contains(g.id)).toList();
+    final availableGames =
+        categoryGames.where((g) => !hiddenIds.contains(g.id)).toList();
+    final hiddenInThisCategory =
+        categoryGames.where((g) => hiddenIds.contains(g.id)).toList();
 
     final query = _searchQuery.trim().toLowerCase();
     final searchedGames = query.isEmpty
         ? availableGames
         : availableGames.where((g) {
-            final title = L10nGameHelpers.getGameTitle(context, g.id).toLowerCase();
-            final subtitle = L10nGameHelpers.getGameSubtitle(context, g.id).toLowerCase();
+            final title =
+                L10nGameHelpers.getGameTitle(context, g.id).toLowerCase();
+            final subtitle =
+                L10nGameHelpers.getGameSubtitle(context, g.id).toLowerCase();
             return g.id.toLowerCase().contains(query) ||
                 title.contains(query) ||
                 subtitle.contains(query);
@@ -131,16 +136,26 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
     final filteredGames = searchedGames.where((g) {
       if (_filterMode == 'FAVORITES') return favoriteIds.contains(g.id);
       if (_filterMode == 'SOLVED') return streaks[g.id]?.solvedToday ?? false;
-      if (_filterMode == 'UNSOLVED') return !(streaks[g.id]?.solvedToday ?? false);
+      if (_filterMode == 'UNSOLVED') {
+        return !(streaks[g.id]?.solvedToday ?? false);
+      }
       return true;
     }).toList();
 
     final totalInCategory = availableGames.length;
-    final solvedInCategory = availableGames.where((g) => streaks[g.id]?.solvedToday ?? false).length;
+    final solvedInCategory =
+        availableGames.where((g) => streaks[g.id]?.solvedToday ?? false).length;
+    final progress = totalInCategory > 0
+        ? (solvedInCategory / totalInCategory).clamp(0.0, 1.0)
+        : 0.0;
 
-    final unsolvedCount = searchedGames.where((g) => !(streaks[g.id]?.solvedToday ?? false)).length;
-    final solvedCount = searchedGames.where((g) => streaks[g.id]?.solvedToday ?? false).length;
-    final favCount = searchedGames.where((g) => favoriteIds.contains(g.id)).length;
+    final unsolvedCount = searchedGames
+        .where((g) => !(streaks[g.id]?.solvedToday ?? false))
+        .length;
+    final solvedCount =
+        searchedGames.where((g) => streaks[g.id]?.solvedToday ?? false).length;
+    final favCount =
+        searchedGames.where((g) => favoriteIds.contains(g.id)).length;
 
     final screenTitle = widget.initialCategory == 'ALL'
         ? l10n.gamesTitleLabel.toUpperCase()
@@ -152,47 +167,71 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
         backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: true,
-        leading: TangibleButton(
-          color: Colors.transparent,
-          drawBorder: false,
-          padding: const EdgeInsets.all(12),
-          onTap: () => Navigator.of(context).pop(),
-          child: Icon(
+        leading: IconButton(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: colorScheme.onSurface,
             size: 20,
           ),
-        ),
-        title: Text(
-          screenTitle,
-          style: theme.textTheme.displaySmall?.copyWith(letterSpacing: 2.0),
+          onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(
-            DesignSystem.spaceMD,
+            DesignSystem.spaceLG,
             DesignSystem.spaceXS,
-            DesignSystem.spaceMD,
-            DesignSystem.spaceXL,
+            DesignSystem.spaceLG,
+            DesignSystem.space2XL,
           ),
           child: Center(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: isBigScreen ? 1100 : 800),
+              constraints: const BoxConstraints(maxWidth: 720),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildCategoryHero(
-                    context,
-                    theme,
-                    colorScheme,
-                    categoryStyle,
-                    solvedInCategory,
-                    totalInCategory,
+                  Text(
+                    screenTitle,
+                    style: theme.textTheme.displayLarge?.copyWith(
+                      fontSize: 44,
+                      letterSpacing: 2.0,
+                      height: 1.0,
+                    ),
                   ),
-                  const SizedBox(height: DesignSystem.spaceMD),
+                  const SizedBox(height: 6),
+                  Text(
+                    _getCategoryDescription(widget.initialCategory),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.6),
+                    ),
+                  ),
+                  const SizedBox(height: DesignSystem.spaceSM),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '$solvedInCategory / $totalInCategory ${l10n.solvedToday.toUpperCase()}',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurface.withValues(alpha: 0.55),
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 4,
+                      backgroundColor:
+                          categoryStyle.color.withValues(alpha: 0.14),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(categoryStyle.color),
+                    ),
+                  ),
+                  const SizedBox(height: DesignSystem.spaceLG),
                   GameSearchBar(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
@@ -214,188 +253,70 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
                     physics: const BouncingScrollPhysics(),
                     child: Row(
                       children: [
-                        _buildFilterPill('ALL', 'ALL (${searchedGames.length})', categoryStyle.color),
+                        _buildFilterPill(
+                            'ALL', 'ALL (${searchedGames.length})', categoryStyle.color),
                         const SizedBox(width: DesignSystem.spaceXS),
-                        _buildFilterPill('UNSOLVED', 'UNSOLVED ($unsolvedCount)', categoryStyle.color),
+                        _buildFilterPill(
+                            'UNSOLVED', 'UNSOLVED ($unsolvedCount)', categoryStyle.color),
                         const SizedBox(width: DesignSystem.spaceXS),
-                        _buildFilterPill('SOLVED', 'SOLVED ($solvedCount)', categoryStyle.color),
+                        _buildFilterPill(
+                            'SOLVED', 'SOLVED ($solvedCount)', categoryStyle.color),
                         const SizedBox(width: DesignSystem.spaceXS),
-                        _buildFilterPill('FAVORITES', 'FAVORITES ($favCount)', categoryStyle.color),
+                        _buildFilterPill(
+                            'FAVORITES', 'FAVORITES ($favCount)', categoryStyle.color),
                       ],
                     ),
                   ),
                   const SizedBox(height: DesignSystem.spaceMD),
                   if (filteredGames.isEmpty)
                     const Padding(
-                      padding: EdgeInsets.symmetric(vertical: DesignSystem.space2XL),
+                      padding:
+                          EdgeInsets.symmetric(vertical: DesignSystem.space2XL),
                       child: EmptyGamesState(),
                     )
                   else
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: isDesktop ? 3 : (isBigScreen ? 2 : 1),
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
-                        mainAxisExtent: isBigScreen ? 146 : 140,
-                      ),
-                      itemCount: filteredGames.length,
-                      itemBuilder: (context, index) {
-                        final game = filteredGames[index];
-                        final isSolved = streaks[game.id]?.solvedToday ?? false;
-                        final streak = streaks[game.id]?.currentStreak ?? 0;
-                        final isFav = favoriteIds.contains(game.id);
-
-                        return _CategoryGameCard(
-                          game: game,
-                          isSolvedToday: isSolved,
-                          streakCount: streak,
-                          isFavorite: isFav,
-                        );
-                      },
-                    ),
-                  if (hiddenInThisCategory.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: DesignSystem.spaceMD),
-                      child: TangibleButton(
-                        color: theme.colorScheme.surface,
-                        onTap: () => _showHiddenGamesSheet(context, l10n, hiddenInThisCategory),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.visibility_off_rounded,
-                              size: 18,
-                              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                            ),
-                            const SizedBox(width: DesignSystem.spaceSM),
-                            Text(
-                              l10n.showHiddenGames(hiddenInThisCategory.length),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
+                    for (int i = 0; i < filteredGames.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: colorScheme.outline.withValues(alpha: 0.35),
                         ),
+                      _CategoryGameRow(
+                        game: filteredGames[i],
+                        isSolvedToday:
+                            streaks[filteredGames[i].id]?.solvedToday ?? false,
+                        streakCount:
+                            streaks[filteredGames[i].id]?.currentStreak ?? 0,
+                        isFavorite: favoriteIds.contains(filteredGames[i].id),
+                      ),
+                    ],
+                  if (hiddenInThisCategory.isNotEmpty) ...[
+                    const SizedBox(height: DesignSystem.spaceLG),
+                    Center(
+                      child: TextButton.icon(
+                        icon: Icon(
+                          Icons.visibility_off_rounded,
+                          size: 16,
+                          color: colorScheme.onSurface.withValues(alpha: 0.55),
+                        ),
+                        label: Text(
+                          l10n.showHiddenGames(hiddenInThisCategory.length),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurface.withValues(alpha: 0.6),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        onPressed: () => _showHiddenGamesSheet(
+                            context, l10n, hiddenInThisCategory),
                       ),
                     ),
+                  ],
                 ],
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildCategoryHero(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-    CategoryStyle style,
-    int solved,
-    int total,
-  ) {
-    final progress = total > 0 ? (solved / total).clamp(0.0, 1.0) : 0.0;
-    final desc = _getCategoryDescription(widget.initialCategory);
-    final l10n = AppLocalizations.of(context)!;
-    final title = widget.initialCategory == 'ALL'
-        ? l10n.gamesTitleLabel.toUpperCase()
-        : _getCategoryDisplayName(l10n, widget.initialCategory).toUpperCase();
-
-    return Container(
-      padding: const EdgeInsets.all(DesignSystem.spaceMD),
-      decoration: BoxDecoration(
-        color: style.color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(DesignSystem.radiusLG),
-        border: Border.all(
-          color: style.color.withValues(alpha: 0.2),
-          width: 1.0,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: style.color.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-                ),
-                child: Icon(
-                  style.icon,
-                  color: style.color,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: DesignSystem.spaceMD),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontFamily: DesignSystem.fontDisplay,
-                        fontSize: DesignSystem.fontSize2XL,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    Text(
-                      desc,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.7),
-                        fontSize: 11.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: DesignSystem.spaceMD),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.solvedToday.toUpperCase(),
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0.8,
-                  color: style.color,
-                ),
-              ),
-              Text(
-                '$solved / $total',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: colorScheme.onSurface.withValues(alpha: 0.8),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 5),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 4,
-              backgroundColor: style.color.withValues(alpha: 0.15),
-              valueColor: AlwaysStoppedAnimation<Color>(style.color),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -411,25 +332,27 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
       },
       borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: isSelected
-              ? accentColor.withValues(alpha: 0.2)
-              : colorScheme.surface,
+              ? accentColor.withValues(alpha: 0.14)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
           border: Border.all(
             color: isSelected
-                ? accentColor
-                : colorScheme.outline.withValues(alpha: 0.15),
+                ? accentColor.withValues(alpha: 0.5)
+                : colorScheme.outline.withValues(alpha: 0.3),
             width: 1.0,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: isSelected ? FontWeight.w900 : FontWeight.w600,
-            color: isSelected ? accentColor : colorScheme.onSurface.withValues(alpha: 0.7),
+            fontSize: 11,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            color: isSelected
+                ? accentColor
+                : colorScheme.onSurface.withValues(alpha: 0.65),
             letterSpacing: 0.4,
           ),
         ),
@@ -437,14 +360,16 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
     );
   }
 
-  void _showHiddenGamesSheet(BuildContext context, AppLocalizations l10n, List<GameMetadata> hiddenGames) {
+  void _showHiddenGamesSheet(BuildContext context, AppLocalizations l10n,
+      List<GameMetadata> hiddenGames) {
     final theme = Theme.of(context);
 
     showModalBottomSheet(
       context: context,
       backgroundColor: theme.scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(DesignSystem.radiusLG)),
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(DesignSystem.radiusLG)),
       ),
       builder: (sheetContext) {
         return SafeArea(
@@ -480,7 +405,9 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
                         icon: const Icon(Icons.visibility_rounded, size: 18),
                         label: Text(l10n.unhideGame),
                         onPressed: () {
-                          ref.read(userDataNotifierProvider.notifier).toggleHideGame(game.id);
+                          ref
+                              .read(userDataNotifierProvider.notifier)
+                              .toggleHideGame(game.id);
                           Navigator.pop(sheetContext);
                         },
                       ),
@@ -496,18 +423,126 @@ class _CategoryGamesScreenState extends ConsumerState<CategoryGamesScreen> {
   }
 }
 
-class _CategoryGameCard extends ConsumerWidget {
+enum _RowAction { favorite, hide, guide }
+
+class _CategoryGameRow extends ConsumerWidget {
   final GameMetadata game;
   final bool isSolvedToday;
   final int streakCount;
   final bool isFavorite;
 
-  const _CategoryGameCard({
+  const _CategoryGameRow({
     required this.game,
     required this.isSolvedToday,
     required this.streakCount,
     required this.isFavorite,
   });
+
+  void _launchGame(BuildContext context, WidgetRef ref) {
+    HapticFeedbackUtil.lightImpact();
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ref.read(gameSessionNotifierProvider.notifier).setSession(
+          gameId: game.id,
+          category: game.category,
+          query: '',
+        );
+    Navigator.push(
+      context,
+      CustomPageRoute(page: game.builder(context)),
+    );
+  }
+
+  void _handleAction(BuildContext context, WidgetRef ref, _RowAction action) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (action) {
+      case _RowAction.favorite:
+        HapticFeedbackUtil.mediumImpact();
+        ref.read(userDataNotifierProvider.notifier).toggleFavorite(game.id);
+        break;
+      case _RowAction.hide:
+        HapticFeedbackUtil.mediumImpact();
+        ref.read(userDataNotifierProvider.notifier).toggleHideGame(game.id);
+        ScaffoldMessenger.of(context).clearSnackBars();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l10n.gameHidden),
+            action: SnackBarAction(
+              label: l10n.undo,
+              onPressed: () {
+                ref
+                    .read(userDataNotifierProvider.notifier)
+                    .toggleHideGame(game.id);
+              },
+            ),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+        break;
+      case _RowAction.guide:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => GameGuideScreen(
+              gameId: game.id,
+              gameColor: game.color,
+            ),
+          ),
+        );
+        break;
+    }
+  }
+
+  void _showActionsSheet(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    HapticFeedbackUtil.mediumImpact();
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: theme.scaffoldBackgroundColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(DesignSystem.radiusLG)),
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(
+                isFavorite ? Icons.star_border_rounded : Icons.star_rounded,
+                color: DesignSystem.accentAmber,
+              ),
+              title: Text(l10n.favoriteGame),
+              onTap: () {
+                Navigator.pop(sheetCtx);
+                _handleAction(context, ref, _RowAction.favorite);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.info_outline_rounded),
+              title: Text(l10n.howToPlay),
+              onTap: () {
+                Navigator.pop(sheetCtx);
+                _handleAction(context, ref, _RowAction.guide);
+              },
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.visibility_off_rounded,
+                color: DesignSystem.error,
+              ),
+              title: Text(l10n.hideGame),
+              onTap: () {
+                Navigator.pop(sheetCtx);
+                _handleAction(context, ref, _RowAction.hide);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -517,256 +552,138 @@ class _CategoryGameCard extends ConsumerWidget {
     final gameTitle = L10nGameHelpers.getGameTitle(context, game.id);
     final gameSubtitle = L10nGameHelpers.getGameSubtitle(context, game.id);
 
-    return Slidable(
-      key: ValueKey(game.id),
-      startActionPane: ActionPane(
-        motion: const BehindMotion(),
-        extentRatio: 0.18,
-        children: [
-          SlidableAction(
-            onPressed: (_) {
-              HapticFeedbackUtil.mediumImpact();
-              ref.read(userDataNotifierProvider.notifier).toggleHideGame(game.id);
-              ScaffoldMessenger.of(context).clearSnackBars();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  behavior: SnackBarBehavior.floating,
-                  content: Text(l10n.gameHidden),
-                  action: SnackBarAction(
-                    label: l10n.undo,
-                    onPressed: () {
-                      ref.read(userDataNotifierProvider.notifier).toggleHideGame(game.id);
-                    },
-                  ),
-                  duration: const Duration(seconds: 3),
-                ),
-              );
-            },
-            backgroundColor: Colors.transparent,
-            foregroundColor: DesignSystem.error,
-            icon: Icons.visibility_off_rounded,
-          ),
-        ],
-      ),
-      endActionPane: ActionPane(
-        motion: const BehindMotion(),
-        extentRatio: 0.18,
-        children: [
-          SlidableAction(
-            onPressed: (_) {
-              HapticFeedbackUtil.mediumImpact();
-              ref.read(userDataNotifierProvider.notifier).toggleFavorite(game.id);
-            },
-            backgroundColor: Colors.transparent,
-            foregroundColor: DesignSystem.accentAmber,
-            icon: isFavorite ? Icons.star_border_rounded : Icons.star_rounded,
-          ),
-        ],
-      ),
-      child: TangibleContainer(
-        color: colorScheme.surface,
-        padding: EdgeInsets.zero,
-        onTap: () {
-          HapticFeedbackUtil.lightImpact();
-          ScaffoldMessenger.of(context).clearSnackBars();
-          ref.read(gameSessionNotifierProvider.notifier).setSession(
-            gameId: game.id,
-            category: game.category,
-            query: '',
-          );
-          Navigator.push(
-            context,
-            CustomPageRoute(page: game.builder(context)),
-          );
-        },
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-          child: Stack(
-            children: [
-              Positioned(
-                right: -25,
-                bottom: -25,
-                child: Container(
-                  width: 140,
-                  height: 140,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        game.color.withValues(alpha: 0.12),
-                        game.color.withValues(alpha: 0.0),
-                      ],
+    return InkWell(
+      onTap: () => _launchGame(context, ref),
+      onLongPress: () => _showActionsSheet(context, ref),
+      borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
+        child: Row(
+          children: [
+            Icon(
+              game.icon,
+              size: 22,
+              color: game.color,
+            ),
+            const SizedBox(width: DesignSystem.spaceMD),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    gameTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontFamily: DesignSystem.fontDisplay,
+                      fontFamilyFallback: DesignSystem.useSystemFont
+                          ? null
+                          : const ['IBMPlexSans'],
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                      height: 1.15,
                     ),
                   ),
-                ),
-              ),
-              Positioned(
-                right: -15,
-                bottom: -20,
-                child: Transform.rotate(
-                  angle: -0.15,
-                  child: IgnorePointer(
-                    child: Icon(
-                      game.icon,
-                      size: 130,
-                      color: game.color.withValues(alpha: 0.06),
+                  const SizedBox(height: 2),
+                  Text(
+                    gameSubtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.55),
+                      fontSize: 12.0,
+                      height: 1.35,
                     ),
                   ),
+                ],
+              ),
+            ),
+            const SizedBox(width: DesignSystem.spaceSM),
+            if (streakCount > 0) ...[
+              const Icon(
+                Icons.local_fire_department_rounded,
+                size: 14,
+                color: DesignSystem.accentAmber,
+              ),
+              const SizedBox(width: 2),
+              Text(
+                '$streakCount',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: DesignSystem.accentAmber,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-                          decoration: BoxDecoration(
-                            color: game.color.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(5.0),
-                            border: Border.all(
-                              color: game.color.withValues(alpha: 0.25),
-                              width: 1.0,
-                            ),
-                          ),
-                          child: Text(
-                            game.category.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w800,
-                              color: game.color,
-                              letterSpacing: 0.6,
-                            ),
-                          ),
-                        ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (streakCount > 0)
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: DesignSystem.accentAmber.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(5.0),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.local_fire_department_rounded,
-                                      size: 12,
-                                      color: DesignSystem.accentAmber,
-                                    ),
-                                    const SizedBox(width: 2),
-                                    Text(
-                                      '$streakCount',
-                                      style: const TextStyle(
-                                        fontSize: 10.0,
-                                        fontWeight: FontWeight.w900,
-                                        color: DesignSystem.accentAmber,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            if (isFavorite) ...[
-                              if (streakCount > 0) const SizedBox(width: 6),
-                              const Icon(
-                                Icons.star_rounded,
-                                color: DesignSystem.accentAmber,
-                                size: 17,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                gameTitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontSize: 17.0,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.2,
-                                  height: 1.15,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                gameSubtitle,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colorScheme.onSurface.withValues(alpha: 0.65),
-                                  fontSize: 12.0,
-                                  height: 1.3,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: isSolvedToday
-                                    ? DesignSystem.success.withValues(alpha: 0.15)
-                                    : game.color.withValues(alpha: 0.12),
-                              ),
-                              child: Icon(
-                                isSolvedToday ? Icons.check_rounded : Icons.play_arrow_rounded,
-                                color: isSolvedToday ? DesignSystem.success : game.color,
-                                size: 18,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            IconButton(
-                              icon: Icon(
-                                Icons.info_outline_rounded,
-                                color: colorScheme.onSurface.withValues(alpha: 0.4),
-                                size: 18,
-                              ),
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                              onPressed: () {
-                                HapticFeedbackUtil.lightImpact();
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => GameGuideScreen(
-                                      gameId: game.id,
-                                      gameColor: game.color,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              const SizedBox(width: 8),
             ],
-          ),
+            if (isFavorite) ...[
+              const Icon(
+                Icons.star_rounded,
+                size: 16,
+                color: DesignSystem.accentAmber,
+              ),
+              const SizedBox(width: 8),
+            ],
+            if (isSolvedToday) ...[
+              const Icon(
+                Icons.check_circle_rounded,
+                size: 18,
+                color: DesignSystem.success,
+              ),
+              const SizedBox(width: 4),
+            ],
+            PopupMenuButton<_RowAction>(
+              tooltip: '',
+              icon: Icon(
+                Icons.more_vert_rounded,
+                size: 18,
+                color: colorScheme.onSurface.withValues(alpha: 0.4),
+              ),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              onSelected: (action) => _handleAction(context, ref, action),
+              itemBuilder: (ctx) => [
+                PopupMenuItem(
+                  value: _RowAction.favorite,
+                  child: Row(
+                    children: [
+                      Icon(
+                        isFavorite
+                            ? Icons.star_border_rounded
+                            : Icons.star_rounded,
+                        size: 18,
+                        color: DesignSystem.accentAmber,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(l10n.favoriteGame),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: _RowAction.guide,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.info_outline_rounded, size: 18),
+                      const SizedBox(width: 10),
+                      Text(l10n.howToPlay),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: _RowAction.hide,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.visibility_off_rounded,
+                        size: 18,
+                        color: DesignSystem.error,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(l10n.hideGame),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

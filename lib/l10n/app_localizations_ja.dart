@@ -5761,4 +5761,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get corsiBackwardSpanWinMessage =>
       'Exceptional visuospatial working memory manipulation and reverse sequencing!';
+
+  @override
+  String get dailyWorkout => '毎日のトレーニング';
 }

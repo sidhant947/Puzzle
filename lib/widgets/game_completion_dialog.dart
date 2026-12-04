@@ -115,8 +115,19 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 380),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.0, end: 1.0),
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutBack,
+        builder: (context, t, child) => Opacity(
+          opacity: t.clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: 0.9 + 0.1 * t,
+            child: child,
+          ),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
         child: TangibleContainer(
           radius: DesignSystem.radiusLG,
           padding: const EdgeInsets.all(DesignSystem.spaceLG),
@@ -459,6 +470,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
             ],
           ),
         ),
+      ),
       ),
     );
 

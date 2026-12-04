@@ -6138,4 +6138,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get corsiBackwardSpanWinMessage =>
       'Außergewöhnliche visuell-räumliche Arbeitsgedächtnismanipulation und umgekehrte Sequenzierung!';
+
+  @override
+  String get dailyWorkout => 'Tägliches Workout';
 }
