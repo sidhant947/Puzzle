@@ -19,6 +19,7 @@ class Game2048Screen extends ConsumerStatefulWidget {
 
 class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
   bool _hapticEnabled = true;
+  Offset _dragDelta = Offset.zero;
 
   @override
   Widget build(BuildContext context) {
@@ -51,13 +52,17 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
       ],
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onPanEnd: (details) {
-          final dx = details.velocity.pixelsPerSecond.dx;
-          final dy = details.velocity.pixelsPerSecond.dy;
+        onPanStart: (_) => _dragDelta = Offset.zero,
+        onPanUpdate: (details) => _dragDelta += details.delta,
+        onPanCancel: () => _dragDelta = Offset.zero,
+        onPanEnd: (_) {
+          final dx = _dragDelta.dx;
+          final dy = _dragDelta.dy;
+          _dragDelta = Offset.zero;
           final absDx = dx.abs();
           final absDy = dy.abs();
 
-          if (absDx < 50 && absDy < 50) return;
+          if (absDx < 20 && absDy < 20) return;
 
           if (_hapticEnabled) HapticFeedbackUtil.gameInteraction();
 

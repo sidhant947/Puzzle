@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'dart:math' as math;
 import '../../../utils/design_system.dart';
+import '../../../utils/haptic_feedback.dart';
 import '../../../widgets/tangible.dart';
 import '../../../data/game_registry.dart';
 import '../../../providers/user_providers.dart';
@@ -33,11 +34,30 @@ class GameScaffold extends ConsumerStatefulWidget {
   ConsumerState<GameScaffold> createState() => _GameScaffoldState();
 }
 
-class _GameScaffoldState extends ConsumerState<GameScaffold> {
+class _GameScaffoldState extends ConsumerState<GameScaffold> with SingleTickerProviderStateMixin {
   bool _wakelockActive = false;
+  late final AnimationController _shakeController;
+
+  @override
+  void initState() {
+    super.initState();
+    _shakeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 260),
+    );
+    HapticFeedbackUtil.errorTick.addListener(_onError);
+  }
+
+  void _onError() {
+    if (mounted) {
+      _shakeController.forward(from: 0.0);
+    }
+  }
 
   @override
   void dispose() {
+    HapticFeedbackUtil.errorTick.removeListener(_onError);
+    _shakeController.dispose();
     if (_wakelockActive) {
       WakelockPlus.disable();
     }
@@ -82,7 +102,17 @@ class _GameScaffoldState extends ConsumerState<GameScaffold> {
             child: Column(
               children: [
                 _buildAppBar(context),
-                Expanded(child: widget.body),
+                Expanded(
+                  child: AnimatedBuilder(
+                    animation: _shakeController,
+                    builder: (context, child) {
+                      final t = _shakeController.value;
+                      final dx = t == 0.0 ? 0.0 : math.sin(t * math.pi * 6) * (1.0 - t) * 8.0;
+                      return Transform.translate(offset: Offset(dx, 0), child: child);
+                    },
+                    child: widget.body,
+                  ),
+                ),
               ],
             ),
           ),

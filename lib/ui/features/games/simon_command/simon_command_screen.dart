@@ -70,17 +70,20 @@ class _SimonCommandScreenState extends ConsumerState<SimonCommandScreen> {
   }
 
   void _onButtonTapped(int buttonType) {
-    // buttonType: 0 (Indigo), 1 (Berry)
+    if (_correctAnswers >= targetScore || _timeLeft == 0) return;
+
     final isCorrect = buttonType == _shapeColor;
 
-    if (isCorrect) {
-      HapticFeedbackUtil.success();
-      _correctAnswers++;
-      _score += 10;
-    } else {
-      HapticFeedbackUtil.error();
-      _score = max(0, _score - 5);
-    }
+    setState(() {
+      if (isCorrect) {
+        HapticFeedbackUtil.success();
+        _correctAnswers++;
+        _score += 10;
+      } else {
+        HapticFeedbackUtil.error();
+        _score = max(0, _score - 5);
+      }
+    });
 
     if (_correctAnswers >= targetScore) {
       _timer?.cancel();

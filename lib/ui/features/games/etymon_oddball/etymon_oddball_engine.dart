@@ -11,7 +11,6 @@ class EtymonOddballEngine {
     OddballTask(words: ['SPECTATOR', 'SPECTRUM', 'INSPECT', 'SPECIAL'], oddball: 'SPECIAL', description: 'SPECIAL does not share the Latin "specere" (look) root.'), // Debatable, but for the game...
     OddballTask(words: ['PHOTOGRAPHY', 'PHOTON', 'PHOTOSYNTHESIS', 'PHRASE'], oddball: 'PHRASE', description: 'PHRASE does not share the Greek "phos" (light) root.'),
     OddballTask(words: ['GEOLOGY', 'GEOGRAPHY', 'GEOMETRY', 'GENTLE'], oddball: 'GENTLE', description: 'GENTLE does not share the Greek "geo" (earth) root.'),
-    OddballTask(words: ['AQUARIUM', 'AQUATIC', 'AQUEDUCT', 'AQUIFER'], oddball: 'AQUIFER', description: 'Wait, AQUIFER has aqua. Let\'s try: AQUARIUM, AQUATIC, AQUEDUCT, EQUATOR'),
     OddballTask(words: ['AQUARIUM', 'AQUATIC', 'AQUEDUCT', 'EQUATOR'], oddball: 'EQUATOR', description: 'EQUATOR does not share the Latin "aqua" (water) root.'),
   ];
 

@@ -14,6 +14,7 @@ import 'package:puzzle/widgets/tangible.dart';
 import 'category_games_screen.dart';
 import 'widgets/category_button.dart';
 import 'widgets/daily_workout_section.dart';
+import 'widgets/favorites_section.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -151,6 +152,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: DesignSystem.spaceLG),
                   const DailyWorkoutSection(),
+                  const FavoritesSection(),
                   const SizedBox(height: DesignSystem.spaceXL),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

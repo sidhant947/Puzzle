@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Centralized haptic feedback utility for consistent haptic patterns across the app
 class HapticFeedbackUtil {
   static int _lastHapticTime = 0;
-  static const int _throttleMs = 30; // Min time between haptics
+  static const int _throttleMs = 30;
+  static final ValueNotifier<int> errorTick = ValueNotifier<int>(0);
 
   static bool _shouldThrottle() {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -53,21 +55,27 @@ class HapticFeedbackUtil {
 
   /// Success pattern for completing puzzles
   static void success() {
-    // Double light impact for success
-    lightImpact();
-    Future.delayed(const Duration(milliseconds: 50), () => lightImpact());
+    if (!_shouldThrottle()) {
+      HapticFeedback.lightImpact();
+      Future.delayed(
+          const Duration(milliseconds: 50), () => HapticFeedback.lightImpact());
+    }
   }
 
-  /// Error pattern for mistakes
   static void error() {
-    // Single heavy impact for errors
-    heavyImpact();
+    if (!_shouldThrottle()) {
+      HapticFeedback.heavyImpact();
+    }
+    errorTick.value++;
   }
 
-  /// Victory pattern for game completion
   static void victory() {
-    heavyImpact();
-    Future.delayed(const Duration(milliseconds: 100), () => mediumImpact());
-    Future.delayed(const Duration(milliseconds: 200), () => lightImpact());
+    if (!_shouldThrottle()) {
+      HapticFeedback.heavyImpact();
+      Future.delayed(const Duration(milliseconds: 100),
+          () => HapticFeedback.mediumImpact());
+      Future.delayed(const Duration(milliseconds: 200),
+          () => HapticFeedback.lightImpact());
+    }
   }
 }

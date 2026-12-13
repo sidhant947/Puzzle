@@ -108,7 +108,7 @@ class _DailyWorkoutSectionState extends ConsumerState<DailyWorkoutSection> {
                   thickness: 1,
                   color: colorScheme.outline.withValues(alpha: 0.35),
                 ),
-              _WorkoutGameRow(
+              HomeGameRow(
                 game: workoutGames[i],
                 isSolvedToday:
                     streaks[workoutGames[i].id]?.solvedToday ?? false,
@@ -121,11 +121,12 @@ class _DailyWorkoutSectionState extends ConsumerState<DailyWorkoutSection> {
   }
 }
 
-class _WorkoutGameRow extends ConsumerWidget {
+class HomeGameRow extends ConsumerWidget {
   final GameMetadata game;
   final bool isSolvedToday;
 
-  const _WorkoutGameRow({
+  const HomeGameRow({
+    super.key,
     required this.game,
     required this.isSolvedToday,
   });

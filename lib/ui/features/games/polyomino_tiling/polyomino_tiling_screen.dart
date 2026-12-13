@@ -72,12 +72,14 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
   }
 
   void _placePieceOnBoard(int startR, int startC) {
-    if (_selectedPieceId == null || _isCompleted) return;
+    if (_selectedPieceId == null || _isCompleted || _selectedCoords.isEmpty) return;
 
-    // Check fit
+    final anchor = _selectedCoords.reduce((a, b) =>
+        (a[0] < b[0] || (a[0] == b[0] && a[1] < b[1])) ? a : b);
+
     for (final pt in _selectedCoords) {
-      final r = startR + pt[0];
-      final c = startC + pt[1];
+      final r = startR + pt[0] - anchor[0];
+      final c = startC + pt[1] - anchor[1];
       if (r < 0 || r >= _puzzle.rows || c < 0 || c >= _puzzle.cols) {
         HapticFeedbackUtil.error();
         return;
@@ -91,8 +93,8 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
     HapticFeedbackUtil.selectionClick();
     setState(() {
       for (final pt in _selectedCoords) {
-        final r = startR + pt[0];
-        final c = startC + pt[1];
+        final r = startR + pt[0] - anchor[0];
+        final c = startC + pt[1] - anchor[1];
         _board[r][c] = _selectedPieceId;
       }
       _placedPieceIds.add(_selectedPieceId!);

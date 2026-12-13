@@ -27,13 +27,16 @@ class _EtymonOddballScreenState extends ConsumerState<EtymonOddballScreen> {
   void _showCompletionDialog() {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.read(etymonOddballNotifierProvider);
-    ref.read(gameStreakNotifierProvider.notifier).completeGame('etymon_oddball');
+    if (state.isGameWon) {
+      ref.read(gameStreakNotifierProvider.notifier).completeGame('etymon_oddball');
+    }
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) => GameCompletionDialog(
         title: state.isGameWon ? l10n.wellDone.toUpperCase() : l10n.gameOver.toUpperCase(),
         message: state.description,
+        isVictory: state.isGameWon,
         onPlayAgain: () {
           ref.read(etymonOddballNotifierProvider.notifier).initGame();
           Navigator.pop(context);
