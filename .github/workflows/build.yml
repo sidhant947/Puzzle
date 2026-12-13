@@ -70,10 +70,13 @@ jobs:
 
   build-windows:
     name: Build Windows
-    runs-on: windows-2022
+    runs-on: windows-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Install unzip
+        run: choco install unzip -y
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
