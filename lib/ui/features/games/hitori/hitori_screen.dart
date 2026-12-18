@@ -126,17 +126,27 @@ class _HitoriScreenState extends ConsumerState<HitoriScreen> {
   Widget _buildCell(HitoriState state, HitoriNotifier notifier, int r, int c, double size) {
     final colorScheme = Theme.of(context).colorScheme;
     final val = state.grid[r][c];
-    final isShaded = state.shaded[r][c];
+    final mark = state.marks[r][c];
+
+    final Color background;
+    switch (mark) {
+      case HitoriMark.shaded:
+        background = colorScheme.onSurface;
+      case HitoriMark.keep:
+        background = colorScheme.surface;
+      case HitoriMark.unknown:
+        background = colorScheme.surfaceContainerHighest;
+    }
 
     return GestureDetector(
-      onTap: () => notifier.toggleShade(r, c),
+      onTap: () => notifier.cycleMark(r, c),
       child: Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: isShaded ? colorScheme.onSurface : colorScheme.surface,
+          color: background,
           border: Border.all(
-            color: colorScheme.outline.withValues(alpha: 0.3), 
+            color: colorScheme.outline.withValues(alpha: 0.3),
             width: 0.5,
           ),
         ),
@@ -144,7 +154,9 @@ class _HitoriScreenState extends ConsumerState<HitoriScreen> {
           child: Text(
             val.toString(),
             style: TextStyle(
-              color: isShaded ? colorScheme.surface : colorScheme.onSurface,
+              color: mark == HitoriMark.shaded
+                  ? colorScheme.surface
+                  : colorScheme.onSurface,
               fontWeight: FontWeight.bold,
               fontSize: 20,
             ),
