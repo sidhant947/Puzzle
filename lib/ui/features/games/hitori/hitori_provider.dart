@@ -4,28 +4,33 @@ import 'hitori_engine.dart';
 
 part 'hitori_provider.g.dart';
 
+/// Visual marking of a cell while solving.
+/// [unknown] (grey) is the default, [keep] (white) marks a cell to keep,
+/// and [shaded] (black) marks a cell to shade.
+enum HitoriMark { unknown, keep, shaded }
+
 class HitoriState {
   final IList<IList<int>> grid;
-  final IList<IList<bool>> shaded;
+  final IList<IList<HitoriMark>> marks;
   final bool isVictory;
   final bool isLoading;
 
   HitoriState({
     required this.grid,
-    required this.shaded,
+    required this.marks,
     this.isVictory = false,
     this.isLoading = true,
   });
 
   HitoriState copyWith({
     IList<IList<int>>? grid,
-    IList<IList<bool>>? shaded,
+    IList<IList<HitoriMark>>? marks,
     bool? isVictory,
     bool? isLoading,
   }) {
     return HitoriState(
       grid: grid ?? this.grid,
-      shaded: shaded ?? this.shaded,
+      marks: marks ?? this.marks,
       isVictory: isVictory ?? this.isVictory,
       isLoading: isLoading ?? this.isLoading,
     );
@@ -40,7 +45,7 @@ class HitoriNotifier extends _$HitoriNotifier {
   HitoriState build() {
     return HitoriState(
       grid: <IList<int>>[].lock,
-      shaded: <IList<bool>>[].lock,
+      marks: <IList<HitoriMark>>[].lock,
     );
   }
 
@@ -48,25 +53,33 @@ class HitoriNotifier extends _$HitoriNotifier {
     final level = _engine.generateLevel();
     final grid = level['grid'] as List<List<int>>;
     final size = grid.length;
-    
+
     state = HitoriState(
       grid: grid.map((r) => r.lock).toIList(),
-      shaded: List.generate(size, (_) => List.filled(size, false).lock).toIList(),
+      marks: List.generate(
+        size,
+        (_) => List.filled(size, HitoriMark.unknown).lock,
+      ).toIList(),
       isLoading: false,
     );
   }
 
-  void toggleShade(int r, int c) {
+  void cycleMark(int r, int c) {
     if (state.isVictory) return;
 
-    final shaded = state.shaded.map((row) => row.toList()).toList();
-    shaded[r][c] = !shaded[r][c];
+    final marks = state.marks.map((row) => row.toList()).toList();
+    final current = marks[r][c];
+    marks[r][c] = HitoriMark.values[(current.index + 1) % HitoriMark.values.length];
 
     final grid = state.grid.map((row) => row.toList()).toList();
+    // Grey cells count as unshaded until the player marks them as shaded.
+    final shaded = marks
+        .map((row) => row.map((m) => m == HitoriMark.shaded).toList())
+        .toList();
     final isVictory = HitoriEngine.checkVictoryWrapper({'grid': grid, 'shaded': shaded});
-    
+
     state = state.copyWith(
-      shaded: shaded.map((row) => row.lock).toIList(),
+      marks: marks.map((row) => row.lock).toIList(),
       isVictory: isVictory,
     );
   }
