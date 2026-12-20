@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'akari_engine.dart';
-
-part 'akari_provider.g.dart';
-
 class AkariState {
   final IList<IList<int>> grid; // -2: white, -1: wall, 0-4: numbered wall
   final IList<IList<bool>> bulbs;
@@ -35,9 +32,9 @@ class AkariState {
     );
   }
 }
+final akariNotifierProvider = NotifierProvider.autoDispose<AkariNotifier, AkariState>(AkariNotifier.new);
 
-@riverpod
-class AkariNotifier extends _$AkariNotifier {
+class AkariNotifier extends AutoDisposeNotifier<AkariState> {
   final _engine = AkariEngine();
 
   @override

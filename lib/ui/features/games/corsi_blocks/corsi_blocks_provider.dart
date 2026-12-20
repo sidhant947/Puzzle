@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'corsi_blocks_engine.dart';
-
-part 'corsi_blocks_provider.g.dart';
-
 enum CorsiPhase { showing, inputting, result }
 
 class CorsiBlocksState {
@@ -57,9 +54,9 @@ class CorsiBlocksState {
     );
   }
 }
+final corsiBlocksNotifierProvider = NotifierProvider.autoDispose<CorsiBlocksNotifier, CorsiBlocksState>(CorsiBlocksNotifier.new);
 
-@riverpod
-class CorsiBlocksNotifier extends _$CorsiBlocksNotifier {
+class CorsiBlocksNotifier extends AutoDisposeNotifier<CorsiBlocksState> {
   final _engine = CorsiBlocksEngine();
   Timer? _gameTimer;
   Timer? _displayTimer;

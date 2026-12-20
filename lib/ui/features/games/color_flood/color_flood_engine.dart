@@ -12,10 +12,11 @@ class ColorFloodEngine {
     Color(0xFFEAB308), // Yellow
   ];
 
-  List<List<int>> generateGrid(int size) {
+  List<List<int>> generateGrid(int size, {Random? random}) {
+    final rng = random ?? _random;
     return List.generate(
       size,
-      (_) => List.generate(size, (_) => _random.nextInt(colors.length)),
+      (_) => List.generate(size, (_) => rng.nextInt(colors.length)),
     );
   }
 

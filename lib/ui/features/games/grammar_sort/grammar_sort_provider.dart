@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'grammar_sort_engine.dart';
-
-part 'grammar_sort_provider.g.dart';
-
 class GrammarSortState {
   final GrammarWord? currentWord;
   final int score;
@@ -38,9 +35,9 @@ class GrammarSortState {
     );
   }
 }
+final grammarSortNotifierProvider = NotifierProvider.autoDispose<GrammarSortNotifier, GrammarSortState>(GrammarSortNotifier.new);
 
-@riverpod
-class GrammarSortNotifier extends _$GrammarSortNotifier {
+class GrammarSortNotifier extends AutoDisposeNotifier<GrammarSortState> {
   final _engine = GrammarSortEngine();
   Timer? _timer;
 

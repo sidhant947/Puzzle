@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'magic_squares_engine.dart';
-
-part 'magic_squares_provider.g.dart';
-
 class MagicSquaresState {
   final List<List<int?>> grid;
   final List<List<bool>> fixed;
@@ -50,9 +47,9 @@ class MagicSquaresState {
     );
   }
 }
+final magicSquaresNotifierProvider = NotifierProvider.autoDispose<MagicSquaresNotifier, MagicSquaresState>(MagicSquaresNotifier.new);
 
-@riverpod
-class MagicSquaresNotifier extends _$MagicSquaresNotifier {
+class MagicSquaresNotifier extends AutoDisposeNotifier<MagicSquaresState> {
   final _engine = MagicSquaresEngine();
 
   @override

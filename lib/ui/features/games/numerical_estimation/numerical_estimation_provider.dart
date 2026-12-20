@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/providers/user_providers.dart';
 import 'numerical_estimation_engine.dart';
-
-part 'numerical_estimation_provider.g.dart';
-
 class NumericalEstimationState {
   final NumericalEstimationPuzzle? currentPuzzle;
   final int score;
@@ -52,9 +49,9 @@ class NumericalEstimationState {
     );
   }
 }
+final numericalEstimationNotifierProvider = NotifierProvider.autoDispose<NumericalEstimationNotifier, NumericalEstimationState>(NumericalEstimationNotifier.new);
 
-@riverpod
-class NumericalEstimationNotifier extends _$NumericalEstimationNotifier {
+class NumericalEstimationNotifier extends AutoDisposeNotifier<NumericalEstimationState> {
   final _engine = NumericalEstimationEngine();
   Timer? _timer;
 

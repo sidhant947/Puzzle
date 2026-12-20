@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'running_memory_span_provider.g.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum RunningSpanPhase { instruction, showingStream, recalling, result }
 
 class RunningMemorySpanState {
@@ -66,9 +63,9 @@ class RunningMemorySpanState {
     );
   }
 }
+final runningMemorySpanNotifierProvider = NotifierProvider.autoDispose<RunningMemorySpanNotifier, RunningMemorySpanState>(RunningMemorySpanNotifier.new);
 
-@riverpod
-class RunningMemorySpanNotifier extends _$RunningMemorySpanNotifier {
+class RunningMemorySpanNotifier extends AutoDisposeNotifier<RunningMemorySpanState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _streamTimer;

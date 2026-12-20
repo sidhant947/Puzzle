@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'object_shuffle_engine.dart';
-
-part 'object_shuffle_provider.g.dart';
-
 enum ObjectShufflePhase { showing, shuffling, waiting, result }
 
 class ObjectShuffleState {
@@ -57,9 +54,9 @@ class ObjectShuffleState {
     );
   }
 }
+final objectShuffleNotifierProvider = NotifierProvider.autoDispose<ObjectShuffleNotifier, ObjectShuffleState>(ObjectShuffleNotifier.new);
 
-@riverpod
-class ObjectShuffleNotifier extends _$ObjectShuffleNotifier {
+class ObjectShuffleNotifier extends AutoDisposeNotifier<ObjectShuffleState> {
   final _engine = ObjectShuffleEngine();
   Timer? _shuffleTimer;
 

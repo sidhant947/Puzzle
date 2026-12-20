@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'einstein_riddle_engine.dart';
-
-part 'einstein_riddle_provider.g.dart';
-
 class EinsteinRiddleState {
   final List<String> categories;
   final Map<String, List<String>> options;
@@ -42,9 +39,9 @@ class EinsteinRiddleState {
     );
   }
 }
+final einsteinRiddleNotifierProvider = NotifierProvider.autoDispose<EinsteinRiddleNotifier, EinsteinRiddleState>(EinsteinRiddleNotifier.new);
 
-@riverpod
-class EinsteinRiddleNotifier extends _$EinsteinRiddleNotifier {
+class EinsteinRiddleNotifier extends AutoDisposeNotifier<EinsteinRiddleState> {
   final _engine = EinsteinRiddleEngine();
 
   @override

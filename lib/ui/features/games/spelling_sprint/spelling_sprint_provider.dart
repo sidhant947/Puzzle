@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'spelling_sprint_engine.dart';
-
-part 'spelling_sprint_provider.g.dart';
-
 class SpellingSprintState {
   final String targetWord;
   final String currentSpelling;
@@ -42,9 +39,9 @@ class SpellingSprintState {
     );
   }
 }
+final spellingSprintNotifierProvider = NotifierProvider.autoDispose<SpellingSprintNotifier, SpellingSprintState>(SpellingSprintNotifier.new);
 
-@riverpod
-class SpellingSprintNotifier extends _$SpellingSprintNotifier {
+class SpellingSprintNotifier extends AutoDisposeNotifier<SpellingSprintState> {
   final _engine = SpellingSprintEngine();
 
   @override

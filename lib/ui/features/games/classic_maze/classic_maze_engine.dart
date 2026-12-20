@@ -19,7 +19,8 @@ class ClassicMazeLevel {
 }
 
 class ClassicMazeEngine {
-  final Random _random = Random();
+  final Random _random;
+  ClassicMazeEngine({Random? random}) : _random = random ?? Random();
 
   ClassicMazeLevel generateLevel(int size) {
     // Ensure size is odd to have clean corridors and walls

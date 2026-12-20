@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'word_scramble_engine.dart';
-
-part 'word_scramble_provider.g.dart';
-
 class WordScrambleState {
   final String targetWord;
   final String scrambledWord;
@@ -42,9 +39,9 @@ class WordScrambleState {
     );
   }
 }
+final wordScrambleNotifierProvider = NotifierProvider.autoDispose<WordScrambleNotifier, WordScrambleState>(WordScrambleNotifier.new);
 
-@riverpod
-class WordScrambleNotifier extends _$WordScrambleNotifier {
+class WordScrambleNotifier extends AutoDisposeNotifier<WordScrambleState> {
   final _engine = WordScrambleEngine();
   List<String> _wordList = [];
 

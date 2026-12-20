@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'silent_letter_search_engine.dart';
-
-part 'silent_letter_search_provider.g.dart';
-
 class SilentLetterSearchState {
   final String word;
   final List<int> silentIndices;
@@ -38,9 +35,9 @@ class SilentLetterSearchState {
     );
   }
 }
+final silentLetterSearchNotifierProvider = NotifierProvider.autoDispose<SilentLetterSearchNotifier, SilentLetterSearchState>(SilentLetterSearchNotifier.new);
 
-@riverpod
-class SilentLetterSearchNotifier extends _$SilentLetterSearchNotifier {
+class SilentLetterSearchNotifier extends AutoDisposeNotifier<SilentLetterSearchState> {
   final _engine = SilentLetterSearchEngine();
 
   @override

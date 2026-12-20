@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'lighthouses_engine.dart';
-
-part 'lighthouses_provider.g.dart';
-
 class LighthousesState {
   final IList<IList<int?>> clues;
   final IList<IList<bool>> ships;
@@ -31,9 +28,9 @@ class LighthousesState {
     );
   }
 }
+final lighthousesNotifierProvider = NotifierProvider.autoDispose<LighthousesNotifier, LighthousesState>(LighthousesNotifier.new);
 
-@riverpod
-class LighthousesNotifier extends _$LighthousesNotifier {
+class LighthousesNotifier extends AutoDisposeNotifier<LighthousesState> {
   final _engine = LighthousesEngine();
 
   @override

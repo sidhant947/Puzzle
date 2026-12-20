@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'category_fluency_engine.dart';
-
-part 'category_fluency_provider.g.dart';
-
 class CategoryFluencyState {
   final Category? currentCategory;
   final List<String> enteredWords;
@@ -39,9 +36,9 @@ class CategoryFluencyState {
     );
   }
 }
+final categoryFluencyNotifierProvider = NotifierProvider.autoDispose<CategoryFluencyNotifier, CategoryFluencyState>(CategoryFluencyNotifier.new);
 
-@riverpod
-class CategoryFluencyNotifier extends _$CategoryFluencyNotifier {
+class CategoryFluencyNotifier extends AutoDisposeNotifier<CategoryFluencyState> {
   final _engine = CategoryFluencyEngine();
   Timer? _timer;
 

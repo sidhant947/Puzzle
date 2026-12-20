@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'spatial_conflict_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'spatial_conflict_provider.g.dart';
-
 class SpatialConflictState {
   final List<ConflictTrial> trials;
   final int currentTrialIndex;
@@ -44,9 +41,9 @@ class SpatialConflictState {
     );
   }
 }
+final spatialConflictNotifierProvider = NotifierProvider.autoDispose<SpatialConflictNotifier, SpatialConflictState>(SpatialConflictNotifier.new);
 
-@riverpod
-class SpatialConflictNotifier extends _$SpatialConflictNotifier {
+class SpatialConflictNotifier extends AutoDisposeNotifier<SpatialConflictState> {
   final SpatialConflictEngine _engine = SpatialConflictEngine();
 
   @override

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'pipes_engine.dart';
-
-part 'pipes_provider.g.dart';
-
 class PipesState {
   final PipesLevel level;
   final List<List<Point>> paths;
@@ -30,9 +27,9 @@ class PipesState {
     );
   }
 }
+final pipesNotifierProvider = NotifierProvider.autoDispose<PipesNotifier, PipesState>(PipesNotifier.new);
 
-@riverpod
-class PipesNotifier extends _$PipesNotifier {
+class PipesNotifier extends AutoDisposeNotifier<PipesState> {
   final _engine = PipesEngine();
 
   @override

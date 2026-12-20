@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sdmt_engine.dart';
-
-part 'sdmt_provider.g.dart';
-
 class SdmtState {
   final Map<IconData, int> symbolKey;
   final IconData currentSymbol;
@@ -40,9 +37,9 @@ class SdmtState {
     );
   }
 }
+final sdmtNotifierProvider = NotifierProvider.autoDispose<SdmtNotifier, SdmtState>(SdmtNotifier.new);
 
-@riverpod
-class SdmtNotifier extends _$SdmtNotifier {
+class SdmtNotifier extends AutoDisposeNotifier<SdmtState> {
   final _engine = SDMTEngine();
   Timer? _timer;
 

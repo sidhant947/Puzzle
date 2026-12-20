@@ -11,7 +11,8 @@ class BinaryPuzzleBoard {
 }
 
 class BinaryPuzzleEngine {
-  final Random _random = Random();
+  final Random _random;
+  BinaryPuzzleEngine({Random? random}) : _random = random ?? Random();
 
   BinaryPuzzleBoard generateBoard({int size = 6}) {
     List<List<int>> solution = _generateFullGrid(size);

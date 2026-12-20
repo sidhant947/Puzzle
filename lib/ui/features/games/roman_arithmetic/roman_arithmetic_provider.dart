@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'roman_arithmetic_engine.dart';
-
-part 'roman_arithmetic_provider.g.dart';
-
 enum RomanStatus { ready, playing, gameOver }
 
 class RomanArithmeticState {
@@ -42,9 +39,9 @@ class RomanArithmeticState {
     );
   }
 }
+final romanArithmeticNotifierProvider = NotifierProvider.autoDispose<RomanArithmeticNotifier, RomanArithmeticState>(RomanArithmeticNotifier.new);
 
-@riverpod
-class RomanArithmeticNotifier extends _$RomanArithmeticNotifier {
+class RomanArithmeticNotifier extends AutoDisposeNotifier<RomanArithmeticState> {
   final _engine = RomanArithmeticEngine();
   Timer? _timer;
 

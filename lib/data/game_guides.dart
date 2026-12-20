@@ -218,14 +218,14 @@ const Map<String, GameGuide> gameGuides = {
     title: "Hitori",
     category: "LOGIC",
     objective: "Shade duplicate numbers in the grid such that no row or column contains repeats among unshaded cells, black cells don't touch orthogonally, and unshaded cells remain connected.",
-    controls: "Tap a cell once to shade (black), tap twice to circle (safe).",
+    controls: "Tap a cell once to mark safe (white), twice to shade (black), three times to clear (grey).",
     walkthrough: [
       "Step 1: Locate rows and columns with duplicate numbers.",
       "Step 2: Shade duplicates so only one instance remains visible.",
-      "Step 3: Ensure shaded cells are never orthogonally adjacent.",
+      "Step 3: Ensure shaded cells are never orthogonally adjacent and all unshaded cells stay connected.",
     ],
     strategies: [
-      "If a cell is shaded black, all four orthogonal neighbors must be unshaded (circle them).",
+      "If a cell is shaded black, all four orthogonal neighbors must be unshaded (mark them white).",
       "Between two identical numbers with one cell in between, the middle cell must be unshaded.",
     ],
   ),

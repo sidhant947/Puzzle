@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'verbal_analogies_engine.dart';
-
-part 'verbal_analogies_provider.g.dart';
-
 class VerbalAnalogiesState {
   final Analogy? currentAnalogy;
   final int score;
@@ -42,9 +39,9 @@ class VerbalAnalogiesState {
     );
   }
 }
+final verbalAnalogiesNotifierProvider = NotifierProvider.autoDispose<VerbalAnalogiesNotifier, VerbalAnalogiesState>(VerbalAnalogiesNotifier.new);
 
-@riverpod
-class VerbalAnalogiesNotifier extends _$VerbalAnalogiesNotifier {
+class VerbalAnalogiesNotifier extends AutoDisposeNotifier<VerbalAnalogiesState> {
   final _engine = VerbalAnalogiesEngine();
 
   @override

@@ -1,7 +1,8 @@
 import 'dart:math';
 
 class MagicSquaresEngine {
-  final Random _random = Random();
+  final Random _random;
+  MagicSquaresEngine({Random? random}) : _random = random ?? Random();
 
   /// Generates a 3x3 magic square.
   /// The most common one uses numbers 1-9 and sum 15.

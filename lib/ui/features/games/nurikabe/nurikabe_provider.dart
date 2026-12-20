@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'nurikabe_engine.dart';
-
-part 'nurikabe_provider.g.dart';
-
 class NurikabeState {
   final IList<IList<int>> grid;
   final IList<IList<int>> initialGrid;
@@ -35,9 +32,9 @@ class NurikabeState {
     );
   }
 }
+final nurikabeNotifierProvider = NotifierProvider.autoDispose<NurikabeNotifier, NurikabeState>(NurikabeNotifier.new);
 
-@riverpod
-class NurikabeNotifier extends _$NurikabeNotifier {
+class NurikabeNotifier extends AutoDisposeNotifier<NurikabeState> {
   final _engine = NurikabeEngine();
 
   @override

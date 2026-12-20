@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'typing_speed_engine.dart';
-
-part 'typing_speed_provider.g.dart';
-
 class TypingSpeedState {
   final String targetPhrase;
   final String currentInput;
@@ -43,9 +40,9 @@ class TypingSpeedState {
     );
   }
 }
+final typingSpeedNotifierProvider = NotifierProvider.autoDispose<TypingSpeedNotifier, TypingSpeedState>(TypingSpeedNotifier.new);
 
-@riverpod
-class TypingSpeedNotifier extends _$TypingSpeedNotifier {
+class TypingSpeedNotifier extends AutoDisposeNotifier<TypingSpeedState> {
   final _engine = TypingSpeedEngine();
   Timer? _timer;
   int _startTime = 0;

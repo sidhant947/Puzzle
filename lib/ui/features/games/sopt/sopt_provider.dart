@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'sopt_provider.g.dart';
-
 class SoptItem {
   final int id;
   final IconData icon;
@@ -57,9 +54,9 @@ class SoptState {
     );
   }
 }
+final soptNotifierProvider = NotifierProvider.autoDispose<SoptNotifier, SoptState>(SoptNotifier.new);
 
-@riverpod
-class SoptNotifier extends _$SoptNotifier {
+class SoptNotifier extends AutoDisposeNotifier<SoptState> {
   final Random _random = Random();
   Timer? _gameTimer;
 

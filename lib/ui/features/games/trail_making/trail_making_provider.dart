@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'trail_making_engine.dart';
-
-part 'trail_making_provider.g.dart';
-
 class TrailMakingState {
   final List<TMTPoint> points;
   final int nextIndex;
@@ -39,9 +36,9 @@ class TrailMakingState {
     );
   }
 }
+final trailMakingNotifierProvider = NotifierProvider.autoDispose<TrailMakingNotifier, TrailMakingState>(TrailMakingNotifier.new);
 
-@riverpod
-class TrailMakingNotifier extends _$TrailMakingNotifier {
+class TrailMakingNotifier extends AutoDisposeNotifier<TrailMakingState> {
   final _engine = TMTEngine();
   Timer? _timer;
 

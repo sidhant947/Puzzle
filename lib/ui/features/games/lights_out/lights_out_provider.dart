@@ -1,11 +1,13 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'lights_out_engine.dart';
 import '../../../../providers/user_providers.dart';
 
-part 'lights_out_provider.g.dart';
+final lightsOutNotifierProvider =
+    NotifierProvider.autoDispose<LightsOutNotifier, List<List<bool>>>(
+  LightsOutNotifier.new,
+);
 
-@riverpod
-class LightsOutNotifier extends _$LightsOutNotifier {
+class LightsOutNotifier extends AutoDisposeNotifier<List<List<bool>>> {
   final LightsOutEngine _engine = LightsOutEngine();
 
   @override

@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'temporal_order_engine.dart';
-
-part 'temporal_order_provider.g.dart';
-
 enum TemporalOrderStatus {
   showingSequence,
   questioning,
@@ -60,9 +57,9 @@ class TemporalOrderState {
     );
   }
 }
+final temporalOrderNotifierProvider = NotifierProvider.autoDispose<TemporalOrderNotifier, TemporalOrderState>(TemporalOrderNotifier.new);
 
-@riverpod
-class TemporalOrderNotifier extends _$TemporalOrderNotifier {
+class TemporalOrderNotifier extends AutoDisposeNotifier<TemporalOrderState> {
   final _engine = TemporalOrderEngine();
   Timer? _playbackTimer;
   Timer? _transitionTimer;

@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'odd_rotation_engine.dart';
-
-part 'odd_rotation_provider.g.dart';
-
 class OddRotationState {
   final IconData shape;
   final List<RotationOption> options;
@@ -43,9 +40,9 @@ class OddRotationState {
     );
   }
 }
+final oddRotationNotifierProvider = NotifierProvider.autoDispose<OddRotationNotifier, OddRotationState>(OddRotationNotifier.new);
 
-@riverpod
-class OddRotationNotifier extends _$OddRotationNotifier {
+class OddRotationNotifier extends AutoDisposeNotifier<OddRotationState> {
   final _engine = OddRotationEngine();
 
   @override

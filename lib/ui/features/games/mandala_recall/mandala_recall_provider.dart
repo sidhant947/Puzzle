@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'mandala_recall_provider.g.dart';
-
 enum MandalaPhase { memorize, repaint, result }
 
 class MandalaRecallState {
@@ -56,9 +53,9 @@ class MandalaRecallState {
     );
   }
 }
+final mandalaRecallNotifierProvider = NotifierProvider.autoDispose<MandalaRecallNotifier, MandalaRecallState>(MandalaRecallNotifier.new);
 
-@riverpod
-class MandalaRecallNotifier extends _$MandalaRecallNotifier {
+class MandalaRecallNotifier extends AutoDisposeNotifier<MandalaRecallState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'stop_signal_engine.dart';
-
-part 'stop_signal_provider.g.dart';
-
 class StopSignalState {
   final StopSignalTrial? currentTrial;
   final bool isStopVisible;
@@ -39,9 +36,9 @@ class StopSignalState {
     );
   }
 }
+final stopSignalNotifierProvider = NotifierProvider.autoDispose<StopSignalNotifier, StopSignalState>(StopSignalNotifier.new);
 
-@riverpod
-class StopSignalNotifier extends _$StopSignalNotifier {
+class StopSignalNotifier extends AutoDisposeNotifier<StopSignalState> {
   final _engine = StopSignalEngine();
   Timer? _gameTimer;
   Timer? _trialTimer;

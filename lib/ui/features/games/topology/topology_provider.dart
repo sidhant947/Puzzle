@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'topology_engine.dart';
-
-part 'topology_provider.g.dart';
-
 class TopologyState {
   final TopologyLevel? currentLevel;
   final int score;
@@ -35,9 +32,9 @@ class TopologyState {
     );
   }
 }
+final topologyNotifierProvider = NotifierProvider.autoDispose<TopologyNotifier, TopologyState>(TopologyNotifier.new);
 
-@riverpod
-class TopologyNotifier extends _$TopologyNotifier {
+class TopologyNotifier extends AutoDisposeNotifier<TopologyState> {
   final _engine = TopologyEngine();
 
   @override

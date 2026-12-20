@@ -1,11 +1,8 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'word_search_engine.dart';
 import 'package:flutter/services.dart';
-
-part 'word_search_provider.g.dart';
-
 class WordSearchState {
   final WordSearchBoard? board;
   final List<Point<int>> selection;
@@ -33,9 +30,9 @@ class WordSearchState {
     );
   }
 }
+final wordSearchNotifierProvider = NotifierProvider.autoDispose<WordSearchNotifier, WordSearchState>(WordSearchNotifier.new);
 
-@riverpod
-class WordSearchNotifier extends _$WordSearchNotifier {
+class WordSearchNotifier extends AutoDisposeNotifier<WordSearchState> {
   @override
   WordSearchState build() {
     return WordSearchState();

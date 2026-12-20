@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'path_recall_engine.dart';
-
-part 'path_recall_provider.g.dart';
-
 enum PathRecallPhase { playback, input, result }
 
 class PathRecallState {
@@ -49,9 +46,9 @@ class PathRecallState {
     );
   }
 }
+final pathRecallNotifierProvider = NotifierProvider.autoDispose<PathRecallNotifier, PathRecallState>(PathRecallNotifier.new);
 
-@riverpod
-class PathRecallNotifier extends _$PathRecallNotifier {
+class PathRecallNotifier extends AutoDisposeNotifier<PathRecallState> {
   final _engine = PathRecallEngine();
   Timer? _playbackTimer;
   static const int _targetLength = 10;

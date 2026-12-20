@@ -21,8 +21,8 @@ class TentsAndTreesEngine {
     return generatePuzzle(5);
   }
 
-  TentsLevel generatePuzzle(int size) {
-    final rand = Random();
+  TentsLevel generatePuzzle(int size, {Random? random}) {
+    final rand = random ?? Random();
     int overallAttempts = 0;
     while (overallAttempts < 100) {
       overallAttempts++;

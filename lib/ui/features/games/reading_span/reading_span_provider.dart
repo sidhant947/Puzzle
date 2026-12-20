@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'reading_span_provider.g.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum ReadingSpanPhase { showingSentence, showingLetter, recalling, result }
 
 class ReadingSpanSentence {
@@ -72,9 +69,9 @@ class ReadingSpanState {
     );
   }
 }
+final readingSpanNotifierProvider = NotifierProvider.autoDispose<ReadingSpanNotifier, ReadingSpanState>(ReadingSpanNotifier.new);
 
-@riverpod
-class ReadingSpanNotifier extends _$ReadingSpanNotifier {
+class ReadingSpanNotifier extends AutoDisposeNotifier<ReadingSpanState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

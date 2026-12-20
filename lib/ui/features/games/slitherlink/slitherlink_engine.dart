@@ -15,7 +15,8 @@ class SlitherlinkLevel {
 }
 
 class SlitherlinkEngine {
-  final Random _random = Random();
+  final Random _random;
+  SlitherlinkEngine({Random? random}) : _random = random ?? Random();
 
   SlitherlinkLevel generateLevel({int size = 3}) {
     while (true) {

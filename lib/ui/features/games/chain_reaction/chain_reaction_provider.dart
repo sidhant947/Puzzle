@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'chain_reaction_engine.dart';
-
-part 'chain_reaction_provider.g.dart';
-
 class ChainReactionState {
   final ChainReactionPuzzle? puzzle;
   final List<String> chain;
@@ -39,9 +36,9 @@ class ChainReactionState {
     );
   }
 }
+final chainReactionNotifierProvider = NotifierProvider.autoDispose<ChainReactionNotifier, ChainReactionState>(ChainReactionNotifier.new);
 
-@riverpod
-class ChainReactionNotifier extends _$ChainReactionNotifier {
+class ChainReactionNotifier extends AutoDisposeNotifier<ChainReactionState> {
   final _engine = ChainReactionEngine();
   Timer? _timer;
 

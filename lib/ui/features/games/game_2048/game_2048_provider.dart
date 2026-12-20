@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'game_2048_engine.dart';
-
-part 'game_2048_provider.g.dart';
-
 class Game2048State {
   final List<Tile> tiles;
   final int score;
@@ -30,9 +27,9 @@ class Game2048State {
     );
   }
 }
+final game2048NotifierProvider = NotifierProvider.autoDispose<Game2048Notifier, Game2048State>(Game2048Notifier.new);
 
-@riverpod
-class Game2048Notifier extends _$Game2048Notifier {
+class Game2048Notifier extends AutoDisposeNotifier<Game2048State> {
   final _engine = Game2048Engine();
 
   @override

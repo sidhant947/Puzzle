@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'counting_sheep_engine.dart';
-
-part 'counting_sheep_provider.g.dart';
-
 enum CountingSheepStatus { idle, playing, answering, success, failure }
 
 class CountingSheepState {
@@ -37,9 +34,9 @@ class CountingSheepState {
     );
   }
 }
+final countingSheepNotifierProvider = NotifierProvider.autoDispose<CountingSheepNotifier, CountingSheepState>(CountingSheepNotifier.new);
 
-@riverpod
-class CountingSheepNotifier extends _$CountingSheepNotifier {
+class CountingSheepNotifier extends AutoDisposeNotifier<CountingSheepState> {
   final _engine = CountingSheepEngine();
   Timer? _gameTimer;
 

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'compass_maze_engine.dart';
-
-part 'compass_maze_provider.g.dart';
-
 class CompassMazeState {
   final List<List<int>> grid;
   final int playerR;
@@ -50,9 +47,9 @@ class CompassMazeState {
     );
   }
 }
+final compassMazeNotifierProvider = NotifierProvider.autoDispose<CompassMazeNotifier, CompassMazeState>(CompassMazeNotifier.new);
 
-@riverpod
-class CompassMazeNotifier extends _$CompassMazeNotifier {
+class CompassMazeNotifier extends AutoDisposeNotifier<CompassMazeState> {
   final _engine = CompassMazeEngine();
 
   @override

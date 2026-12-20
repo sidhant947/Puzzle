@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'stroop_test_engine.dart';
-
-part 'stroop_test_provider.g.dart';
-
 class StroopTestState {
   final StroopItem currentItem;
   final List<String> allColorNames;
@@ -44,9 +41,9 @@ class StroopTestState {
     );
   }
 }
+final stroopTestNotifierProvider = NotifierProvider.autoDispose<StroopTestNotifier, StroopTestState>(StroopTestNotifier.new);
 
-@riverpod
-class StroopTestNotifier extends _$StroopTestNotifier {
+class StroopTestNotifier extends AutoDisposeNotifier<StroopTestState> {
   final _engine = StroopTestEngine();
   Timer? _timer;
 

@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'math_guess_engine.dart';
-
-part 'math_guess_provider.g.dart';
-
 class GuessRecord {
   final int guess;
   final String result;
@@ -62,9 +59,9 @@ class MathGuessState {
     );
   }
 }
+final mathGuessNotifierProvider = NotifierProvider.autoDispose<MathGuessNotifier, MathGuessState>(MathGuessNotifier.new);
 
-@riverpod
-class MathGuessNotifier extends _$MathGuessNotifier {
+class MathGuessNotifier extends AutoDisposeNotifier<MathGuessState> {
   final _engine = MathGuessEngine();
 
   @override

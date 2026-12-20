@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'double_n_back_engine.dart';
-
-part 'double_n_back_provider.g.dart';
-
 class Stimulus {
   final int position;
   final String letter;
@@ -54,9 +51,9 @@ class DoubleNBackState {
     );
   }
 }
+final doubleNBackNotifierProvider = NotifierProvider.autoDispose<DoubleNBackNotifier, DoubleNBackState>(DoubleNBackNotifier.new);
 
-@riverpod
-class DoubleNBackNotifier extends _$DoubleNBackNotifier {
+class DoubleNBackNotifier extends AutoDisposeNotifier<DoubleNBackState> {
   final _engine = DoubleNBackEngine();
   Timer? _timer;
   Timer? _stimulusTimer;

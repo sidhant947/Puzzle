@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'color_flood_engine.dart';
-
-part 'color_flood_provider.g.dart';
-
 enum ColorFloodStatus { playing, won, lost }
 
 class ColorFloodState {
@@ -32,9 +29,9 @@ class ColorFloodState {
     );
   }
 }
+final colorFloodNotifierProvider = NotifierProvider.autoDispose<ColorFloodNotifier, ColorFloodState>(ColorFloodNotifier.new);
 
-@riverpod
-class ColorFloodNotifier extends _$ColorFloodNotifier {
+class ColorFloodNotifier extends AutoDisposeNotifier<ColorFloodState> {
   final _engine = ColorFloodEngine();
   static const int gridSize = 12;
 

@@ -1,12 +1,9 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'path_intersect_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'path_intersect_provider.g.dart';
-
 class PathIntersectState {
   final int gridSize;
   final IList<Point<int>> path1;
@@ -54,9 +51,9 @@ class PathIntersectState {
     );
   }
 }
+final pathIntersectNotifierProvider = NotifierProvider.autoDispose<PathIntersectNotifier, PathIntersectState>(PathIntersectNotifier.new);
 
-@riverpod
-class PathIntersectNotifier extends _$PathIntersectNotifier {
+class PathIntersectNotifier extends AutoDisposeNotifier<PathIntersectState> {
   @override
   PathIntersectState build() {
     return PathIntersectState(isLoading: true);

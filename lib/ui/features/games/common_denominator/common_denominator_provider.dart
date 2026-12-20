@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'common_denominator_engine.dart';
-
-part 'common_denominator_provider.g.dart';
-
 class CommonDenominatorState {
   final CommonDenominatorProblem currentProblem;
   final String currentInput;
@@ -39,9 +36,9 @@ class CommonDenominatorState {
     );
   }
 }
+final commonDenominatorNotifierProvider = NotifierProvider.autoDispose<CommonDenominatorNotifier, CommonDenominatorState>(CommonDenominatorNotifier.new);
 
-@riverpod
-class CommonDenominatorNotifier extends _$CommonDenominatorNotifier {
+class CommonDenominatorNotifier extends AutoDisposeNotifier<CommonDenominatorState> {
   final _engine = CommonDenominatorEngine();
   Timer? _timer;
 

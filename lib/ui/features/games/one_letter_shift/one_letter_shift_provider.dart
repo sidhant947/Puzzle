@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'one_letter_shift_engine.dart';
-
-part 'one_letter_shift_provider.g.dart';
-
 class OneLetterShiftState {
   final String startWord;
   final String endWord;
@@ -38,9 +35,9 @@ class OneLetterShiftState {
     );
   }
 }
+final oneLetterShiftNotifierProvider = NotifierProvider.autoDispose<OneLetterShiftNotifier, OneLetterShiftState>(OneLetterShiftNotifier.new);
 
-@riverpod
-class OneLetterShiftNotifier extends _$OneLetterShiftNotifier {
+class OneLetterShiftNotifier extends AutoDisposeNotifier<OneLetterShiftState> {
   final _engine = OneLetterShiftEngine();
 
   @override

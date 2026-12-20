@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'vowel_reconstruct_engine.dart';
-
-part 'vowel_reconstruct_provider.g.dart';
-
 class VowelReconstructState {
   final VowelReconstructPuzzle? puzzle;
   final List<String> userVowels;
@@ -39,9 +36,9 @@ class VowelReconstructState {
     );
   }
 }
+final vowelReconstructNotifierProvider = NotifierProvider.autoDispose<VowelReconstructNotifier, VowelReconstructState>(VowelReconstructNotifier.new);
 
-@riverpod
-class VowelReconstructNotifier extends _$VowelReconstructNotifier {
+class VowelReconstructNotifier extends AutoDisposeNotifier<VowelReconstructState> {
   final _engine = VowelReconstructEngine();
   Timer? _timer;
 

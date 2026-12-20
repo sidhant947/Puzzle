@@ -13,12 +13,11 @@ class NonogramPuzzle {
 class NonogramEngine {
   final Random _random = Random();
 
-  NonogramPuzzle generatePuzzle(int size) {
-    // 1. Generate a random grid
-    // For a better experience, we can weight it towards being filled
+  NonogramPuzzle generatePuzzle(int size, {Random? random}) {
+    final rng = random ?? _random;
     final List<List<bool>> solution = List.generate(
       size,
-      (_) => List.generate(size, (_) => _random.nextDouble() > 0.45),
+      (_) => List.generate(size, (_) => rng.nextDouble() > 0.45),
     );
 
     // 2. Generate row clues
@@ -94,6 +93,12 @@ class NonogramEngine {
 
   static NonogramPuzzle generatePuzzleWrapper(int size) {
     return NonogramEngine().generatePuzzle(size);
+  }
+
+  static NonogramPuzzle generateSeededPuzzleWrapper(Map<String, int> params) {
+    final size = params['size'] ?? 5;
+    final seed = params['seed'] ?? 0;
+    return NonogramEngine().generatePuzzle(size, random: Random(seed));
   }
 
   static bool isCorrectWrapper(Map<String, dynamic> params) {

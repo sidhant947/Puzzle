@@ -1,10 +1,7 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
 import 'crossword_engine.dart';
-
-part 'crossword_provider.g.dart';
-
 class CrosswordState {
   final CrosswordBoard? board;
   final List<List<String>> userGrid;
@@ -40,9 +37,9 @@ class CrosswordState {
     );
   }
 }
+final crosswordNotifierProvider = NotifierProvider.autoDispose<CrosswordNotifier, CrosswordState>(CrosswordNotifier.new);
 
-@riverpod
-class CrosswordNotifier extends _$CrosswordNotifier {
+class CrosswordNotifier extends AutoDisposeNotifier<CrosswordState> {
   final _engine = CrosswordEngine();
 
   @override

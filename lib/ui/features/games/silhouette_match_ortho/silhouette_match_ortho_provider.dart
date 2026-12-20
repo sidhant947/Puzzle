@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'silhouette_match_ortho_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'silhouette_match_ortho_provider.g.dart';
-
 class SilhouetteMatchOrthoState {
   final List<List<List<bool>>> grid3D;
   final PerspectiveType targetView;
@@ -55,9 +52,9 @@ class SilhouetteMatchOrthoState {
     );
   }
 }
+final silhouetteMatchOrthoNotifierProvider = NotifierProvider.autoDispose<SilhouetteMatchOrthoNotifier, SilhouetteMatchOrthoState>(SilhouetteMatchOrthoNotifier.new);
 
-@riverpod
-class SilhouetteMatchOrthoNotifier extends _$SilhouetteMatchOrthoNotifier {
+class SilhouetteMatchOrthoNotifier extends AutoDisposeNotifier<SilhouetteMatchOrthoState> {
   final _engine = SilhouetteMatchOrthoEngine();
 
   @override

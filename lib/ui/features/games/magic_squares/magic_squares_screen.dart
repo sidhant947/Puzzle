@@ -34,9 +34,7 @@ class _MagicSquaresScreenState extends ConsumerState<MagicSquaresScreen> {
       barrierDismissible: false,
       builder: (context) => GameCompletionDialog(
         title: isVictory ? l10n.winPerfect : l10n.gameOver,
-        message: isVictory 
-            ? l10n.snackbarAlignedPerfectly 
-            : l10n.snackbarIncorrectSum,
+        message: isVictory ? l10n.snackbarAlignedPerfectly : l10n.snackbarIncorrectSum,
         isVictory: isVictory,
         onHome: () {
           Navigator.of(context).pop();

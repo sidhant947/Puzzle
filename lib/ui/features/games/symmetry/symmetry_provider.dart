@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'symmetry_engine.dart';
-
-part 'symmetry_provider.g.dart';
-
 class SymmetryState {
   final List<List<bool>> grid;
   final bool isGameOver;
@@ -22,9 +19,9 @@ class SymmetryState {
     );
   }
 }
+final symmetryNotifierProvider = NotifierProvider.autoDispose<SymmetryNotifier, SymmetryState>(SymmetryNotifier.new);
 
-@riverpod
-class SymmetryNotifier extends _$SymmetryNotifier {
+class SymmetryNotifier extends AutoDisposeNotifier<SymmetryState> {
   final _engine = SymmetryEngine();
 
   @override

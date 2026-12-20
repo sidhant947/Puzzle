@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'trace_path_engine.dart';
 import 'package:material_ui/material_ui.dart';
-
-part 'trace_path_provider.g.dart';
-
 class TracePathState {
   final List<Offset> targetPath;
   final List<Offset> userPath;
@@ -39,9 +36,9 @@ class TracePathState {
     );
   }
 }
+final tracePathNotifierProvider = NotifierProvider.autoDispose<TracePathNotifier, TracePathState>(TracePathNotifier.new);
 
-@riverpod
-class TracePathNotifier extends _$TracePathNotifier {
+class TracePathNotifier extends AutoDisposeNotifier<TracePathState> {
   final _engine = TracePathEngine();
 
   @override

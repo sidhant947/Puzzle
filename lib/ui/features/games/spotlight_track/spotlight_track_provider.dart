@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'spotlight_track_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'spotlight_track_provider.g.dart';
-
 enum SpotlightTrackStatus {
   idle,
   tracking,
@@ -55,9 +52,9 @@ class SpotlightTrackState {
     );
   }
 }
+final spotlightTrackNotifierProvider = NotifierProvider.autoDispose<SpotlightTrackNotifier, SpotlightTrackState>(SpotlightTrackNotifier.new);
 
-@riverpod
-class SpotlightTrackNotifier extends _$SpotlightTrackNotifier {
+class SpotlightTrackNotifier extends AutoDisposeNotifier<SpotlightTrackState> {
   final SpotlightTrackEngine _engine = SpotlightTrackEngine();
 
   @override

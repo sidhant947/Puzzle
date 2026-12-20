@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'etymon_oddball_engine.dart';
-
-part 'etymon_oddball_provider.g.dart';
-
 class EtymonOddballState {
   final List<String> words;
   final String correctWord;
@@ -42,9 +39,9 @@ class EtymonOddballState {
     );
   }
 }
+final etymonOddballNotifierProvider = NotifierProvider.autoDispose<EtymonOddballNotifier, EtymonOddballState>(EtymonOddballNotifier.new);
 
-@riverpod
-class EtymonOddballNotifier extends _$EtymonOddballNotifier {
+class EtymonOddballNotifier extends AutoDisposeNotifier<EtymonOddballState> {
   final _engine = EtymonOddballEngine();
 
   @override

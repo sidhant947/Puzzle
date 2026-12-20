@@ -1,7 +1,8 @@
 import 'dart:math';
 
 class AkariEngine {
-  final Random _random = Random();
+  final Random _random;
+  AkariEngine({Random? random}) : _random = random ?? Random();
 
   // Grid cell types:
   // 0-4: Numbered wall (adjacent bulb count)

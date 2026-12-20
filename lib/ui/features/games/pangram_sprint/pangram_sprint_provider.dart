@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'pangram_sprint_engine.dart';
-
-part 'pangram_sprint_provider.g.dart';
-
 class PangramSprintState {
   final List<String> availableWords;
   final List<String> selectedWords;
@@ -42,9 +39,9 @@ class PangramSprintState {
     );
   }
 }
+final pangramSprintNotifierProvider = NotifierProvider.autoDispose<PangramSprintNotifier, PangramSprintState>(PangramSprintNotifier.new);
 
-@riverpod
-class PangramSprintNotifier extends _$PangramSprintNotifier {
+class PangramSprintNotifier extends AutoDisposeNotifier<PangramSprintState> {
   final _engine = PangramSprintEngine();
 
   @override

@@ -2,24 +2,21 @@ import 'dart:math';
 
 class LightsOutEngine {
   static const int size = 5;
-  final Random _random = Random();
+  final Random _random;
+  LightsOutEngine({Random? random}) : _random = random ?? Random();
 
-  List<List<bool>> generateLevel() {
-    // Start with all lights off (false)
+  List<List<bool>> generateLevel({int? scrambleCount}) {
     List<List<bool>> grid = List.generate(size, (_) => List.filled(size, false));
 
-    // Randomly toggle cells to ensure the puzzle is solvable
-    // Toggling from a solved state always results in a solvable puzzle
-    int scrambles = 15 + _random.nextInt(10);
+    int scrambles = scrambleCount ?? (15 + _random.nextInt(10));
     for (int i = 0; i < scrambles; i++) {
       int r = _random.nextInt(size);
       int c = _random.nextInt(size);
       toggle(grid, r, c);
     }
 
-    // Ensure it's not already solved
     if (isSolved(grid)) {
-      return generateLevel();
+      return generateLevel(scrambleCount: scrambleCount != null ? scrambleCount + 1 : null);
     }
 
     return grid;

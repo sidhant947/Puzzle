@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'context_clues_engine.dart';
-
-part 'context_clues_provider.g.dart';
-
 enum ContextCluesStatus {
   playing,
   success,
@@ -51,9 +48,9 @@ class ContextCluesState {
     );
   }
 }
+final contextCluesNotifierProvider = NotifierProvider.autoDispose<ContextCluesNotifier, ContextCluesState>(ContextCluesNotifier.new);
 
-@riverpod
-class ContextCluesNotifier extends _$ContextCluesNotifier {
+class ContextCluesNotifier extends AutoDisposeNotifier<ContextCluesState> {
   final _engine = ContextCluesEngine();
   Timer? _timer;
 

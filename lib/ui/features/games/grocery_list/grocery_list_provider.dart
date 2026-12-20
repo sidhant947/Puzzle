@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'grocery_list_engine.dart';
 import 'dart:math';
-
-part 'grocery_list_provider.g.dart';
-
 enum GroceryListPhase { memorizing, testing, result }
 
 class GroceryListState {
@@ -50,9 +47,9 @@ class GroceryListState {
     );
   }
 }
+final groceryListNotifierProvider = NotifierProvider.autoDispose<GroceryListNotifier, GroceryListState>(GroceryListNotifier.new);
 
-@riverpod
-class GroceryListNotifier extends _$GroceryListNotifier {
+class GroceryListNotifier extends AutoDisposeNotifier<GroceryListState> {
   final _engine = GroceryListEngine();
   final int _maxTrials = 10;
 

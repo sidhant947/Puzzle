@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'simon_sequence_engine.dart';
-
-part 'simon_sequence_provider.g.dart';
-
 class SimonSequenceState {
   final List<int> sequence;
   final List<int> userSequence;
@@ -42,9 +39,9 @@ class SimonSequenceState {
     );
   }
 }
+final simonSequenceNotifierProvider = NotifierProvider.autoDispose<SimonSequenceNotifier, SimonSequenceState>(SimonSequenceNotifier.new);
 
-@riverpod
-class SimonSequenceNotifier extends _$SimonSequenceNotifier {
+class SimonSequenceNotifier extends AutoDisposeNotifier<SimonSequenceState> {
   final _engine = SimonSequenceEngine();
   static const int fixedLength = 10;
 

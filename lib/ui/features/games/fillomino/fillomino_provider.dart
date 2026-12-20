@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'fillomino_engine.dart';
-
-part 'fillomino_provider.g.dart';
-
 class FillominoState {
   final IList<IList<int>> grid;
   final IList<IList<int>> initialGrid;
@@ -31,9 +28,9 @@ class FillominoState {
     );
   }
 }
+final fillominoNotifierProvider = NotifierProvider.autoDispose<FillominoNotifier, FillominoState>(FillominoNotifier.new);
 
-@riverpod
-class FillominoNotifier extends _$FillominoNotifier {
+class FillominoNotifier extends AutoDisposeNotifier<FillominoState> {
   final _engine = FillominoEngine();
 
   @override

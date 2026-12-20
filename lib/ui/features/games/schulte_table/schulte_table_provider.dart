@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'schulte_table_engine.dart';
-
-part 'schulte_table_provider.g.dart';
-
 enum SchulteStatus { ready, playing, completed }
 
 class SchulteTableState {
@@ -38,9 +35,9 @@ class SchulteTableState {
     );
   }
 }
+final schulteTableNotifierProvider = NotifierProvider.autoDispose<SchulteTableNotifier, SchulteTableState>(SchulteTableNotifier.new);
 
-@riverpod
-class SchulteTableNotifier extends _$SchulteTableNotifier {
+class SchulteTableNotifier extends AutoDisposeNotifier<SchulteTableState> {
   final _engine = SchulteTableEngine();
   Timer? _timer;
   DateTime? _startTime;

@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'object_displacement_provider.g.dart';
-
 enum DisplacementPhase { memorize, delay, choice, result }
 
 class DisplacementItem {
@@ -80,9 +77,9 @@ class ObjectDisplacementState {
     );
   }
 }
+final objectDisplacementNotifierProvider = NotifierProvider.autoDispose<ObjectDisplacementNotifier, ObjectDisplacementState>(ObjectDisplacementNotifier.new);
 
-@riverpod
-class ObjectDisplacementNotifier extends _$ObjectDisplacementNotifier {
+class ObjectDisplacementNotifier extends AutoDisposeNotifier<ObjectDisplacementState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'staircase_memory_engine.dart';
-
-part 'staircase_memory_provider.g.dart';
-
 enum StaircasePhase { initial, sequence, testing, result }
 
 class StaircaseState {
@@ -50,9 +47,9 @@ class StaircaseState {
     );
   }
 }
+final staircaseMemoryNotifierProvider = NotifierProvider.autoDispose<StaircaseMemoryNotifier, StaircaseState>(StaircaseMemoryNotifier.new);
 
-@riverpod
-class StaircaseMemoryNotifier extends _$StaircaseMemoryNotifier {
+class StaircaseMemoryNotifier extends AutoDisposeNotifier<StaircaseState> {
   final _engine = StaircaseMemoryEngine();
   Timer? _timer;
 

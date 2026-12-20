@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'associative_pairs_engine.dart';
-
-part 'associative_pairs_provider.g.dart';
-
 enum AssociativeStatus {
   memorizing,
   questioning,
@@ -56,9 +53,9 @@ class AssociativePairsState {
     );
   }
 }
+final associativePairsNotifierProvider = NotifierProvider.autoDispose<AssociativePairsNotifier, AssociativePairsState>(AssociativePairsNotifier.new);
 
-@riverpod
-class AssociativePairsNotifier extends _$AssociativePairsNotifier {
+class AssociativePairsNotifier extends AutoDisposeNotifier<AssociativePairsState> {
   final _engine = AssociativePairsEngine();
   Timer? _timer;
 

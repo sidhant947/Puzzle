@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'kenken_engine.dart';
 import 'dart:math';
-
-part 'kenken_provider.g.dart';
-
 class KenKenState {
   final int size;
   final List<List<int?>> grid;
@@ -51,9 +48,9 @@ class KenKenState {
     );
   }
 }
+final kenKenNotifierProvider = NotifierProvider.autoDispose<KenKenNotifier, KenKenState>(KenKenNotifier.new);
 
-@riverpod
-class KenKenNotifier extends _$KenKenNotifier {
+class KenKenNotifier extends AutoDisposeNotifier<KenKenState> {
   final _engine = KenKenEngine();
 
   @override

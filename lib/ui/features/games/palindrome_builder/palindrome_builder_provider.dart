@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'palindrome_builder_engine.dart';
-
-part 'palindrome_builder_provider.g.dart';
-
 class PalindromeBuilderState {
   final String incomplete;
   final String solution;
@@ -42,9 +39,9 @@ class PalindromeBuilderState {
     );
   }
 }
+final palindromeBuilderNotifierProvider = NotifierProvider.autoDispose<PalindromeBuilderNotifier, PalindromeBuilderState>(PalindromeBuilderNotifier.new);
 
-@riverpod
-class PalindromeBuilderNotifier extends _$PalindromeBuilderNotifier {
+class PalindromeBuilderNotifier extends AutoDisposeNotifier<PalindromeBuilderState> {
   final _engine = PalindromeBuilderEngine();
 
   @override

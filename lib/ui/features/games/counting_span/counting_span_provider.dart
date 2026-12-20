@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'counting_span_provider.g.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum CountingSpanPhase { counting, recalling, result }
 
 enum CountingShapeType { circle, square }
@@ -78,9 +75,9 @@ class CountingSpanState {
     );
   }
 }
+final countingSpanNotifierProvider = NotifierProvider.autoDispose<CountingSpanNotifier, CountingSpanState>(CountingSpanNotifier.new);
 
-@riverpod
-class CountingSpanNotifier extends _$CountingSpanNotifier {
+class CountingSpanNotifier extends AutoDisposeNotifier<CountingSpanState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

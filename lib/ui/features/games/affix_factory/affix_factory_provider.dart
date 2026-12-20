@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'affix_factory_engine.dart';
-
-part 'affix_factory_provider.g.dart';
-
 class AffixFactoryState {
   final String root;
   final List<String> correctAffixes;
@@ -46,9 +43,9 @@ class AffixFactoryState {
     );
   }
 }
+final affixFactoryNotifierProvider = NotifierProvider.autoDispose<AffixFactoryNotifier, AffixFactoryState>(AffixFactoryNotifier.new);
 
-@riverpod
-class AffixFactoryNotifier extends _$AffixFactoryNotifier {
+class AffixFactoryNotifier extends AutoDisposeNotifier<AffixFactoryState> {
   final _engine = AffixFactoryEngine();
 
   @override

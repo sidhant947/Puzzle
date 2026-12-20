@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'dnms_provider.g.dart';
-
 enum DnmsPhase { memorize, delay, choice }
 
 class DnmsCard {
@@ -63,9 +60,9 @@ class DnmsState {
     );
   }
 }
+final dnmsNotifierProvider = NotifierProvider.autoDispose<DnmsNotifier, DnmsState>(DnmsNotifier.new);
 
-@riverpod
-class DnmsNotifier extends _$DnmsNotifier {
+class DnmsNotifier extends AutoDisposeNotifier<DnmsState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

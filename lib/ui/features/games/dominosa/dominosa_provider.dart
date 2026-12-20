@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'dominosa_engine.dart';
-
-part 'dominosa_provider.g.dart';
-
 class DominosaState {
   final IList<IList<int>> grid;
   final IList<IList<IList<int>>> selections;
@@ -40,9 +37,9 @@ class DominosaState {
     );
   }
 }
+final dominosaNotifierProvider = NotifierProvider.autoDispose<DominosaNotifier, DominosaState>(DominosaNotifier.new);
 
-@riverpod
-class DominosaNotifier extends _$DominosaNotifier {
+class DominosaNotifier extends AutoDisposeNotifier<DominosaState> {
   final _engine = DominosaEngine();
 
   @override

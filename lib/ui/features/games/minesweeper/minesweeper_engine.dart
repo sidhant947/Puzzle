@@ -47,13 +47,14 @@ class MinesweeperEngine {
   final int rows;
   final int cols;
   final int mineCount;
-  final Random _random = Random();
+  final Random _random;
 
   MinesweeperEngine({
     this.rows = 10,
     this.cols = 8,
     this.mineCount = 12,
-  });
+    Random? random,
+  }) : _random = random ?? Random();
 
   List<List<MinesweeperCell>> generateBoard({int? startRow, int? startCol}) {
     List<List<bool>> mineLocations = List.generate(rows, (_) => List.filled(cols, false));

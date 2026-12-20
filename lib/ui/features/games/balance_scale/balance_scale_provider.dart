@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'balance_scale_engine.dart';
-
-part 'balance_scale_provider.g.dart';
-
 class BalanceScaleState {
   final List<WeightEquation> equations;
   final int correctAnswer;
@@ -47,9 +44,9 @@ class BalanceScaleState {
     );
   }
 }
+final balanceScaleNotifierProvider = NotifierProvider.autoDispose<BalanceScaleNotifier, BalanceScaleState>(BalanceScaleNotifier.new);
 
-@riverpod
-class BalanceScaleNotifier extends _$BalanceScaleNotifier {
+class BalanceScaleNotifier extends AutoDisposeNotifier<BalanceScaleState> {
   final _engine = BalanceScaleEngine();
 
   @override

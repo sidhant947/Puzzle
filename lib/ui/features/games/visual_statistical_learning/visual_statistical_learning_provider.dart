@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'visual_statistical_learning_engine.dart';
-
-part 'visual_statistical_learning_provider.g.dart';
-
 enum VSLPhase { learning, test, result }
 
 class VSLState {
@@ -62,9 +59,9 @@ class VSLState {
     );
   }
 }
+final visualStatisticalLearningNotifierProvider = NotifierProvider.autoDispose<VisualStatisticalLearningNotifier, VSLState>(VisualStatisticalLearningNotifier.new);
 
-@riverpod
-class VisualStatisticalLearningNotifier extends _$VisualStatisticalLearningNotifier {
+class VisualStatisticalLearningNotifier extends AutoDisposeNotifier<VSLState> {
   final _engine = VisualStatisticalLearningEngine();
   Timer? _timer;
   Timer? _sequenceTimer;

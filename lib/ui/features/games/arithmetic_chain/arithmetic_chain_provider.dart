@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'arithmetic_chain_engine.dart';
-
-part 'arithmetic_chain_provider.g.dart';
-
 enum GamePhase { initial, sequence, input, result }
 
 class ArithmeticChainState {
@@ -49,9 +46,9 @@ class ArithmeticChainState {
     );
   }
 }
+final arithmeticChainNotifierProvider = NotifierProvider.autoDispose<ArithmeticChainNotifier, ArithmeticChainState>(ArithmeticChainNotifier.new);
 
-@riverpod
-class ArithmeticChainNotifier extends _$ArithmeticChainNotifier {
+class ArithmeticChainNotifier extends AutoDisposeNotifier<ArithmeticChainState> {
   final _engine = ArithmeticChainEngine();
   Timer? _sequenceTimer;
 

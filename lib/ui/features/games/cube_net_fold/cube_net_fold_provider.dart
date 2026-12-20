@@ -1,10 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'cube_net_fold_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'cube_net_fold_provider.g.dart';
-
 class CubeNetFoldState {
   final List<Color> netColors;
   final List<CubeOption> options;
@@ -44,9 +41,9 @@ class CubeNetFoldState {
     );
   }
 }
+final cubeNetFoldNotifierProvider = NotifierProvider.autoDispose<CubeNetFoldNotifier, CubeNetFoldState>(CubeNetFoldNotifier.new);
 
-@riverpod
-class CubeNetFoldNotifier extends _$CubeNetFoldNotifier {
+class CubeNetFoldNotifier extends AutoDisposeNotifier<CubeNetFoldState> {
   final _engine = CubeNetFoldEngine();
 
   @override

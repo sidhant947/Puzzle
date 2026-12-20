@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'complex_folding_nets_engine.dart';
-
-part 'complex_folding_nets_provider.g.dart';
-
 class ComplexFoldingNetsState {
   final NetSolidPair? correctPair;
   final List<NetSolidPair> options;
@@ -38,9 +35,9 @@ class ComplexFoldingNetsState {
     );
   }
 }
+final complexFoldingNetsNotifierProvider = NotifierProvider.autoDispose<ComplexFoldingNetsNotifier, ComplexFoldingNetsState>(ComplexFoldingNetsNotifier.new);
 
-@riverpod
-class ComplexFoldingNetsNotifier extends _$ComplexFoldingNetsNotifier {
+class ComplexFoldingNetsNotifier extends AutoDisposeNotifier<ComplexFoldingNetsState> {
   final _engine = ComplexFoldingNetsEngine();
 
   @override

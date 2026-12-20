@@ -1,6 +1,8 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_registry.dart';
 import 'package:puzzle/providers/game_providers.dart';
@@ -224,6 +226,18 @@ class HomeScreen extends ConsumerWidget {
                     trailingIcon: Icons.arrow_forward_rounded,
                     onTap: () => _openCategory(context, 'ALL'),
                   ),
+                  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
+                    const SizedBox(height: DesignSystem.spaceLG),
+                    _LevelsPromoRow(
+                      onTap: () {
+                        HapticFeedbackUtil.lightImpact();
+                        launchUrl(
+                          Uri.parse('https://sidhant.is-a.dev/'),
+                          mode: LaunchMode.externalApplication,
+                        );
+                      },
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -304,6 +318,60 @@ class _CategoryListRow extends StatelessWidget {
                 color: colorScheme.onSurface.withValues(alpha: 0.5),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LevelsPromoRow extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _LevelsPromoRow({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 14,
+          horizontal: 4,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'LOOKING FOR LEVELS?',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: colorScheme.primary,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Play level-based games — 100% offline & private',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: DesignSystem.spaceMD),
+            Icon(
+              Icons.arrow_outward_rounded,
+              size: 18,
+              color: colorScheme.primary,
+            ),
           ],
         ),
       ),

@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'classic_maze_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'classic_maze_provider.g.dart';
-
 class ClassicMazeState {
   final List<List<int>> grid;
   final int size;
@@ -59,9 +56,9 @@ class ClassicMazeState {
     );
   }
 }
+final classicMazeNotifierProvider = NotifierProvider.autoDispose<ClassicMazeNotifier, ClassicMazeState>(ClassicMazeNotifier.new);
 
-@riverpod
-class ClassicMazeNotifier extends _$ClassicMazeNotifier {
+class ClassicMazeNotifier extends AutoDisposeNotifier<ClassicMazeState> {
   final _engine = ClassicMazeEngine();
   static const int extremeHardSize = 35; // Extreme Hard Maze Size
 

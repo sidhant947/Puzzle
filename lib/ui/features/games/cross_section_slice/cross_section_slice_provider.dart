@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'cross_section_slice_engine.dart';
-
-part 'cross_section_slice_provider.g.dart';
-
 class CrossSectionSliceState {
   final CrossSectionSliceChallenge? challenge;
   final int score;
@@ -48,9 +45,9 @@ class CrossSectionSliceState {
     );
   }
 }
+final crossSectionSliceNotifierProvider = NotifierProvider.autoDispose<CrossSectionSliceNotifier, CrossSectionSliceState>(CrossSectionSliceNotifier.new);
 
-@riverpod
-class CrossSectionSliceNotifier extends _$CrossSectionSliceNotifier {
+class CrossSectionSliceNotifier extends AutoDisposeNotifier<CrossSectionSliceState> {
   final _engine = CrossSectionSliceEngine();
   Timer? _timer;
 

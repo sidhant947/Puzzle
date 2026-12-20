@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'fraction_match_engine.dart';
-
-part 'fraction_match_provider.g.dart';
-
 class FractionMatchState {
   static const int totalSeconds = 60;
 
@@ -53,9 +50,9 @@ class FractionMatchState {
     );
   }
 }
+final fractionMatchNotifierProvider = NotifierProvider.autoDispose<FractionMatchNotifier, FractionMatchState>(FractionMatchNotifier.new);
 
-@riverpod
-class FractionMatchNotifier extends _$FractionMatchNotifier {
+class FractionMatchNotifier extends AutoDisposeNotifier<FractionMatchState> {
   final _engine = FractionMatchEngine();
   Timer? _timer;
 

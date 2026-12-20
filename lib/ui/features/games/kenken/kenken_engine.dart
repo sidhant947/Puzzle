@@ -1,7 +1,8 @@
 import 'dart:math';
 
 class KenKenEngine {
-  final Random _random = Random();
+  final Random _random;
+  KenKenEngine({Random? random}) : _random = random ?? Random();
 
   Map<String, dynamic> generatePuzzle({int size = 4}) {
     List<List<int>> solution = _generateLatinSquare(size);

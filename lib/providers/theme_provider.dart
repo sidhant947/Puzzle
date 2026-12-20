@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'theme_provider.g.dart';
 
 enum AppThemeMode {
   light,
@@ -10,8 +8,10 @@ enum AppThemeMode {
   system,
 }
 
-@riverpod
-class ThemeNotifier extends _$ThemeNotifier {
+final themeNotifierProvider =
+    NotifierProvider.autoDispose<ThemeNotifier, AppThemeMode>(ThemeNotifier.new);
+
+class ThemeNotifier extends AutoDisposeNotifier<AppThemeMode> {
   static const String _themeBoxName = 'theme_settings';
   static const String _themeKey = 'theme_mode';
   static Box? _cachedBox;

@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'go_no_go_engine.dart';
-
-part 'go_no_go_provider.g.dart';
-
 class GoNoGoState {
   final GoNoGoSymbol? currentSymbol;
   final int score;
@@ -36,9 +33,9 @@ class GoNoGoState {
     );
   }
 }
+final goNoGoNotifierProvider = NotifierProvider.autoDispose<GoNoGoNotifier, GoNoGoState>(GoNoGoNotifier.new);
 
-@riverpod
-class GoNoGoNotifier extends _$GoNoGoNotifier {
+class GoNoGoNotifier extends AutoDisposeNotifier<GoNoGoState> {
   final _engine = GoNoGoEngine();
   Timer? _gameTimer;
 

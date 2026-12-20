@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'target_10_engine.dart';
-
-part 'target_10_provider.g.dart';
-
 class Target10State {
   final List<int> grid; // 25 elements
   final Set<int> selectedIndices;
@@ -40,9 +37,9 @@ class Target10State {
     );
   }
 }
+final target10NotifierProvider = NotifierProvider.autoDispose<Target10Notifier, Target10State>(Target10Notifier.new);
 
-@riverpod
-class Target10Notifier extends _$Target10Notifier {
+class Target10Notifier extends AutoDisposeNotifier<Target10State> {
   final _engine = Target10Engine();
   Timer? _timer;
 

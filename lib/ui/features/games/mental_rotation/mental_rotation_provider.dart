@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'mental_rotation_engine.dart';
-
-part 'mental_rotation_provider.g.dart';
-
 class MentalRotationState {
   final MentalRotationPuzzle? puzzle;
   final int score;
@@ -48,9 +45,9 @@ class MentalRotationState {
     );
   }
 }
+final mentalRotationNotifierProvider = NotifierProvider.autoDispose<MentalRotationNotifier, MentalRotationState>(MentalRotationNotifier.new);
 
-@riverpod
-class MentalRotationNotifier extends _$MentalRotationNotifier {
+class MentalRotationNotifier extends AutoDisposeNotifier<MentalRotationState> {
   final _engine = MentalRotationEngine();
   Timer? _timer;
 

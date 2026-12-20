@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'inequality_dash_engine.dart';
-
-part 'inequality_dash_provider.g.dart';
-
 class InequalityDashState {
   final InequalityQuestion? currentQuestion;
   final int score;
@@ -40,9 +37,9 @@ class InequalityDashState {
     );
   }
 }
+final inequalityDashNotifierProvider = NotifierProvider.autoDispose<InequalityDashNotifier, InequalityDashState>(InequalityDashNotifier.new);
 
-@riverpod
-class InequalityDashNotifier extends _$InequalityDashNotifier {
+class InequalityDashNotifier extends AutoDisposeNotifier<InequalityDashState> {
   final _engine = InequalityDashEngine();
   Timer? _timer;
 

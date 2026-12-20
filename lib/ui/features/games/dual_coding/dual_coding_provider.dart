@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'dual_coding_engine.dart';
-
-part 'dual_coding_provider.g.dart';
-
 class DualCodingState {
   final List<DualCodingStimulus> history;
   final int score;
@@ -52,9 +49,9 @@ class DualCodingState {
     );
   }
 }
+final dualCodingNotifierProvider = NotifierProvider.autoDispose<DualCodingNotifier, DualCodingState>(DualCodingNotifier.new);
 
-@riverpod
-class DualCodingNotifier extends _$DualCodingNotifier {
+class DualCodingNotifier extends AutoDisposeNotifier<DualCodingState> {
   final _engine = DualCodingEngine();
   Timer? _gameTimer;
   Timer? _stimulusTimer;

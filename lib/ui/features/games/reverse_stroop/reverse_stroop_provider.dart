@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'reverse_stroop_engine.dart';
-
-part 'reverse_stroop_provider.g.dart';
-
 class ReverseStroopState {
   final StroopStimulus? currentStimulus;
   final int score;
@@ -39,9 +36,9 @@ class ReverseStroopState {
     );
   }
 }
+final reverseStroopNotifierProvider = NotifierProvider.autoDispose<ReverseStroopNotifier, ReverseStroopState>(ReverseStroopNotifier.new);
 
-@riverpod
-class ReverseStroopNotifier extends _$ReverseStroopNotifier {
+class ReverseStroopNotifier extends AutoDisposeNotifier<ReverseStroopState> {
   Timer? _timer;
 
   @override

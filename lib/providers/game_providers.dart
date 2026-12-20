@@ -1,28 +1,32 @@
 import 'dart:math' as math;
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/game_metadata.dart';
 import '../data/game_registry.dart';
 import '../providers/user_providers.dart';
 
-part 'game_providers.g.dart';
+typedef FilteredGamesArgs = ({
+  String searchQuery,
+  String selectedCategory,
+  Map<String, String> localizedTitles,
+});
 
-@riverpod
-List<GameMetadata> filteredGames(FilteredGamesRef ref, {required String searchQuery, required String selectedCategory, required Map<String, String> localizedTitles}) {
+final filteredGamesProvider =
+    Provider.autoDispose.family<List<GameMetadata>, FilteredGamesArgs>((ref, args) {
   final allGames = allGamesMetadata;
   final favoriteIds = ref.watch(userDataNotifierProvider.select((d) => d.favoriteGameIds ?? []));
   final hiddenIds = ref.watch(userDataNotifierProvider.select((d) => d.hiddenGameIds ?? []));
   final favoriteSet = favoriteIds.toSet();
   final hiddenSet = hiddenIds.toSet();
-  final query = searchQuery.toLowerCase();
+  final query = args.searchQuery.toLowerCase();
 
   final filtered = allGames.where((game) {
     if (hiddenSet.contains(game.id)) return false;
-    final title = localizedTitles[game.id]?.toLowerCase() ?? '';
+    final title = args.localizedTitles[game.id]?.toLowerCase() ?? '';
     final matchesSearch = game.id.toLowerCase().contains(query) ||
         title.contains(query) ||
         game.category.toLowerCase().contains(query);
     final matchesCategory =
-        selectedCategory == 'ALL' || game.category == selectedCategory;
+        args.selectedCategory == 'ALL' || game.category == args.selectedCategory;
     return matchesSearch && matchesCategory;
   }).toList();
 
@@ -36,10 +40,9 @@ List<GameMetadata> filteredGames(FilteredGamesRef ref, {required String searchQu
   filtered.sort((a, b) => getPriority(a).compareTo(getPriority(b)));
 
   return filtered;
-}
+});
 
-@riverpod
-Map<String, int> categoryStats(CategoryStatsRef ref) {
+final categoryStatsProvider = Provider.autoDispose<Map<String, int>>((ref) {
   final allGames = allGamesMetadata;
   final Map<String, int> stats = {};
   for (final game in allGames) {
@@ -47,10 +50,9 @@ Map<String, int> categoryStats(CategoryStatsRef ref) {
   }
   stats['ALL'] = allGames.length;
   return stats;
-}
+});
 
-@riverpod
-Map<String, int> solvedStats(SolvedStatsRef ref) {
+final solvedStatsProvider = Provider.autoDispose<Map<String, int>>((ref) {
   final streaks = ref.watch(gameStreakNotifierProvider);
   final allGames = allGamesMetadata;
   final Map<String, int> stats = {};
@@ -62,14 +64,13 @@ Map<String, int> solvedStats(SolvedStatsRef ref) {
   }
   stats['ALL'] = streaks.length;
   return stats;
-}
+});
 
-@riverpod
-int solvedTodayCount(SolvedTodayCountRef ref) {
+final solvedTodayCountProvider = Provider.autoDispose<int>((ref) {
   return ref.watch(gameStreakNotifierProvider.select(
     (streaks) => streaks.values.where((s) => s.solvedToday).length,
   ));
-}
+});
 
 final dailyWorkoutGamesProvider = Provider<List<GameMetadata>>((ref) {
   final now = DateTime.now();

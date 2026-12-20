@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'choice_reaction_time_engine.dart';
-
-part 'choice_reaction_time_provider.g.dart';
-
 class ChoiceReactionTimeState {
   final int? targetIndex;
   final bool isWaiting;
@@ -43,9 +40,9 @@ class ChoiceReactionTimeState {
     );
   }
 }
+final choiceReactionTimeNotifierProvider = NotifierProvider.autoDispose<ChoiceReactionTimeNotifier, ChoiceReactionTimeState>(ChoiceReactionTimeNotifier.new);
 
-@riverpod
-class ChoiceReactionTimeNotifier extends _$ChoiceReactionTimeNotifier {
+class ChoiceReactionTimeNotifier extends AutoDisposeNotifier<ChoiceReactionTimeState> {
   final _engine = ChoiceReactionTimeEngine();
   Timer? _timer;
   Timer? _trialTimer;

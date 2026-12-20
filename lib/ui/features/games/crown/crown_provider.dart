@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'crown_engine.dart';
-
-part 'crown_provider.g.dart';
-
 class CrownState {
   final CrownBoard? board;
   final List<Point<int>> crowns;
@@ -31,9 +28,9 @@ class CrownState {
     );
   }
 }
+final crownNotifierProvider = NotifierProvider.autoDispose<CrownNotifier, CrownState>(CrownNotifier.new);
 
-@riverpod
-class CrownNotifier extends _$CrownNotifier {
+class CrownNotifier extends AutoDisposeNotifier<CrownState> {
   final _engine = CrownEngine();
 
   @override

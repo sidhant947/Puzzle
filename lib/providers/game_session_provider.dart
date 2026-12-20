@@ -1,6 +1,4 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'game_session_provider.g.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class GameSession {
   final String? lastGameId;
@@ -26,8 +24,10 @@ class GameSession {
   }
 }
 
-@Riverpod(keepAlive: true)
-class GameSessionNotifier extends _$GameSessionNotifier {
+final gameSessionNotifierProvider =
+    NotifierProvider<GameSessionNotifier, GameSession>(GameSessionNotifier.new);
+
+class GameSessionNotifier extends Notifier<GameSession> {
   @override
   GameSession build() {
     return GameSession();

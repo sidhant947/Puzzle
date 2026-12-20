@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'vocabulary_builder_engine.dart';
-
-part 'vocabulary_builder_provider.g.dart';
-
 class VocabularyBuilderState {
   final VocabularyQuestion? currentQuestion;
   final int score;
@@ -39,9 +36,9 @@ class VocabularyBuilderState {
     );
   }
 }
+final vocabularyBuilderNotifierProvider = NotifierProvider.autoDispose<VocabularyBuilderNotifier, VocabularyBuilderState>(VocabularyBuilderNotifier.new);
 
-@riverpod
-class VocabularyBuilderNotifier extends _$VocabularyBuilderNotifier {
+class VocabularyBuilderNotifier extends AutoDisposeNotifier<VocabularyBuilderState> {
   Timer? _timer;
 
   @override

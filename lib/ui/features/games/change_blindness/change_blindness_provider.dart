@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'change_blindness_engine.dart';
-
-part 'change_blindness_provider.g.dart';
-
 class ChangeBlindnessState {
   final List<Map<String, dynamic>> originalItems;
   final List<Map<String, dynamic>> changedItems;
@@ -75,9 +72,9 @@ class ChangeBlindnessState {
     );
   }
 }
+final changeBlindnessNotifierProvider = NotifierProvider.autoDispose<ChangeBlindnessNotifier, ChangeBlindnessState>(ChangeBlindnessNotifier.new);
 
-@riverpod
-class ChangeBlindnessNotifier extends _$ChangeBlindnessNotifier {
+class ChangeBlindnessNotifier extends AutoDisposeNotifier<ChangeBlindnessState> {
   final _engine = ChangeBlindnessEngine();
   Timer? _timer;
   Timer? _flickerTimer;

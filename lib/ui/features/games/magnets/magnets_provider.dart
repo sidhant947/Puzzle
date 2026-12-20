@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'magnets_engine.dart';
-
-part 'magnets_provider.g.dart';
-
 class MagnetsState {
   final IList<IList<IList<int>>> dominoes;
   final IList<int> states; // 0: blank, 1: +-, 2: -+
@@ -47,9 +44,9 @@ class MagnetsState {
     );
   }
 }
+final magnetsNotifierProvider = NotifierProvider.autoDispose<MagnetsNotifier, MagnetsState>(MagnetsNotifier.new);
 
-@riverpod
-class MagnetsNotifier extends _$MagnetsNotifier {
+class MagnetsNotifier extends AutoDisposeNotifier<MagnetsState> {
   final _engine = MagnetsEngine();
 
   @override

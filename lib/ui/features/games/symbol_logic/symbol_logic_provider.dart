@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'symbol_logic_engine.dart';
-
-part 'symbol_logic_provider.g.dart';
-
 class SymbolLogicState {
   final List<SymbolEquation> equations;
   final int correctAnswer;
@@ -42,9 +39,9 @@ class SymbolLogicState {
     );
   }
 }
+final symbolLogicNotifierProvider = NotifierProvider.autoDispose<SymbolLogicNotifier, SymbolLogicState>(SymbolLogicNotifier.new);
 
-@riverpod
-class SymbolLogicNotifier extends _$SymbolLogicNotifier {
+class SymbolLogicNotifier extends AutoDisposeNotifier<SymbolLogicState> {
   final _engine = SymbolLogicEngine();
 
   @override

@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'reflex_tap_engine.dart';
-
-part 'reflex_tap_provider.g.dart';
-
 class ReflexTapState {
   final Point<double> targetPosition;
   final double targetSize;
@@ -44,9 +41,9 @@ class ReflexTapState {
     );
   }
 }
+final reflexTapNotifierProvider = NotifierProvider.autoDispose<ReflexTapNotifier, ReflexTapState>(ReflexTapNotifier.new);
 
-@riverpod
-class ReflexTapNotifier extends _$ReflexTapNotifier {
+class ReflexTapNotifier extends AutoDisposeNotifier<ReflexTapState> {
   final _engine = ReflexTapEngine();
   Timer? _timer;
 

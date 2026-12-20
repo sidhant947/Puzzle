@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'tents_and_trees_engine.dart';
-
-part 'tents_and_trees_provider.g.dart';
-
 class TentsAndTreesState {
   final TentsLevel level;
   final List<List<CellType>> grid;
@@ -26,9 +23,9 @@ class TentsAndTreesState {
     );
   }
 }
+final tentsAndTreesNotifierProvider = NotifierProvider.autoDispose<TentsAndTreesNotifier, TentsAndTreesState>(TentsAndTreesNotifier.new);
 
-@riverpod
-class TentsAndTreesNotifier extends _$TentsAndTreesNotifier {
+class TentsAndTreesNotifier extends AutoDisposeNotifier<TentsAndTreesState> {
   final _engine = TentsAndTreesEngine();
 
   @override

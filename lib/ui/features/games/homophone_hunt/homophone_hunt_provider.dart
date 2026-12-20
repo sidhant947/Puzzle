@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'homophone_hunt_engine.dart';
-
-part 'homophone_hunt_provider.g.dart';
-
 class HomophoneHuntState {
   final HomophonePuzzle? puzzle;
   final List<String> options;
@@ -35,9 +32,9 @@ class HomophoneHuntState {
     );
   }
 }
+final homophoneHuntNotifierProvider = NotifierProvider.autoDispose<HomophoneHuntNotifier, HomophoneHuntState>(HomophoneHuntNotifier.new);
 
-@riverpod
-class HomophoneHuntNotifier extends _$HomophoneHuntNotifier {
+class HomophoneHuntNotifier extends AutoDisposeNotifier<HomophoneHuntState> {
   final _engine = HomophoneHuntEngine();
 
   @override

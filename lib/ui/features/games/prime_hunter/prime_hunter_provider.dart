@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'prime_hunter_engine.dart';
-
-part 'prime_hunter_provider.g.dart';
-
 class PrimeHunterState {
   final String roundId;
   final int currentNumber;
@@ -42,9 +39,9 @@ class PrimeHunterState {
     );
   }
 }
+final primeHunterNotifierProvider = NotifierProvider.autoDispose<PrimeHunterNotifier, PrimeHunterState>(PrimeHunterNotifier.new);
 
-@riverpod
-class PrimeHunterNotifier extends _$PrimeHunterNotifier {
+class PrimeHunterNotifier extends AutoDisposeNotifier<PrimeHunterState> {
   final _engine = PrimeHunterEngine();
 
   @override

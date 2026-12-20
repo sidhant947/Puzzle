@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'math_path_engine.dart';
-
-part 'math_path_provider.g.dart';
-
 class MathPathState {
   final MathPathLevel level;
   final List<Point<int>> currentPath;
@@ -31,9 +28,9 @@ class MathPathState {
     );
   }
 }
+final mathPathNotifierProvider = NotifierProvider.autoDispose<MathPathNotifier, MathPathState>(MathPathNotifier.new);
 
-@riverpod
-class MathPathNotifier extends _$MathPathNotifier {
+class MathPathNotifier extends AutoDisposeNotifier<MathPathState> {
   final _engine = MathPathEngine();
 
   @override

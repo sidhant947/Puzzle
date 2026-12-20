@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'word_ladder_engine.dart';
-
-part 'word_ladder_provider.g.dart';
-
 class WordLadderState {
   final String startWord;
   final String endWord;
@@ -42,9 +39,9 @@ class WordLadderState {
     );
   }
 }
+final wordLadderNotifierProvider = NotifierProvider.autoDispose<WordLadderNotifier, WordLadderState>(WordLadderNotifier.new);
 
-@riverpod
-class WordLadderNotifier extends _$WordLadderNotifier {
+class WordLadderNotifier extends AutoDisposeNotifier<WordLadderState> {
   final _engine = WordLadderEngine();
 
   @override

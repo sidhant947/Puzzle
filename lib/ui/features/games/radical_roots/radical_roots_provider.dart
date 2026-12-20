@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'radical_roots_engine.dart';
-
-part 'radical_roots_provider.g.dart';
-
 enum RadicalStatus { ready, playing, gameOver }
 
 class RadicalRootsState {
@@ -42,9 +39,9 @@ class RadicalRootsState {
     );
   }
 }
+final radicalRootsNotifierProvider = NotifierProvider.autoDispose<RadicalRootsNotifier, RadicalRootsState>(RadicalRootsNotifier.new);
 
-@riverpod
-class RadicalRootsNotifier extends _$RadicalRootsNotifier {
+class RadicalRootsNotifier extends AutoDisposeNotifier<RadicalRootsState> {
   final _engine = RadicalRootsEngine();
   Timer? _timer;
 

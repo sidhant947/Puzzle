@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'attentional_blink_engine.dart';
-
-part 'attentional_blink_provider.g.dart';
-
 enum ABPhase { sequence, input, result }
 
 class AttentionalBlinkState {
@@ -61,9 +58,9 @@ class AttentionalBlinkState {
     );
   }
 }
+final attentionalBlinkNotifierProvider = NotifierProvider.autoDispose<AttentionalBlinkNotifier, AttentionalBlinkState>(AttentionalBlinkNotifier.new);
 
-@riverpod
-class AttentionalBlinkNotifier extends _$AttentionalBlinkNotifier {
+class AttentionalBlinkNotifier extends AutoDisposeNotifier<AttentionalBlinkState> {
   final _engine = AttentionalBlinkEngine();
   Timer? _timer;
   Timer? _sequenceTimer;

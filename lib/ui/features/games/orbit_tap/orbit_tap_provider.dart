@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'orbit_tap_engine.dart';
 import 'dart:math';
-
-part 'orbit_tap_provider.g.dart';
-
 class OrbitTapState {
   final double currentAngle;
   final double gateAngle;
@@ -47,9 +44,9 @@ class OrbitTapState {
     );
   }
 }
+final orbitTapNotifierProvider = NotifierProvider.autoDispose<OrbitTapNotifier, OrbitTapState>(OrbitTapNotifier.new);
 
-@riverpod
-class OrbitTapNotifier extends _$OrbitTapNotifier {
+class OrbitTapNotifier extends AutoDisposeNotifier<OrbitTapState> {
   final _engine = OrbitTapEngine();
 
   @override

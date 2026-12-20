@@ -26,7 +26,8 @@ class BridgesBoard {
 }
 
 class BridgesEngine {
-  final Random _random = Random();
+  final Random _random;
+  BridgesEngine({Random? random}) : _random = random ?? Random();
 
   BridgesBoard generateBoard({int size = 7}) {
     int attempts = 0;

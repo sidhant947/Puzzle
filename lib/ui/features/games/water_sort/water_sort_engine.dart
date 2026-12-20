@@ -19,19 +19,21 @@ class WaterSortEngine {
     DesignSystem.gameRose,
   ];
 
-  final Random _random = Random();
+  final Random _random;
+  WaterSortEngine({Random? random}) : _random = random ?? Random();
 
-  List<List<Color>> generateLevel() {
+  List<List<Color>> generateLevel({int colorCount = numColors}) {
+    final safeColors = colorCount.clamp(2, availableColors.length);
     List<Color> colors = [];
-    for (int i = 0; i < numColors; i++) {
+    for (int i = 0; i < safeColors; i++) {
       for (int j = 0; j < tubeCapacity; j++) {
         colors.add(availableColors[i]);
       }
     }
     colors.shuffle(_random);
 
-    List<List<Color>> tubes = List.generate(totalTubes, (_) => []);
-    for (int i = 0; i < numColors; i++) {
+    List<List<Color>> tubes = List.generate(safeColors + numEmptyTubes, (_) => []);
+    for (int i = 0; i < safeColors; i++) {
       tubes[i] = colors.sublist(i * tubeCapacity, (i + 1) * tubeCapacity);
     }
 

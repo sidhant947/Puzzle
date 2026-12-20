@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'collatz_engine.dart';
-
-part 'collatz_provider.g.dart';
-
 class CollatzState {
   final CollatzLevel? currentLevel;
   final int currentNumber;
@@ -35,9 +32,9 @@ class CollatzState {
     );
   }
 }
+final collatzNotifierProvider = NotifierProvider.autoDispose<CollatzNotifier, CollatzState>(CollatzNotifier.new);
 
-@riverpod
-class CollatzNotifier extends _$CollatzNotifier {
+class CollatzNotifier extends AutoDisposeNotifier<CollatzState> {
   final _engine = CollatzEngine();
 
   @override

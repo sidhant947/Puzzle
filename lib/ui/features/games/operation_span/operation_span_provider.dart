@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'operation_span_engine.dart';
-
-part 'operation_span_provider.g.dart';
-
 enum OperationSpanPhase { math, letter, recall, result }
 
 class OperationSpanState {
@@ -65,9 +62,9 @@ class OperationSpanState {
     );
   }
 }
+final operationSpanNotifierProvider = NotifierProvider.autoDispose<OperationSpanNotifier, OperationSpanState>(OperationSpanNotifier.new);
 
-@riverpod
-class OperationSpanNotifier extends _$OperationSpanNotifier {
+class OperationSpanNotifier extends AutoDisposeNotifier<OperationSpanState> {
   final _engine = OperationSpanEngine();
   Timer? _timer;
 

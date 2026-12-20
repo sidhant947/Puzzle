@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'futoshiki_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'futoshiki_provider.g.dart';
-
 class FutoshikiState {
   final FutoshikiLevel level;
   final List<List<int?>> currentGrid;
@@ -35,9 +32,9 @@ class FutoshikiState {
     );
   }
 }
+final futoshikiNotifierProvider = NotifierProvider.autoDispose<FutoshikiNotifier, FutoshikiState>(FutoshikiNotifier.new);
 
-@riverpod
-class FutoshikiNotifier extends _$FutoshikiNotifier {
+class FutoshikiNotifier extends AutoDisposeNotifier<FutoshikiState> {
   final _engine = FutoshikiEngine();
 
   @override

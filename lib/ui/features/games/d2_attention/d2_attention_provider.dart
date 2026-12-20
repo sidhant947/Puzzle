@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'd2_attention_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'd2_attention_provider.g.dart';
-
 class D2AttentionState {
   final List<D2Item> board;
   final Set<int> selectedIds;
@@ -43,9 +40,9 @@ class D2AttentionState {
     );
   }
 }
+final d2AttentionNotifierProvider = NotifierProvider.autoDispose<D2AttentionNotifier, D2AttentionState>(D2AttentionNotifier.new);
 
-@riverpod
-class D2AttentionNotifier extends _$D2AttentionNotifier {
+class D2AttentionNotifier extends AutoDisposeNotifier<D2AttentionState> {
   final D2AttentionEngine _engine = D2AttentionEngine();
   static const int maxBoards = 3;
 

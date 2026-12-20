@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'anagram_definition_engine.dart';
-
-part 'anagram_definition_provider.g.dart';
-
 class AnagramDefinitionState {
   final String scrambled;
   final String target;
@@ -42,9 +39,9 @@ class AnagramDefinitionState {
     );
   }
 }
+final anagramDefinitionNotifierProvider = NotifierProvider.autoDispose<AnagramDefinitionNotifier, AnagramDefinitionState>(AnagramDefinitionNotifier.new);
 
-@riverpod
-class AnagramDefinitionNotifier extends _$AnagramDefinitionNotifier {
+class AnagramDefinitionNotifier extends AutoDisposeNotifier<AnagramDefinitionState> {
   final _engine = AnagramDefinitionEngine();
 
   @override

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'letter_frequency_scan_engine.dart';
-
-part 'letter_frequency_scan_provider.g.dart';
-
 class LetterFrequencyScanState {
   final String paragraph;
   final String targetLetter;
@@ -38,9 +35,9 @@ class LetterFrequencyScanState {
     );
   }
 }
+final letterFrequencyScanNotifierProvider = NotifierProvider.autoDispose<LetterFrequencyScanNotifier, LetterFrequencyScanState>(LetterFrequencyScanNotifier.new);
 
-@riverpod
-class LetterFrequencyScanNotifier extends _$LetterFrequencyScanNotifier {
+class LetterFrequencyScanNotifier extends AutoDisposeNotifier<LetterFrequencyScanState> {
   final _engine = LetterFrequencyScanEngine();
 
   @override

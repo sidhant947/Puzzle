@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'rotating_maze_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'rotating_maze_provider.g.dart';
-
 class RotatingMazeState {
   final List<List<int>> grid;
   final int size;
@@ -59,9 +56,9 @@ class RotatingMazeState {
     );
   }
 }
+final rotatingMazeNotifierProvider = NotifierProvider.autoDispose<RotatingMazeNotifier, RotatingMazeState>(RotatingMazeNotifier.new);
 
-@riverpod
-class RotatingMazeNotifier extends _$RotatingMazeNotifier {
+class RotatingMazeNotifier extends AutoDisposeNotifier<RotatingMazeState> {
   final _engine = RotatingMazeEngine();
 
   @override

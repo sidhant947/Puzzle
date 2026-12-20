@@ -17,7 +17,8 @@ class FutoshikiLevel {
 }
 
 class FutoshikiEngine {
-  final Random _random = Random();
+  final Random _random;
+  FutoshikiEngine({Random? random}) : _random = random ?? Random();
 
   FutoshikiLevel generateLevel({int size = 4}) {
     final solution = _generateLatinSquare(size);

@@ -1,16 +1,15 @@
+import 'dart:math';
 
 class SkyscrapersEngine {
+  final Random? _random;
+  SkyscrapersEngine({Random? random}) : _random = random;
 
   Map<String, dynamic> generateLevel({int size = 4}) {
-    // 1. Generate a Latin Square of size N
-    // 2. Calculate clues for the edges
-    
     List<List<int>> solution = List.generate(size, (r) => List.generate(size, (c) => ((r + c) % size) + 1));
     
-    // Shuffle rows and cols
-    solution.shuffle();
+    solution.shuffle(_random);
     solution = _transpose(solution);
-    solution.shuffle();
+    solution.shuffle(_random);
     solution = _transpose(solution);
 
     // Calculate clues

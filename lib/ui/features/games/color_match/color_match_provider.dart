@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'color_match_engine.dart';
-
-part 'color_match_provider.g.dart';
-
 class ColorMatchState {
   final Color targetColor;
   final Color currentColor;
@@ -31,9 +28,9 @@ class ColorMatchState {
     );
   }
 }
+final colorMatchNotifierProvider = NotifierProvider.autoDispose<ColorMatchNotifier, ColorMatchState>(ColorMatchNotifier.new);
 
-@riverpod
-class ColorMatchNotifier extends _$ColorMatchNotifier {
+class ColorMatchNotifier extends AutoDisposeNotifier<ColorMatchState> {
   final _engine = ColorMatchEngine();
 
   @override

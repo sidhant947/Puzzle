@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'block_count_3d_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'block_count_3d_provider.g.dart';
-
 class BlockCount3DState {
   final List<List<int>> grid;
   final int totalBlocks;
@@ -45,9 +42,9 @@ class BlockCount3DState {
 }
 
 const Object _sentinel = Object();
+final blockCount3DNotifierProvider = NotifierProvider.autoDispose<BlockCount3DNotifier, BlockCount3DState>(BlockCount3DNotifier.new);
 
-@riverpod
-class BlockCount3DNotifier extends _$BlockCount3DNotifier {
+class BlockCount3DNotifier extends AutoDisposeNotifier<BlockCount3DState> {
   final _engine = BlockCount3DEngine();
 
   @override

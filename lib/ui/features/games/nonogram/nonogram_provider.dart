@@ -1,10 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'nonogram_engine.dart';
-
-part 'nonogram_provider.g.dart';
-
 class NonogramState {
   final List<List<int>> grid;
   final List<List<int>> rowClues;
@@ -33,9 +30,9 @@ class NonogramState {
     );
   }
 }
+final nonogramNotifierProvider = AsyncNotifierProvider.autoDispose<NonogramNotifier, NonogramState>(NonogramNotifier.new);
 
-@riverpod
-class NonogramNotifier extends _$NonogramNotifier {
+class NonogramNotifier extends AutoDisposeAsyncNotifier<NonogramState> {
   static const int defaultSize = 8; // Increased for more challenge
 
   @override

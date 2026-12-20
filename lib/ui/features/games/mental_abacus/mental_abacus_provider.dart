@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'mental_abacus_engine.dart';
-
-part 'mental_abacus_provider.g.dart';
-
 class AbacusRodState {
   final bool heavenDown; // true if the 5-bead is down (active if it's towards the bar)
   final int earthUpCount; // 0-4 beads up (active if they are towards the bar)
@@ -64,9 +61,9 @@ class MentalAbacusState {
     );
   }
 }
+final mentalAbacusNotifierProvider = NotifierProvider.autoDispose<MentalAbacusNotifier, MentalAbacusState>(MentalAbacusNotifier.new);
 
-@riverpod
-class MentalAbacusNotifier extends _$MentalAbacusNotifier {
+class MentalAbacusNotifier extends AutoDisposeNotifier<MentalAbacusState> {
   final _engine = MentalAbacusEngine();
 
   @override

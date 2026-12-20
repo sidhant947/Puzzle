@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'mirror_image_engine.dart';
-
-part 'mirror_image_provider.g.dart';
-
 class MirrorImageState {
   final MirrorImageLevel level;
   final int? selectedIndex;
@@ -14,9 +11,9 @@ class MirrorImageState {
     return MirrorImageState(level: level, selectedIndex: selectedIndex, isSolved: isSolved ?? this.isSolved);
   }
 }
+final mirrorImageNotifierProvider = NotifierProvider.autoDispose<MirrorImageNotifier, MirrorImageState>(MirrorImageNotifier.new);
 
-@riverpod
-class MirrorImageNotifier extends _$MirrorImageNotifier {
+class MirrorImageNotifier extends AutoDisposeNotifier<MirrorImageState> {
   final _engine = MirrorImageEngine();
 
   @override

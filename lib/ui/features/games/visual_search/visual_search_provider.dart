@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'visual_search_engine.dart';
-
-part 'visual_search_provider.g.dart';
-
 class VisualSearchState {
   final List<String> symbols;
   final int targetIndex;
@@ -42,9 +39,9 @@ class VisualSearchState {
     );
   }
 }
+final visualSearchNotifierProvider = NotifierProvider.autoDispose<VisualSearchNotifier, VisualSearchState>(VisualSearchNotifier.new);
 
-@riverpod
-class VisualSearchNotifier extends _$VisualSearchNotifier {
+class VisualSearchNotifier extends AutoDisposeNotifier<VisualSearchState> {
   final _engine = VisualSearchEngine();
 
   @override

@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'rhyme_master_engine.dart';
-
-part 'rhyme_master_provider.g.dart';
-
 class RhymeMasterState {
   final RhymeMasterPuzzle? puzzle;
   final List<String> foundRhymes;
@@ -35,9 +32,9 @@ class RhymeMasterState {
     );
   }
 }
+final rhymeMasterNotifierProvider = NotifierProvider.autoDispose<RhymeMasterNotifier, RhymeMasterState>(RhymeMasterNotifier.new);
 
-@riverpod
-class RhymeMasterNotifier extends _$RhymeMasterNotifier {
+class RhymeMasterNotifier extends AutoDisposeNotifier<RhymeMasterState> {
   final _engine = RhymeMasterEngine();
   Timer? _timer;
 

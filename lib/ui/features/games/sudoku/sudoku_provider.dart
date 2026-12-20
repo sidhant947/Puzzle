@@ -1,10 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'sudoku_engine.dart';
-
-part 'sudoku_provider.g.dart';
-
 class SudokuState {
   final IList<IList<int>> initialBoard;
   final IList<IList<int>> currentBoard;
@@ -38,9 +35,9 @@ class SudokuState {
     );
   }
 }
+final sudokuNotifierProvider = AsyncNotifierProvider.autoDispose<SudokuNotifier, SudokuState>(SudokuNotifier.new);
 
-@riverpod
-class SudokuNotifier extends _$SudokuNotifier {
+class SudokuNotifier extends AutoDisposeAsyncNotifier<SudokuState> {
   static const int boardSize = 9;
 
   @override

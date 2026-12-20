@@ -33,9 +33,7 @@ class _KenKenScreenState extends ConsumerState<KenKenScreen> {
       barrierDismissible: false,
       builder: (context) => GameCompletionDialog(
         title: isVictory ? l10n.kenkenWinTitle : l10n.kenkenLoseTitle,
-        message: isVictory 
-            ? l10n.kenkenWinMessage 
-            : l10n.kenkenLoseMessage,
+        message: isVictory ? l10n.kenkenWinMessage : l10n.kenkenLoseMessage,
         isVictory: isVictory,
         onHome: () {
           Navigator.of(context).pop();

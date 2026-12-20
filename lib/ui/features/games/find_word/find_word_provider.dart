@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'find_word_engine.dart';
-
-part 'find_word_provider.g.dart';
-
 class FindWordState {
   final String targetWord;
   final List<String> guesses;
@@ -50,9 +47,9 @@ class FindWordState {
     );
   }
 }
+final findWordNotifierProvider = NotifierProvider.autoDispose<FindWordNotifier, FindWordState>(FindWordNotifier.new);
 
-@riverpod
-class FindWordNotifier extends _$FindWordNotifier {
+class FindWordNotifier extends AutoDisposeNotifier<FindWordState> {
   final _engine = FindWordEngine();
   Set<String> _wordList = {};
 

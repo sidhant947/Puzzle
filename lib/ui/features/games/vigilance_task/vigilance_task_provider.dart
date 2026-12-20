@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'vigilance_task_engine.dart';
-
-part 'vigilance_task_provider.g.dart';
-
 enum VigilancePhase { initial, active, result }
 
 class VigilanceState {
@@ -49,9 +46,9 @@ class VigilanceState {
     );
   }
 }
+final vigilanceNotifierProvider = NotifierProvider.autoDispose<VigilanceNotifier, VigilanceState>(VigilanceNotifier.new);
 
-@riverpod
-class VigilanceNotifier extends _$VigilanceNotifier {
+class VigilanceNotifier extends AutoDisposeNotifier<VigilanceState> {
   final _engine = VigilanceTaskEngine();
   Timer? _tickTimer;
   static const int maxSteps = 30;

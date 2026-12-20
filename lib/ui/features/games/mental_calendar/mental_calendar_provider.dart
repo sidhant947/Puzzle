@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'mental_calendar_engine.dart';
-
-part 'mental_calendar_provider.g.dart';
-
 enum MentalCalendarPhase { playing, result }
 
 class MentalCalendarState {
@@ -40,9 +37,9 @@ class MentalCalendarState {
     );
   }
 }
+final mentalCalendarNotifierProvider = NotifierProvider.autoDispose<MentalCalendarNotifier, MentalCalendarState>(MentalCalendarNotifier.new);
 
-@riverpod
-class MentalCalendarNotifier extends _$MentalCalendarNotifier {
+class MentalCalendarNotifier extends AutoDisposeNotifier<MentalCalendarState> {
   final _engine = MentalCalendarEngine();
 
   @override

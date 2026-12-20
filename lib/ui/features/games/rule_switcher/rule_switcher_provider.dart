@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'rule_switcher_engine.dart';
-
-part 'rule_switcher_provider.g.dart';
-
 class RuleSwitcherState {
   final SwitchRule rule;
   final int number;
@@ -56,9 +53,9 @@ class RuleSwitcherState {
     );
   }
 }
+final ruleSwitcherNotifierProvider = NotifierProvider.autoDispose<RuleSwitcherNotifier, RuleSwitcherState>(RuleSwitcherNotifier.new);
 
-@riverpod
-class RuleSwitcherNotifier extends _$RuleSwitcherNotifier {
+class RuleSwitcherNotifier extends AutoDisposeNotifier<RuleSwitcherState> {
   final _engine = RuleSwitcherEngine();
   Timer? _timer;
 

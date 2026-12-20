@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'semantic_link_engine.dart';
-
-part 'semantic_link_provider.g.dart';
-
 class SemanticLinkState {
   final SemanticLinkPuzzle? puzzle;
   final int score;
@@ -35,9 +32,9 @@ class SemanticLinkState {
     );
   }
 }
+final semanticLinkNotifierProvider = NotifierProvider.autoDispose<SemanticLinkNotifier, SemanticLinkState>(SemanticLinkNotifier.new);
 
-@riverpod
-class SemanticLinkNotifier extends _$SemanticLinkNotifier {
+class SemanticLinkNotifier extends AutoDisposeNotifier<SemanticLinkState> {
   final _engine = SemanticLinkEngine();
   Timer? _timer;
 

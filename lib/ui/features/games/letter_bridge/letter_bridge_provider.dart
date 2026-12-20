@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'letter_bridge_engine.dart';
-
-part 'letter_bridge_provider.g.dart';
-
 class LetterBridgeState {
   final String firstPart;
   final String secondPart;
@@ -38,9 +35,9 @@ class LetterBridgeState {
     );
   }
 }
+final letterBridgeNotifierProvider = NotifierProvider.autoDispose<LetterBridgeNotifier, LetterBridgeState>(LetterBridgeNotifier.new);
 
-@riverpod
-class LetterBridgeNotifier extends _$LetterBridgeNotifier {
+class LetterBridgeNotifier extends AutoDisposeNotifier<LetterBridgeState> {
   final _engine = LetterBridgeEngine();
 
   @override

@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sternberg_task_engine.dart';
-
-part 'sternberg_task_provider.g.dart';
-
 enum SternbergPhase { memorize, probe, feedback }
 
 class SternbergState {
@@ -57,9 +54,9 @@ class SternbergState {
     );
   }
 }
+final sternbergTaskNotifierProvider = NotifierProvider.autoDispose<SternbergTaskNotifier, SternbergState>(SternbergTaskNotifier.new);
 
-@riverpod
-class SternbergTaskNotifier extends _$SternbergTaskNotifier {
+class SternbergTaskNotifier extends AutoDisposeNotifier<SternbergState> {
   final _engine = SternbergTaskEngine();
   Timer? _timer;
 

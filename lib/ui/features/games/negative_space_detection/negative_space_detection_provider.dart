@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'negative_space_detection_engine.dart';
-
-part 'negative_space_detection_provider.g.dart';
-
 class NegativeSpaceDetectionState {
   final NegativeSpaceShape? target;
   final List<NegativeSpaceShape> options;
@@ -42,9 +39,9 @@ class NegativeSpaceDetectionState {
     );
   }
 }
+final negativeSpaceDetectionNotifierProvider = NotifierProvider.autoDispose<NegativeSpaceDetectionNotifier, NegativeSpaceDetectionState>(NegativeSpaceDetectionNotifier.new);
 
-@riverpod
-class NegativeSpaceDetectionNotifier extends _$NegativeSpaceDetectionNotifier {
+class NegativeSpaceDetectionNotifier extends AutoDisposeNotifier<NegativeSpaceDetectionState> {
   final _engine = NegativeSpaceDetectionEngine();
 
   @override

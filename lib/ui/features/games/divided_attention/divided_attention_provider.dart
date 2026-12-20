@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'divided_attention_engine.dart';
-
-part 'divided_attention_provider.g.dart';
-
 class DividedAttentionState {
   final DividedAttentionItem? leftItem;
   final DividedAttentionItem? rightItem;
@@ -35,9 +32,9 @@ class DividedAttentionState {
     );
   }
 }
+final dividedAttentionNotifierProvider = NotifierProvider.autoDispose<DividedAttentionNotifier, DividedAttentionState>(DividedAttentionNotifier.new);
 
-@riverpod
-class DividedAttentionNotifier extends _$DividedAttentionNotifier {
+class DividedAttentionNotifier extends AutoDisposeNotifier<DividedAttentionState> {
   final _engine = DividedAttentionEngine();
   Timer? _leftTimer;
   Timer? _rightTimer;

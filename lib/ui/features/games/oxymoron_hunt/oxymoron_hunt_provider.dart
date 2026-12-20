@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'oxymoron_hunt_engine.dart';
-
-part 'oxymoron_hunt_provider.g.dart';
-
 class OxymoronHuntState {
   final OxymoronHuntPuzzle? puzzle;
   final Set<String> selectedWords;
@@ -39,9 +36,9 @@ class OxymoronHuntState {
     );
   }
 }
+final oxymoronHuntNotifierProvider = NotifierProvider.autoDispose<OxymoronHuntNotifier, OxymoronHuntState>(OxymoronHuntNotifier.new);
 
-@riverpod
-class OxymoronHuntNotifier extends _$OxymoronHuntNotifier {
+class OxymoronHuntNotifier extends AutoDisposeNotifier<OxymoronHuntState> {
   final _engine = OxymoronHuntEngine();
   Timer? _timer;
 

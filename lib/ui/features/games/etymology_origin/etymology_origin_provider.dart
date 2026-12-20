@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'etymology_origin_engine.dart';
-
-part 'etymology_origin_provider.g.dart';
-
 class EtymologyOriginState {
   final String word;
   final String correctLanguage;
@@ -46,9 +43,9 @@ class EtymologyOriginState {
     );
   }
 }
+final etymologyOriginNotifierProvider = NotifierProvider.autoDispose<EtymologyOriginNotifier, EtymologyOriginState>(EtymologyOriginNotifier.new);
 
-@riverpod
-class EtymologyOriginNotifier extends _$EtymologyOriginNotifier {
+class EtymologyOriginNotifier extends AutoDisposeNotifier<EtymologyOriginState> {
   final _engine = EtymologyOriginEngine();
 
   @override

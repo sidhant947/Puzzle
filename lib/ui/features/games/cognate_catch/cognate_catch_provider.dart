@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'cognate_catch_engine.dart';
-
-part 'cognate_catch_provider.g.dart';
-
 class CognateCatchState {
   final String word1;
   final String word2;
@@ -50,9 +47,9 @@ class CognateCatchState {
     );
   }
 }
+final cognateCatchNotifierProvider = NotifierProvider.autoDispose<CognateCatchNotifier, CognateCatchState>(CognateCatchNotifier.new);
 
-@riverpod
-class CognateCatchNotifier extends _$CognateCatchNotifier {
+class CognateCatchNotifier extends AutoDisposeNotifier<CognateCatchState> {
   final _engine = CognateCatchEngine();
 
   @override

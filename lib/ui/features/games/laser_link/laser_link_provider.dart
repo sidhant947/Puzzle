@@ -1,12 +1,9 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'laser_link_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'laser_link_provider.g.dart';
-
 class LaserLinkState {
   final int size;
   final Point<int> sourcePos;
@@ -50,9 +47,9 @@ class LaserLinkState {
     );
   }
 }
+final laserLinkNotifierProvider = NotifierProvider.autoDispose<LaserLinkNotifier, LaserLinkState>(LaserLinkNotifier.new);
 
-@riverpod
-class LaserLinkNotifier extends _$LaserLinkNotifier {
+class LaserLinkNotifier extends AutoDisposeNotifier<LaserLinkState> {
   @override
   LaserLinkState build() {
     return LaserLinkState(isLoading: true);

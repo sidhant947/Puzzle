@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sequence_sleuth_engine.dart';
-
-part 'sequence_sleuth_provider.g.dart';
-
 class SequenceSleuthState {
   final SequenceProblem currentProblem;
   final String currentInput;
@@ -43,9 +40,9 @@ class SequenceSleuthState {
     );
   }
 }
+final sequenceSleuthNotifierProvider = NotifierProvider.autoDispose<SequenceSleuthNotifier, SequenceSleuthState>(SequenceSleuthNotifier.new);
 
-@riverpod
-class SequenceSleuthNotifier extends _$SequenceSleuthNotifier {
+class SequenceSleuthNotifier extends AutoDisposeNotifier<SequenceSleuthState> {
   final _engine = SequenceSleuthEngine();
   Timer? _timer;
 

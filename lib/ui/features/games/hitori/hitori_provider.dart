@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'hitori_engine.dart';
-
-part 'hitori_provider.g.dart';
-
 /// Visual marking of a cell while solving.
 /// [unknown] (grey) is the default, [keep] (white) marks a cell to keep,
 /// and [shaded] (black) marks a cell to shade.
@@ -36,9 +33,9 @@ class HitoriState {
     );
   }
 }
+final hitoriNotifierProvider = NotifierProvider.autoDispose<HitoriNotifier, HitoriState>(HitoriNotifier.new);
 
-@riverpod
-class HitoriNotifier extends _$HitoriNotifier {
+class HitoriNotifier extends AutoDisposeNotifier<HitoriState> {
   final _engine = HitoriEngine();
 
   @override

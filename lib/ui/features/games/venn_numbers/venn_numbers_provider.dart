@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'venn_numbers_engine.dart';
-
-part 'venn_numbers_provider.g.dart';
-
 class VennNumbersState {
   final VennProblem currentProblem;
   final int score;
@@ -35,9 +32,9 @@ class VennNumbersState {
     );
   }
 }
+final vennNumbersNotifierProvider = NotifierProvider.autoDispose<VennNumbersNotifier, VennNumbersState>(VennNumbersNotifier.new);
 
-@riverpod
-class VennNumbersNotifier extends _$VennNumbersNotifier {
+class VennNumbersNotifier extends AutoDisposeNotifier<VennNumbersState> {
   final _engine = VennNumbersEngine();
   Timer? _timer;
 

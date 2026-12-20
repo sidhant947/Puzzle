@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'slitherlink_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'slitherlink_provider.g.dart';
-
 class SlitherlinkState {
   final SlitherlinkLevel level;
   final List<List<bool>> currentHEdges;
@@ -31,9 +28,9 @@ class SlitherlinkState {
     );
   }
 }
+final slitherlinkNotifierProvider = NotifierProvider.autoDispose<SlitherlinkNotifier, SlitherlinkState>(SlitherlinkNotifier.new);
 
-@riverpod
-class SlitherlinkNotifier extends _$SlitherlinkNotifier {
+class SlitherlinkNotifier extends AutoDisposeNotifier<SlitherlinkState> {
   final _engine = SlitherlinkEngine();
 
   @override

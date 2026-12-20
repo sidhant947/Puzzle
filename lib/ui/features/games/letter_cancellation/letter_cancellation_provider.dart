@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'letter_cancellation_engine.dart';
-
-part 'letter_cancellation_provider.g.dart';
-
 class LetterCancellationState {
   final String target;
   final List<String> grid;
@@ -51,9 +48,9 @@ class LetterCancellationState {
     );
   }
 }
+final letterCancellationNotifierProvider = NotifierProvider.autoDispose<LetterCancellationNotifier, LetterCancellationState>(LetterCancellationNotifier.new);
 
-@riverpod
-class LetterCancellationNotifier extends _$LetterCancellationNotifier {
+class LetterCancellationNotifier extends AutoDisposeNotifier<LetterCancellationState> {
   final _engine = LetterCancellationEngine();
   Timer? _timer;
 

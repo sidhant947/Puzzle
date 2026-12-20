@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'n_back_engine.dart';
-
-part 'n_back_provider.g.dart';
-
 class NBackState {
   final List<String> history;
   final String currentSymbol;
@@ -47,9 +44,9 @@ class NBackState {
     );
   }
 }
+final nBackNotifierProvider = NotifierProvider.autoDispose<NBackNotifier, NBackState>(NBackNotifier.new);
 
-@riverpod
-class NBackNotifier extends _$NBackNotifier {
+class NBackNotifier extends AutoDisposeNotifier<NBackState> {
   final _engine = NBackEngine();
   Timer? _gameTimer;
   Timer? _symbolTimer;

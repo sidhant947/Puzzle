@@ -1,10 +1,7 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/haptic_feedback.dart';
 import 'path_finder_engine.dart';
-
-part 'path_finder_provider.g.dart';
-
 class PathFinderState {
   final List<Point<int>> requiredNodes;
   final List<Point<int>> currentPath;
@@ -28,9 +25,9 @@ class PathFinderState {
     );
   }
 }
+final pathFinderNotifierProvider = NotifierProvider.autoDispose<PathFinderNotifier, PathFinderState>(PathFinderNotifier.new);
 
-@riverpod
-class PathFinderNotifier extends _$PathFinderNotifier {
+class PathFinderNotifier extends AutoDisposeNotifier<PathFinderState> {
   final _engine = PathFinderEngine();
 
   @override

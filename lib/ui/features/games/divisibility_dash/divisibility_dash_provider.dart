@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'divisibility_dash_engine.dart';
-
-part 'divisibility_dash_provider.g.dart';
-
 class DivisibilityDashState {
   final DivisibilityProblem currentProblem;
   final List<int> selectedDivisors;
@@ -43,9 +40,9 @@ class DivisibilityDashState {
     );
   }
 }
+final divisibilityDashNotifierProvider = NotifierProvider.autoDispose<DivisibilityDashNotifier, DivisibilityDashState>(DivisibilityDashNotifier.new);
 
-@riverpod
-class DivisibilityDashNotifier extends _$DivisibilityDashNotifier {
+class DivisibilityDashNotifier extends AutoDisposeNotifier<DivisibilityDashState> {
   final _engine = DivisibilityDashEngine();
   Timer? _timer;
 

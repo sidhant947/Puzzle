@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'syllable_stack_engine.dart';
-
-part 'syllable_stack_provider.g.dart';
-
 class SyllableStackState {
   final SyllableStackPuzzle? puzzle;
   final List<String> currentStack;
@@ -43,9 +40,9 @@ class SyllableStackState {
     );
   }
 }
+final syllableStackNotifierProvider = NotifierProvider.autoDispose<SyllableStackNotifier, SyllableStackState>(SyllableStackNotifier.new);
 
-@riverpod
-class SyllableStackNotifier extends _$SyllableStackNotifier {
+class SyllableStackNotifier extends AutoDisposeNotifier<SyllableStackState> {
   final _engine = SyllableStackEngine();
   Timer? _timer;
 

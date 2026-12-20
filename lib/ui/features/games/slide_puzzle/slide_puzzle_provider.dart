@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'slide_puzzle_engine.dart';
-
-part 'slide_puzzle_provider.g.dart';
-
 class SlidePuzzleState {
   final List<int> board;
   final bool isSolved;
@@ -26,9 +23,9 @@ class SlidePuzzleState {
     );
   }
 }
+final slidePuzzleNotifierProvider = NotifierProvider.autoDispose<SlidePuzzleNotifier, SlidePuzzleState>(SlidePuzzleNotifier.new);
 
-@riverpod
-class SlidePuzzleNotifier extends _$SlidePuzzleNotifier {
+class SlidePuzzleNotifier extends AutoDisposeNotifier<SlidePuzzleState> {
   final _engine = SlidePuzzleEngine();
 
   @override

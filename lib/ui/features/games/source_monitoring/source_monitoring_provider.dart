@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'source_monitoring_engine.dart';
-
-part 'source_monitoring_provider.g.dart';
-
 enum SourceMonitoringPhase { memo, recall, complete }
 
 class SourceMonitoringState {
@@ -37,9 +34,9 @@ class SourceMonitoringState {
     );
   }
 }
+final sourceMonitoringNotifierProvider = NotifierProvider.autoDispose<SourceMonitoringNotifier, SourceMonitoringState>(SourceMonitoringNotifier.new);
 
-@riverpod
-class SourceMonitoringNotifier extends _$SourceMonitoringNotifier {
+class SourceMonitoringNotifier extends AutoDisposeNotifier<SourceMonitoringState> {
   final _engine = SourceMonitoringEngine();
 
   @override

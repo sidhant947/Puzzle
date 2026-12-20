@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'perspective_taking_engine.dart';
-
-part 'perspective_taking_provider.g.dart';
-
 class PerspectiveTakingState {
   final List<Cube> cubes;
   final List<List<Color?>> topView;
@@ -47,9 +44,9 @@ class PerspectiveTakingState {
     );
   }
 }
+final perspectiveTakingNotifierProvider = NotifierProvider.autoDispose<PerspectiveTakingNotifier, PerspectiveTakingState>(PerspectiveTakingNotifier.new);
 
-@riverpod
-class PerspectiveTakingNotifier extends _$PerspectiveTakingNotifier {
+class PerspectiveTakingNotifier extends AutoDisposeNotifier<PerspectiveTakingState> {
   final _engine = PerspectiveTakingEngine();
 
   @override

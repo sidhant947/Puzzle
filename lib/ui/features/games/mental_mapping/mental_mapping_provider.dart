@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'mental_mapping_engine.dart';
-
-part 'mental_mapping_provider.g.dart';
-
 enum MentalMappingStatus { memorizing, playing, success, failure }
 
 class MentalMappingState {
@@ -47,9 +44,9 @@ class MentalMappingState {
     );
   }
 }
+final mentalMappingNotifierProvider = NotifierProvider.autoDispose<MentalMappingNotifier, MentalMappingState>(MentalMappingNotifier.new);
 
-@riverpod
-class MentalMappingNotifier extends _$MentalMappingNotifier {
+class MentalMappingNotifier extends AutoDisposeNotifier<MentalMappingState> {
   @override
   MentalMappingState build() {
     return _createGame();

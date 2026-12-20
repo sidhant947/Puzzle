@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'digit_span_reverse_engine.dart';
-
-part 'digit_span_reverse_provider.g.dart';
-
 enum DigitSpanPhase { sequence, input, result }
 
 class DigitSpanState {
@@ -41,9 +38,9 @@ class DigitSpanState {
     );
   }
 }
+final digitSpanReverseNotifierProvider = NotifierProvider.autoDispose<DigitSpanReverseNotifier, DigitSpanState>(DigitSpanReverseNotifier.new);
 
-@riverpod
-class DigitSpanReverseNotifier extends _$DigitSpanReverseNotifier {
+class DigitSpanReverseNotifier extends AutoDisposeNotifier<DigitSpanState> {
   final _engine = DigitSpanReverseEngine();
   Timer? _timer;
 

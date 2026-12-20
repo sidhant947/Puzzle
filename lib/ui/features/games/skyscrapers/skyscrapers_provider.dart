@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'skyscrapers_engine.dart';
-
-part 'skyscrapers_provider.g.dart';
-
 class SkyscrapersState {
   final IList<IList<int>> grid;
   final IList<int> top;
@@ -43,9 +40,9 @@ class SkyscrapersState {
     );
   }
 }
+final skyscrapersNotifierProvider = NotifierProvider.autoDispose<SkyscrapersNotifier, SkyscrapersState>(SkyscrapersNotifier.new);
 
-@riverpod
-class SkyscrapersNotifier extends _$SkyscrapersNotifier {
+class SkyscrapersNotifier extends AutoDisposeNotifier<SkyscrapersState> {
   final _engine = SkyscrapersEngine();
 
   @override

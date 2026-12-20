@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sentence_unscramble_engine.dart';
-
-part 'sentence_unscramble_provider.g.dart';
-
 class SentenceUnscrambleState {
   final SentenceUnscramblePuzzle? puzzle;
   final List<String> currentWords;
@@ -43,9 +40,9 @@ class SentenceUnscrambleState {
     );
   }
 }
+final sentenceUnscrambleNotifierProvider = NotifierProvider.autoDispose<SentenceUnscrambleNotifier, SentenceUnscrambleState>(SentenceUnscrambleNotifier.new);
 
-@riverpod
-class SentenceUnscrambleNotifier extends _$SentenceUnscrambleNotifier {
+class SentenceUnscrambleNotifier extends AutoDisposeNotifier<SentenceUnscrambleState> {
   final _engine = SentenceUnscrambleEngine();
   Timer? _timer;
 

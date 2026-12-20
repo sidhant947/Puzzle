@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'bridges_engine.dart';
-
-part 'bridges_provider.g.dart';
-
 class BridgesState {
   final BridgesBoard board;
   final List<BridgesConnection> connections;
@@ -31,9 +28,9 @@ class BridgesState {
     );
   }
 }
+final bridgesNotifierProvider = NotifierProvider.autoDispose<BridgesNotifier, BridgesState>(BridgesNotifier.new);
 
-@riverpod
-class BridgesNotifier extends _$BridgesNotifier {
+class BridgesNotifier extends AutoDisposeNotifier<BridgesState> {
   final _engine = BridgesEngine();
 
   @override

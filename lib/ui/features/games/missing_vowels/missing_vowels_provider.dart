@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'missing_vowels_engine.dart';
-
-part 'missing_vowels_provider.g.dart';
-
 class MissingVowelsState {
   final String targetWord;
   final String hiddenWord;
@@ -42,9 +39,9 @@ class MissingVowelsState {
     );
   }
 }
+final missingVowelsNotifierProvider = NotifierProvider.autoDispose<MissingVowelsNotifier, MissingVowelsState>(MissingVowelsNotifier.new);
 
-@riverpod
-class MissingVowelsNotifier extends _$MissingVowelsNotifier {
+class MissingVowelsNotifier extends AutoDisposeNotifier<MissingVowelsState> {
   final _engine = MissingVowelsEngine();
   List<String> _wordList = [];
 

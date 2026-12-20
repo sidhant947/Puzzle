@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'word_surge_engine.dart';
-
-part 'word_surge_provider.g.dart';
-
 class WordSurgeState {
   final WordSurgeChallenge? currentChallenge;
   final int score;
@@ -47,9 +44,9 @@ class WordSurgeState {
     );
   }
 }
+final wordSurgeNotifierProvider = NotifierProvider.autoDispose<WordSurgeNotifier, WordSurgeState>(WordSurgeNotifier.new);
 
-@riverpod
-class WordSurgeNotifier extends _$WordSurgeNotifier {
+class WordSurgeNotifier extends AutoDisposeNotifier<WordSurgeState> {
   final _engine = WordSurgeEngine();
   Timer? _timer;
 

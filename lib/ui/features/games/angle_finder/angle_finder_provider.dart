@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'angle_finder_engine.dart';
-
-part 'angle_finder_provider.g.dart';
-
 class AngleFinderState {
   final AngleProblem? currentProblem;
   final bool isGameOver;
@@ -38,9 +35,9 @@ class AngleFinderState {
     );
   }
 }
+final angleFinderNotifierProvider = NotifierProvider.autoDispose<AngleFinderNotifier, AngleFinderState>(AngleFinderNotifier.new);
 
-@riverpod
-class AngleFinderNotifier extends _$AngleFinderNotifier {
+class AngleFinderNotifier extends AutoDisposeNotifier<AngleFinderState> {
   final _engine = AngleFinderEngine();
 
   @override

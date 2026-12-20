@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'logical_syllogisms_engine.dart';
-
-part 'logical_syllogisms_provider.g.dart';
-
 class LogicalSyllogismsState {
   final LogicalSyllogismPuzzle? puzzle;
   final int score;
@@ -48,9 +45,9 @@ class LogicalSyllogismsState {
     );
   }
 }
+final logicalSyllogismsNotifierProvider = NotifierProvider.autoDispose<LogicalSyllogismsNotifier, LogicalSyllogismsState>(LogicalSyllogismsNotifier.new);
 
-@riverpod
-class LogicalSyllogismsNotifier extends _$LogicalSyllogismsNotifier {
+class LogicalSyllogismsNotifier extends AutoDisposeNotifier<LogicalSyllogismsState> {
   final _engine = LogicalSyllogismsEngine();
   Timer? _timer;
 

@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'mirror_tracing_engine.dart';
-
-part 'mirror_tracing_provider.g.dart';
-
 class MirrorTracingState {
   final List<Offset> targetPath;
   final List<Offset> userTrace;
@@ -47,9 +44,9 @@ class MirrorTracingState {
     );
   }
 }
+final mirrorTracingNotifierProvider = NotifierProvider.autoDispose<MirrorTracingNotifier, MirrorTracingState>(MirrorTracingNotifier.new);
 
-@riverpod
-class MirrorTracingNotifier extends _$MirrorTracingNotifier {
+class MirrorTracingNotifier extends AutoDisposeNotifier<MirrorTracingState> {
   final _engine = MirrorTracingEngine();
   static const double tolerance = 35.0; // Increased tolerance for better mobile feel
 

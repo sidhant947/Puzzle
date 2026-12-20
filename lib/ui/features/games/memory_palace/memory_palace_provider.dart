@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'memory_palace_engine.dart';
-
-part 'memory_palace_provider.g.dart';
-
 enum MemoryPalaceStatus { memorizing, recalling, success, failure }
 
 class MemoryPalaceState {
@@ -43,9 +40,9 @@ class MemoryPalaceState {
 class _Unset {
   const _Unset();
 }
+final memoryPalaceNotifierProvider = NotifierProvider.autoDispose<MemoryPalaceNotifier, MemoryPalaceState>(MemoryPalaceNotifier.new);
 
-@riverpod
-class MemoryPalaceNotifier extends _$MemoryPalaceNotifier {
+class MemoryPalaceNotifier extends AutoDisposeNotifier<MemoryPalaceState> {
   @override
   MemoryPalaceState build() {
     return _createGame();

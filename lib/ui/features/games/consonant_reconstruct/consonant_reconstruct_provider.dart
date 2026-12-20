@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'consonant_reconstruct_engine.dart';
-
-part 'consonant_reconstruct_provider.g.dart';
-
 class ConsonantReconstructState {
   final ConsonantReconstructPuzzle? puzzle;
   final List<String> userConsonants;
@@ -39,9 +36,9 @@ class ConsonantReconstructState {
     );
   }
 }
+final consonantReconstructNotifierProvider = NotifierProvider.autoDispose<ConsonantReconstructNotifier, ConsonantReconstructState>(ConsonantReconstructNotifier.new);
 
-@riverpod
-class ConsonantReconstructNotifier extends _$ConsonantReconstructNotifier {
+class ConsonantReconstructNotifier extends AutoDisposeNotifier<ConsonantReconstructState> {
   final _engine = ConsonantReconstructEngine();
   Timer? _timer;
 

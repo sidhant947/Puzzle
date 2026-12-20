@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'phonetic_guess_engine.dart';
-
-part 'phonetic_guess_provider.g.dart';
-
 class PhoneticGuessState {
   final String targetWord;
   final String ipa;
@@ -42,9 +39,9 @@ class PhoneticGuessState {
     );
   }
 }
+final phoneticGuessNotifierProvider = NotifierProvider.autoDispose<PhoneticGuessNotifier, PhoneticGuessState>(PhoneticGuessNotifier.new);
 
-@riverpod
-class PhoneticGuessNotifier extends _$PhoneticGuessNotifier {
+class PhoneticGuessNotifier extends AutoDisposeNotifier<PhoneticGuessState> {
   final _engine = PhoneticGuessEngine();
 
   @override

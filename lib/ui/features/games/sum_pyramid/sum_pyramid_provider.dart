@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'sum_pyramid_engine.dart';
-
-part 'sum_pyramid_provider.g.dart';
-
 class SumPyramidState {
   final SumPyramidLevel? currentLevel;
   final int score;
@@ -48,9 +45,9 @@ class SumPyramidState {
     );
   }
 }
+final sumPyramidNotifierProvider = NotifierProvider.autoDispose<SumPyramidNotifier, SumPyramidState>(SumPyramidNotifier.new);
 
-@riverpod
-class SumPyramidNotifier extends _$SumPyramidNotifier {
+class SumPyramidNotifier extends AutoDisposeNotifier<SumPyramidState> {
   final _engine = SumPyramidEngine();
   Timer? _timer;
 

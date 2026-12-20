@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'grammar_police_engine.dart';
-
-part 'grammar_police_provider.g.dart';
-
 class GrammarPoliceState {
   final GrammarSentence? currentSentence;
   final int score;
@@ -34,9 +31,9 @@ class GrammarPoliceState {
     );
   }
 }
+final grammarPoliceNotifierProvider = NotifierProvider.autoDispose<GrammarPoliceNotifier, GrammarPoliceState>(GrammarPoliceNotifier.new);
 
-@riverpod
-class GrammarPoliceNotifier extends _$GrammarPoliceNotifier {
+class GrammarPoliceNotifier extends AutoDisposeNotifier<GrammarPoliceState> {
   @override
   GrammarPoliceState build() {
     return GrammarPoliceState();

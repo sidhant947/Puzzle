@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'spatial_cabinet_memory_provider.g.dart';
-
 enum CabinetPhase { showingCabinet, prompting, result }
 
 class CabinetItem {
@@ -73,9 +70,9 @@ class SpatialCabinetMemoryState {
     );
   }
 }
+final spatialCabinetMemoryNotifierProvider = NotifierProvider.autoDispose<SpatialCabinetMemoryNotifier, SpatialCabinetMemoryState>(SpatialCabinetMemoryNotifier.new);
 
-@riverpod
-class SpatialCabinetMemoryNotifier extends _$SpatialCabinetMemoryNotifier {
+class SpatialCabinetMemoryNotifier extends AutoDisposeNotifier<SpatialCabinetMemoryState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _displayTimer;

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'odd_one_out_engine.dart';
-
-part 'odd_one_out_provider.g.dart';
-
 class OddOneOutState {
   final OddOneOutLevel level;
   final int score;
@@ -34,9 +31,9 @@ class OddOneOutState {
     );
   }
 }
+final oddOneOutNotifierProvider = NotifierProvider.autoDispose<OddOneOutNotifier, OddOneOutState>(OddOneOutNotifier.new);
 
-@riverpod
-class OddOneOutNotifier extends _$OddOneOutNotifier {
+class OddOneOutNotifier extends AutoDisposeNotifier<OddOneOutState> {
   final _engine = OddOneOutEngine();
   static const int initialTime = 20;
 

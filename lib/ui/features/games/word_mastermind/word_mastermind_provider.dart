@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'word_mastermind_engine.dart';
-
-part 'word_mastermind_provider.g.dart';
-
 class MastermindGuess {
   final String guess;
   final int bulls;
@@ -42,9 +39,9 @@ class WordMastermindState {
     );
   }
 }
+final wordMastermindNotifierProvider = NotifierProvider.autoDispose<WordMastermindNotifier, WordMastermindState>(WordMastermindNotifier.new);
 
-@riverpod
-class WordMastermindNotifier extends _$WordMastermindNotifier {
+class WordMastermindNotifier extends AutoDisposeNotifier<WordMastermindState> {
   final _engine = WordMastermindEngine();
 
   @override

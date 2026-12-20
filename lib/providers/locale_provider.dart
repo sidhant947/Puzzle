@@ -1,14 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'locale_provider.g.dart';
+final localeNotifierProvider =
+    NotifierProvider.autoDispose<LocaleNotifier, Locale?>(LocaleNotifier.new);
 
-/// Persists the user-selected app locale (or `null` for system default).
-///
-/// Mirrors the Hive-backed pattern used by [ThemeNotifier].
-@riverpod
-class LocaleNotifier extends _$LocaleNotifier {
+class LocaleNotifier extends AutoDisposeNotifier<Locale?> {
   static const String _boxName = 'app_settings';
   static const String _localeKey = 'locale_code';
   static Box? _cachedBox;

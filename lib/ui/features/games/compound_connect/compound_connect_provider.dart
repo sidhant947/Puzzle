@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'compound_connect_engine.dart';
-
-part 'compound_connect_provider.g.dart';
-
 class CompoundConnectState {
   final String prefix;
   final String correctSuffix;
@@ -42,9 +39,9 @@ class CompoundConnectState {
     );
   }
 }
+final compoundConnectNotifierProvider = NotifierProvider.autoDispose<CompoundConnectNotifier, CompoundConnectState>(CompoundConnectNotifier.new);
 
-@riverpod
-class CompoundConnectNotifier extends _$CompoundConnectNotifier {
+class CompoundConnectNotifier extends AutoDisposeNotifier<CompoundConnectState> {
   final _engine = CompoundConnectEngine();
 
   @override

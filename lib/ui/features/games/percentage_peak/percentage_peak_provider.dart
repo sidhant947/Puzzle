@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'percentage_peak_engine.dart';
-
-part 'percentage_peak_provider.g.dart';
-
 class PercentagePeakState {
   final PercentageQuestion currentQuestion;
   final String currentInput;
@@ -39,9 +36,9 @@ class PercentagePeakState {
     );
   }
 }
+final percentagePeakNotifierProvider = NotifierProvider.autoDispose<PercentagePeakNotifier, PercentagePeakState>(PercentagePeakNotifier.new);
 
-@riverpod
-class PercentagePeakNotifier extends _$PercentagePeakNotifier {
+class PercentagePeakNotifier extends AutoDisposeNotifier<PercentagePeakState> {
   final _engine = PercentagePeakEngine();
   Timer? _timer;
 

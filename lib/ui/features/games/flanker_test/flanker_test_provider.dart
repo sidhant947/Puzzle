@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'flanker_test_engine.dart';
-
-part 'flanker_test_provider.g.dart';
-
 class FlankerTestState {
   final String currentDisplay;
   final int targetDirection;
@@ -43,9 +40,9 @@ class FlankerTestState {
     );
   }
 }
+final flankerTestNotifierProvider = NotifierProvider.autoDispose<FlankerTestNotifier, FlankerTestState>(FlankerTestNotifier.new);
 
-@riverpod
-class FlankerTestNotifier extends _$FlankerTestNotifier {
+class FlankerTestNotifier extends AutoDisposeNotifier<FlankerTestState> {
   final _engine = FlankerEngine();
   Timer? _timer;
 

@@ -16,7 +16,8 @@ class HueSortLevel {
 }
 
 class HueSortEngine {
-  final Random _random = Random();
+  final Random _random;
+  HueSortEngine({Random? random}) : _random = random ?? Random();
 
   HueSortLevel generateLevel({int size = 5}) {
     // Pick 4 corner colors

@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'switch_task_engine.dart';
-
-part 'switch_task_provider.g.dart';
-
 class SwitchTaskState {
   final SwitchRule rule;
   final SwitchItem item;
@@ -52,9 +49,9 @@ class SwitchTaskState {
     );
   }
 }
+final switchTaskNotifierProvider = NotifierProvider.autoDispose<SwitchTaskNotifier, SwitchTaskState>(SwitchTaskNotifier.new);
 
-@riverpod
-class SwitchTaskNotifier extends _$SwitchTaskNotifier {
+class SwitchTaskNotifier extends AutoDisposeNotifier<SwitchTaskState> {
   final _engine = SwitchTaskEngine();
   Timer? _timer;
 

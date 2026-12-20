@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'symbolic_flanker_engine.dart';
-
-part 'symbolic_flanker_provider.g.dart';
-
 class SymbolicFlankerState {
   final String display;
   final String target;
@@ -43,9 +40,9 @@ class SymbolicFlankerState {
     );
   }
 }
+final symbolicFlankerNotifierProvider = NotifierProvider.autoDispose<SymbolicFlankerNotifier, SymbolicFlankerState>(SymbolicFlankerNotifier.new);
 
-@riverpod
-class SymbolicFlankerNotifier extends _$SymbolicFlankerNotifier {
+class SymbolicFlankerNotifier extends AutoDisposeNotifier<SymbolicFlankerState> {
   final _engine = SymbolicFlankerEngine();
   Timer? _timer;
 

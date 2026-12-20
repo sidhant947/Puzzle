@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'lock_pattern_engine.dart';
-
-part 'lock_pattern_provider.g.dart';
-
 enum LockPatternDotStatus {
   correct, // Bull: Correct dot, correct position
   wrongPosition, // Cow: Correct dot, wrong position
@@ -56,9 +53,9 @@ class LockPatternState {
     );
   }
 }
+final lockPatternNotifierProvider = NotifierProvider.autoDispose<LockPatternNotifier, LockPatternState>(LockPatternNotifier.new);
 
-@riverpod
-class LockPatternNotifier extends _$LockPatternNotifier {
+class LockPatternNotifier extends AutoDisposeNotifier<LockPatternState> {
   final _engine = LockPatternEngine();
 
   @override

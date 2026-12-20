@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
-
-part 'continuous_recognition_provider.g.dart';
-
 class RecognitionCard {
   final int id;
   final IconData icon;
@@ -63,9 +60,9 @@ class ContinuousRecognitionState {
     );
   }
 }
+final continuousRecognitionNotifierProvider = NotifierProvider.autoDispose<ContinuousRecognitionNotifier, ContinuousRecognitionState>(ContinuousRecognitionNotifier.new);
 
-@riverpod
-class ContinuousRecognitionNotifier extends _$ContinuousRecognitionNotifier {
+class ContinuousRecognitionNotifier extends AutoDisposeNotifier<ContinuousRecognitionState> {
   final Random _random = Random();
   Timer? _gameTimer;
 

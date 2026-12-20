@@ -1,10 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'alphabet_sudoku_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'alphabet_sudoku_provider.g.dart';
-
 class AlphabetSudokuState {
   final List<List<int>> initialBoard;
   final List<List<int>> currentBoard;
@@ -42,9 +39,9 @@ class AlphabetSudokuState {
     );
   }
 }
+final alphabetSudokuNotifierProvider = AsyncNotifierProvider.autoDispose<AlphabetSudokuNotifier, AlphabetSudokuState>(AlphabetSudokuNotifier.new);
 
-@riverpod
-class AlphabetSudokuNotifier extends _$AlphabetSudokuNotifier {
+class AlphabetSudokuNotifier extends AutoDisposeAsyncNotifier<AlphabetSudokuState> {
   late AlphabetSudokuEngine _engine;
   static const int defaultSize = 9;
 

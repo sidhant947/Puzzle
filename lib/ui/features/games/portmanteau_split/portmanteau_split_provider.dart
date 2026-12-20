@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'portmanteau_split_engine.dart';
-
-part 'portmanteau_split_provider.g.dart';
-
 class PortmanteauSplitState {
   final PortmanteauPuzzle? puzzle;
   final Set<String> selectedWords;
@@ -39,9 +36,9 @@ class PortmanteauSplitState {
     );
   }
 }
+final portmanteauSplitNotifierProvider = NotifierProvider.autoDispose<PortmanteauSplitNotifier, PortmanteauSplitState>(PortmanteauSplitNotifier.new);
 
-@riverpod
-class PortmanteauSplitNotifier extends _$PortmanteauSplitNotifier {
+class PortmanteauSplitNotifier extends AutoDisposeNotifier<PortmanteauSplitState> {
   final _engine = PortmanteauSplitEngine();
   Timer? _timer;
 

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'target_number_engine.dart';
-
-part 'target_number_provider.g.dart';
-
 class TargetNumberState {
   final List<int> numbers;
   final List<bool> usedIndexes;
@@ -50,9 +47,9 @@ class TargetNumberState {
     );
   }
 }
+final targetNumberNotifierProvider = NotifierProvider.autoDispose<TargetNumberNotifier, TargetNumberState>(TargetNumberNotifier.new);
 
-@riverpod
-class TargetNumberNotifier extends _$TargetNumberNotifier {
+class TargetNumberNotifier extends AutoDisposeNotifier<TargetNumberState> {
   final _engine = TargetNumberEngine();
 
   @override

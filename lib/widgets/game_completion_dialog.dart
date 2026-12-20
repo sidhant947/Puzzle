@@ -68,11 +68,11 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
       for (final game in allGamesMetadata)
         game.id: L10nGameHelpers.getGameTitle(context, game.id),
     };
-    final gameList = ref.read(filteredGamesProvider(
+    final gameList = ref.read(filteredGamesProvider((
       searchQuery: session.searchQuery,
       selectedCategory: session.selectedCategory,
       localizedTitles: localizedTitles,
-    ));
+    )));
     final streaks = ref.read(gameStreakNotifierProvider);
 
     GameMetadata? nextGame;

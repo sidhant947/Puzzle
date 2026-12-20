@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'calculation_sprint_engine.dart';
-
-part 'calculation_sprint_provider.g.dart';
-
 enum SprintStatus { ready, playing, gameOver }
 
 class CalculationSprintState {
@@ -42,9 +39,9 @@ class CalculationSprintState {
     );
   }
 }
+final calculationSprintNotifierProvider = NotifierProvider.autoDispose<CalculationSprintNotifier, CalculationSprintState>(CalculationSprintNotifier.new);
 
-@riverpod
-class CalculationSprintNotifier extends _$CalculationSprintNotifier {
+class CalculationSprintNotifier extends AutoDisposeNotifier<CalculationSprintState> {
   final _engine = CalculationSprintEngine();
   Timer? _timer;
 

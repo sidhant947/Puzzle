@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'missing_operator_engine.dart';
-
-part 'missing_operator_provider.g.dart';
-
 class MissingOperatorState {
   final MissingOperatorProblem? problem;
   final List<String?> userOperators;
@@ -34,9 +31,9 @@ class MissingOperatorState {
     );
   }
 }
+final missingOperatorNotifierProvider = NotifierProvider.autoDispose<MissingOperatorNotifier, MissingOperatorState>(MissingOperatorNotifier.new);
 
-@riverpod
-class MissingOperatorNotifier extends _$MissingOperatorNotifier {
+class MissingOperatorNotifier extends AutoDisposeNotifier<MissingOperatorState> {
   final _engine = MissingOperatorEngine();
 
   @override

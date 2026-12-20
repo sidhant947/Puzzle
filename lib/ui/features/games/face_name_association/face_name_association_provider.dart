@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'face_name_association_engine.dart';
-
-part 'face_name_association_provider.g.dart';
-
 enum FaceNamePhase { study, testing, result }
 
 class FaceNameState {
@@ -44,9 +41,9 @@ class FaceNameState {
     );
   }
 }
+final faceNameAssociationNotifierProvider = NotifierProvider.autoDispose<FaceNameAssociationNotifier, FaceNameState>(FaceNameAssociationNotifier.new);
 
-@riverpod
-class FaceNameAssociationNotifier extends _$FaceNameAssociationNotifier {
+class FaceNameAssociationNotifier extends AutoDisposeNotifier<FaceNameState> {
   final _engine = FaceNameAssociationEngine();
 
   @override

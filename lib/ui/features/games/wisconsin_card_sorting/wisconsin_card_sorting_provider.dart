@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'wisconsin_card_sorting_engine.dart';
-
-part 'wisconsin_card_sorting_provider.g.dart';
-
 class WCSState {
   final List<WCSCard> stimulusCards;
   final WCSCard? currentCard;
@@ -51,9 +48,9 @@ class WCSState {
     );
   }
 }
+final wisconsinCardSortingNotifierProvider = NotifierProvider.autoDispose<WisconsinCardSortingNotifier, WCSState>(WisconsinCardSortingNotifier.new);
 
-@riverpod
-class WisconsinCardSortingNotifier extends _$WisconsinCardSortingNotifier {
+class WisconsinCardSortingNotifier extends AutoDisposeNotifier<WCSState> {
   final _engine = WisconsinCardSortingEngine();
   Timer? _timer;
 

@@ -1,10 +1,7 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'water_sort_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'water_sort_provider.g.dart';
-
 class WaterSortState {
   final List<List<Color>> tubes;
   final int? selectedTubeIndex;
@@ -29,9 +26,9 @@ class WaterSortState {
     );
   }
 }
+final waterSortNotifierProvider = NotifierProvider.autoDispose<WaterSortNotifier, WaterSortState>(WaterSortNotifier.new);
 
-@riverpod
-class WaterSortNotifier extends _$WaterSortNotifier {
+class WaterSortNotifier extends AutoDisposeNotifier<WaterSortState> {
   final WaterSortEngine _engine = WaterSortEngine();
 
   @override

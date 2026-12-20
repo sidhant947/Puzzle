@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'fibonacci_merge_engine.dart';
-
-part 'fibonacci_merge_provider.g.dart';
-
 class FibonacciMergeState {
   final List<Tile> tiles;
   final int score;
@@ -34,9 +31,9 @@ class FibonacciMergeState {
     );
   }
 }
+final fibonacciMergeNotifierProvider = NotifierProvider.autoDispose<FibonacciMergeNotifier, FibonacciMergeState>(FibonacciMergeNotifier.new);
 
-@riverpod
-class FibonacciMergeNotifier extends _$FibonacciMergeNotifier {
+class FibonacciMergeNotifier extends AutoDisposeNotifier<FibonacciMergeState> {
   final _engine = FibonacciMergeEngine();
 
   @override

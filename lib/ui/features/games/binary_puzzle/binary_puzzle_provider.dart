@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'binary_puzzle_engine.dart';
-
-part 'binary_puzzle_provider.g.dart';
-
 class BinaryPuzzleState {
   final BinaryPuzzleBoard board;
   final List<List<int?>> currentGrid;
@@ -34,9 +31,9 @@ class BinaryPuzzleState {
     );
   }
 }
+final binaryPuzzleNotifierProvider = NotifierProvider.autoDispose<BinaryPuzzleNotifier, BinaryPuzzleState>(BinaryPuzzleNotifier.new);
 
-@riverpod
-class BinaryPuzzleNotifier extends _$BinaryPuzzleNotifier {
+class BinaryPuzzleNotifier extends AutoDisposeNotifier<BinaryPuzzleState> {
   final _engine = BinaryPuzzleEngine();
 
   @override

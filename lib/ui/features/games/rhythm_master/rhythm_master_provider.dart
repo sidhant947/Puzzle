@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'rhythm_master_engine.dart';
-
-part 'rhythm_master_provider.g.dart';
-
 class RhythmMasterState {
   final int score;
   final int totalBeats;
@@ -46,9 +43,9 @@ class RhythmMasterState {
     );
   }
 }
+final rhythmMasterNotifierProvider = NotifierProvider.autoDispose<RhythmMasterNotifier, RhythmMasterState>(RhythmMasterNotifier.new);
 
-@riverpod
-class RhythmMasterNotifier extends _$RhythmMasterNotifier {
+class RhythmMasterNotifier extends AutoDisposeNotifier<RhythmMasterState> {
   final _engine = RhythmMasterEngine();
   final int _maxBeats = 20;
 

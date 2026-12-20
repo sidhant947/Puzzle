@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'spoonerism_solver_engine.dart';
-
-part 'spoonerism_solver_provider.g.dart';
-
 class SpoonerismSolverState {
   final String spoonerism;
   final String original;
@@ -42,9 +39,9 @@ class SpoonerismSolverState {
     );
   }
 }
+final spoonerismSolverNotifierProvider = NotifierProvider.autoDispose<SpoonerismSolverNotifier, SpoonerismSolverState>(SpoonerismSolverNotifier.new);
 
-@riverpod
-class SpoonerismSolverNotifier extends _$SpoonerismSolverNotifier {
+class SpoonerismSolverNotifier extends AutoDisposeNotifier<SpoonerismSolverState> {
   final _engine = SpoonerismSolverEngine();
 
   @override

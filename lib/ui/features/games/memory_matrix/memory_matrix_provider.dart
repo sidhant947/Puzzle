@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'memory_matrix_engine.dart';
-
-part 'memory_matrix_provider.g.dart';
-
 enum MemoryMatrixStatus { memorizing, playing, success, failure, completed }
 
 class MemoryMatrixState {
@@ -42,9 +39,9 @@ class MemoryMatrixState {
     );
   }
 }
+final memoryMatrixNotifierProvider = NotifierProvider.autoDispose<MemoryMatrixNotifier, MemoryMatrixState>(MemoryMatrixNotifier.new);
 
-@riverpod
-class MemoryMatrixNotifier extends _$MemoryMatrixNotifier {
+class MemoryMatrixNotifier extends AutoDisposeNotifier<MemoryMatrixState> {
   final _engine = MemoryMatrixEngine();
   Timer? _timer;
 
@@ -88,11 +85,9 @@ class MemoryMatrixNotifier extends _$MemoryMatrixNotifier {
     state = state.copyWith(selectedPattern: newSelected);
 
     if (newSelected.length == state.targetPattern.length) {
-      // Level success
       state = state.copyWith(status: MemoryMatrixStatus.success);
       
       if (state.currentLevel >= 5) {
-        // Daily goal reached
         completeGame();
       } else {
         Future.delayed(const Duration(milliseconds: 1000), () {

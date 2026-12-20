@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'symmetry_span_provider.g.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum SymSpanPhase { showingGrid, showingSymmetry, recalling, result }
 
 class SymmetrySpanState {
@@ -70,9 +67,9 @@ class SymmetrySpanState {
     );
   }
 }
+final symmetrySpanNotifierProvider = NotifierProvider.autoDispose<SymmetrySpanNotifier, SymmetrySpanState>(SymmetrySpanNotifier.new);
 
-@riverpod
-class SymmetrySpanNotifier extends _$SymmetrySpanNotifier {
+class SymmetrySpanNotifier extends AutoDisposeNotifier<SymmetrySpanState> {
   final Random _random = Random();
   Timer? _gameTimer;
   Timer? _phaseTimer;

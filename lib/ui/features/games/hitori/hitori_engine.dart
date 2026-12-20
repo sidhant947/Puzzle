@@ -47,12 +47,17 @@ class HitoriEngine {
         // Change the value to create a duplicate in row or column
         // so that shading this cell becomes mandatory.
         bool duplicateInRow = _random.nextBool();
-        if (duplicateInRow) {
-          int otherC = (c + 1 + _random.nextInt(size - 1)) % size;
-          grid[r][c] = grid[r][otherC];
-        } else {
-          int otherR = (r + 1 + _random.nextInt(size - 1)) % size;
-          grid[r][c] = grid[otherR][c];
+        final candidates = duplicateInRow
+            ? [
+                for (int x = 0; x < size; x++)
+                  if (x != c && !solution[r][x]) grid[r][x],
+              ]
+            : [
+                for (int y = 0; y < size; y++)
+                  if (y != r && !solution[y][c]) grid[y][c],
+              ];
+        if (candidates.isNotEmpty) {
+          grid[r][c] = candidates[_random.nextInt(candidates.length)];
         }
       }
     }

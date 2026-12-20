@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'matrix_reasoning_engine.dart';
-
-part 'matrix_reasoning_provider.g.dart';
-
 class MatrixReasoningState {
   final MatrixReasoningPuzzle? puzzle;
   final int score;
@@ -48,9 +45,9 @@ class MatrixReasoningState {
     );
   }
 }
+final matrixReasoningNotifierProvider = NotifierProvider.autoDispose<MatrixReasoningNotifier, MatrixReasoningState>(MatrixReasoningNotifier.new);
 
-@riverpod
-class MatrixReasoningNotifier extends _$MatrixReasoningNotifier {
+class MatrixReasoningNotifier extends AutoDisposeNotifier<MatrixReasoningState> {
   final _engine = MatrixReasoningEngine();
   Timer? _timer;
 

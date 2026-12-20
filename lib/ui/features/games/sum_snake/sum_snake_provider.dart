@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sum_snake_engine.dart';
-
-part 'sum_snake_provider.g.dart';
-
 class SumSnakeState {
   final List<List<int>> grid;
   final List<Point<int>> currentPath;
@@ -43,9 +40,9 @@ class SumSnakeState {
     );
   }
 }
+final sumSnakeNotifierProvider = NotifierProvider.autoDispose<SumSnakeNotifier, SumSnakeState>(SumSnakeNotifier.new);
 
-@riverpod
-class SumSnakeNotifier extends _$SumSnakeNotifier {
+class SumSnakeNotifier extends AutoDisposeNotifier<SumSnakeState> {
   final _engine = SumSnakeEngine();
 
   @override

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'block_escape_engine.dart';
-
-part 'block_escape_provider.g.dart';
-
 class BlockEscapeState {
   final List<Block> blocks;
   final bool isSolved;
@@ -26,9 +23,9 @@ class BlockEscapeState {
     );
   }
 }
+final blockEscapeNotifierProvider = NotifierProvider.autoDispose<BlockEscapeNotifier, BlockEscapeState>(BlockEscapeNotifier.new);
 
-@riverpod
-class BlockEscapeNotifier extends _$BlockEscapeNotifier {
+class BlockEscapeNotifier extends AutoDisposeNotifier<BlockEscapeState> {
   final _engine = BlockEscapeEngine();
 
   @override

@@ -33,9 +33,7 @@ class _ColorFloodScreenState extends ConsumerState<ColorFloodScreen> {
       barrierDismissible: false,
       builder: (context) => GameCompletionDialog(
         title: isVictory ? l10n.winFloodSuccess : l10n.loseDryLand,
-        message: isVictory 
-            ? l10n.winFloodSuccess 
-            : l10n.loseDryLand,
+        message: isVictory ? l10n.winFloodSuccess : l10n.loseDryLand,
         isVictory: isVictory,
         onHome: () {
           Navigator.of(context).pop();

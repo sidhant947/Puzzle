@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'face_trait_association_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'face_trait_association_provider.g.dart';
-
 enum GamePhase { study, test, result }
 
 class FaceTraitAssociationState {
@@ -49,9 +46,9 @@ class FaceTraitAssociationState {
     );
   }
 }
+final faceTraitAssociationNotifierProvider = NotifierProvider.autoDispose<FaceTraitAssociationNotifier, FaceTraitAssociationState>(FaceTraitAssociationNotifier.new);
 
-@riverpod
-class FaceTraitAssociationNotifier extends _$FaceTraitAssociationNotifier {
+class FaceTraitAssociationNotifier extends AutoDisposeNotifier<FaceTraitAssociationState> {
   final _engine = FaceTraitAssociationEngine();
 
   @override

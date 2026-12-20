@@ -1,11 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'interlock_puzzle_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'interlock_puzzle_provider.g.dart';
-
 class InterlockPuzzleState {
   final IList<int> shapeA;
   final IList<int> shapeB;
@@ -45,9 +42,9 @@ class InterlockPuzzleState {
     );
   }
 }
+final interlockPuzzleNotifierProvider = NotifierProvider.autoDispose<InterlockPuzzleNotifier, InterlockPuzzleState>(InterlockPuzzleNotifier.new);
 
-@riverpod
-class InterlockPuzzleNotifier extends _$InterlockPuzzleNotifier {
+class InterlockPuzzleNotifier extends AutoDisposeNotifier<InterlockPuzzleState> {
   @override
   InterlockPuzzleState build() {
     return InterlockPuzzleState(isLoading: true);

@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'cryptogram_engine.dart';
-
-part 'cryptogram_provider.g.dart';
-
 class CryptogramState {
   final String originalQuote;
   final String encodedQuote;
@@ -42,9 +39,9 @@ class CryptogramState {
     );
   }
 }
+final cryptogramNotifierProvider = NotifierProvider.autoDispose<CryptogramNotifier, CryptogramState>(CryptogramNotifier.new);
 
-@riverpod
-class CryptogramNotifier extends _$CryptogramNotifier {
+class CryptogramNotifier extends AutoDisposeNotifier<CryptogramState> {
   final _engine = CryptogramEngine();
 
   @override

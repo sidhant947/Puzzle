@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'box_completion_engine.dart';
-
-part 'box_completion_provider.g.dart';
-
 class BoxCompletionState {
   final BoxCompletionPuzzle? currentPuzzle;
   final int score;
@@ -48,9 +45,9 @@ class BoxCompletionState {
     );
   }
 }
+final boxCompletionNotifierProvider = NotifierProvider.autoDispose<BoxCompletionNotifier, BoxCompletionState>(BoxCompletionNotifier.new);
 
-@riverpod
-class BoxCompletionNotifier extends _$BoxCompletionNotifier {
+class BoxCompletionNotifier extends AutoDisposeNotifier<BoxCompletionState> {
   final _engine = BoxCompletionEngine();
   Timer? _timer;
 

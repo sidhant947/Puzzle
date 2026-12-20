@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'distractor_matrix_engine.dart';
-
-part 'distractor_matrix_provider.g.dart';
-
 enum DistractorMatrixStatus {
   memorizing,
   distractor,
@@ -61,9 +58,9 @@ class DistractorMatrixState {
     );
   }
 }
+final distractorMatrixNotifierProvider = NotifierProvider.autoDispose<DistractorMatrixNotifier, DistractorMatrixState>(DistractorMatrixNotifier.new);
 
-@riverpod
-class DistractorMatrixNotifier extends _$DistractorMatrixNotifier {
+class DistractorMatrixNotifier extends AutoDisposeNotifier<DistractorMatrixState> {
   final _engine = DistractorMatrixEngine();
   Timer? _timer;
 

@@ -1,9 +1,6 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'paper_folding_engine.dart';
-
-part 'paper_folding_provider.g.dart';
-
 class PaperFoldingState {
   final List<FoldType> folds;
   final Point<int> punch;
@@ -43,9 +40,9 @@ class PaperFoldingState {
     );
   }
 }
+final paperFoldingNotifierProvider = NotifierProvider.autoDispose<PaperFoldingNotifier, PaperFoldingState>(PaperFoldingNotifier.new);
 
-@riverpod
-class PaperFoldingNotifier extends _$PaperFoldingNotifier {
+class PaperFoldingNotifier extends AutoDisposeNotifier<PaperFoldingState> {
   final _engine = PaperFoldingEngine();
 
   @override

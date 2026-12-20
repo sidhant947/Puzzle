@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'hue_sort_engine.dart';
-
-part 'hue_sort_provider.g.dart';
-
 class HueSortState {
   final HueSortLevel level;
   final List<Color> currentColors;
@@ -44,9 +41,9 @@ class HueSortState {
     return count;
   }
 }
+final hueSortNotifierProvider = NotifierProvider.autoDispose<HueSortNotifier, HueSortState>(HueSortNotifier.new);
 
-@riverpod
-class HueSortNotifier extends _$HueSortNotifier {
+class HueSortNotifier extends AutoDisposeNotifier<HueSortState> {
   final _engine = HueSortEngine();
 
   @override

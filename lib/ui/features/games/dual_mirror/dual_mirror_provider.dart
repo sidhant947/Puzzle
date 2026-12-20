@@ -1,10 +1,7 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'dual_mirror_engine.dart';
-
-part 'dual_mirror_provider.g.dart';
-
 class DualMirrorState {
   final DualMirrorLevel? currentLevel;
   final Point<int> pos1;
@@ -36,9 +33,9 @@ class DualMirrorState {
     );
   }
 }
+final dualMirrorNotifierProvider = NotifierProvider.autoDispose<DualMirrorNotifier, DualMirrorState>(DualMirrorNotifier.new);
 
-@riverpod
-class DualMirrorNotifier extends _$DualMirrorNotifier {
+class DualMirrorNotifier extends AutoDisposeNotifier<DualMirrorState> {
   final _engine = DualMirrorEngine();
 
   @override

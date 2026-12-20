@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'tower_of_london_engine.dart';
-
-part 'tower_of_london_provider.g.dart';
-
 class TowerOfLondonState {
   final List<List<int>> currentConfig;
   final List<List<int>> targetConfig;
@@ -46,9 +43,9 @@ class TowerOfLondonState {
     );
   }
 }
+final towerOfLondonNotifierProvider = NotifierProvider.autoDispose<TowerOfLondonNotifier, TowerOfLondonState>(TowerOfLondonNotifier.new);
 
-@riverpod
-class TowerOfLondonNotifier extends _$TowerOfLondonNotifier {
+class TowerOfLondonNotifier extends AutoDisposeNotifier<TowerOfLondonState> {
   final _engine = TowerOfLondonEngine();
 
   @override

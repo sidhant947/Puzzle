@@ -1,10 +1,7 @@
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'kakuro_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'kakuro_provider.g.dart';
-
 class KakuroState {
   final KakuroLevel level;
   final Map<Point<int>, int?> currentValues; // key: white cell (c, r)
@@ -36,9 +33,9 @@ class KakuroState {
     );
   }
 }
+final kakuroNotifierProvider = NotifierProvider.autoDispose<KakuroNotifier, KakuroState>(KakuroNotifier.new);
 
-@riverpod
-class KakuroNotifier extends _$KakuroNotifier {
+class KakuroNotifier extends AutoDisposeNotifier<KakuroState> {
   final _engine = KakuroEngine();
 
   @override

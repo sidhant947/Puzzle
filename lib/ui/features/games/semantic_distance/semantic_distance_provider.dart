@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'semantic_distance_engine.dart';
-
-part 'semantic_distance_provider.g.dart';
-
 class SemanticDistanceGuess {
   final String word;
   final double distance;
@@ -51,9 +48,9 @@ class SemanticDistanceState {
     );
   }
 }
+final semanticDistanceNotifierProvider = NotifierProvider.autoDispose<SemanticDistanceNotifier, SemanticDistanceState>(SemanticDistanceNotifier.new);
 
-@riverpod
-class SemanticDistanceNotifier extends _$SemanticDistanceNotifier {
+class SemanticDistanceNotifier extends AutoDisposeNotifier<SemanticDistanceState> {
   final _engine = SemanticDistanceEngine();
   Timer? _timer;
 

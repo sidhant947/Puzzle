@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'definition_dash_engine.dart';
-
-part 'definition_dash_provider.g.dart';
-
 class DefinitionDashState {
   final DefinitionDashPuzzle? puzzle;
   final bool isGameOver;
@@ -31,9 +28,9 @@ class DefinitionDashState {
     );
   }
 }
+final definitionDashNotifierProvider = NotifierProvider.autoDispose<DefinitionDashNotifier, DefinitionDashState>(DefinitionDashNotifier.new);
 
-@riverpod
-class DefinitionDashNotifier extends _$DefinitionDashNotifier {
+class DefinitionDashNotifier extends AutoDisposeNotifier<DefinitionDashState> {
   final _engine = DefinitionDashEngine();
 
   @override

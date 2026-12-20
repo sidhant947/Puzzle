@@ -1,11 +1,8 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'multiple_object_tracking_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'multiple_object_tracking_provider.g.dart';
-
 enum MOTPhase { initial, highlight, moving, selection, result }
 
 class MOTState {
@@ -35,9 +32,9 @@ class MOTState {
     );
   }
 }
+final mOTNotifierProvider = NotifierProvider.autoDispose<MOTNotifier, MOTState>(MOTNotifier.new);
 
-@riverpod
-class MOTNotifier extends _$MOTNotifier {
+class MOTNotifier extends AutoDisposeNotifier<MOTState> {
   final _engine = MultipleObjectTrackingEngine();
   Timer? _gameTimer;
 

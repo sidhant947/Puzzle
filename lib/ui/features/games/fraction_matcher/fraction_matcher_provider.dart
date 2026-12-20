@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'fraction_matcher_engine.dart';
-
-part 'fraction_matcher_provider.g.dart';
-
 class FractionMatcherState {
   final FractionMatcherLevel? currentLevel;
   final int score;
@@ -40,9 +37,9 @@ class FractionMatcherState {
     );
   }
 }
+final fractionMatcherNotifierProvider = NotifierProvider.autoDispose<FractionMatcherNotifier, FractionMatcherState>(FractionMatcherNotifier.new);
 
-@riverpod
-class FractionMatcherNotifier extends _$FractionMatcherNotifier {
+class FractionMatcherNotifier extends AutoDisposeNotifier<FractionMatcherState> {
   final _engine = FractionMatcherEngine();
   Timer? _timer;
 

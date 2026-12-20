@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'pixel_mimic_engine.dart';
-
-part 'pixel_mimic_provider.g.dart';
-
 class PixelMimicState {
   final List<List<int>> targetGrid;
   final List<List<int>> userGrid;
@@ -43,9 +40,9 @@ class PixelMimicState {
     );
   }
 }
+final pixelMimicNotifierProvider = NotifierProvider.autoDispose<PixelMimicNotifier, PixelMimicState>(PixelMimicNotifier.new);
 
-@riverpod
-class PixelMimicNotifier extends _$PixelMimicNotifier {
+class PixelMimicNotifier extends AutoDisposeNotifier<PixelMimicState> {
   final _engine = PixelMimicEngine();
   Timer? _timer;
 

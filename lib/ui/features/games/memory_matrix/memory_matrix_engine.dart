@@ -51,12 +51,13 @@ class MemoryMatrixEngine {
     );
   }
 
-  Set<int> generatePattern(int size, int tileCount) {
+  Set<int> generatePattern(int size, int tileCount, {Random? random}) {
+    final rng = random ?? _random;
     final Set<int> pattern = {};
     final int maxIndex = size * size;
     
     while (pattern.length < tileCount) {
-      pattern.add(_random.nextInt(maxIndex));
+      pattern.add(rng.nextInt(maxIndex));
     }
     
     return pattern;

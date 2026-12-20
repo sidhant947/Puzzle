@@ -16,7 +16,8 @@ class TangleEdge {
 }
 
 class TangleFixEngine {
-  final Random _random = Random();
+  final Random _random;
+  TangleFixEngine({Random? random}) : _random = random ?? Random();
 
   List<TangleNode> generateNodes(Size bounds, int count) {
     List<TangleNode> nodes = [];

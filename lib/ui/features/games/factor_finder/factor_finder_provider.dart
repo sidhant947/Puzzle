@@ -1,10 +1,7 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'factor_finder_engine.dart';
-
-part 'factor_finder_provider.g.dart';
-
 class FactorFinderState {
   final FactorFinderLevel? currentLevel;
   final int score;
@@ -44,9 +41,9 @@ class FactorFinderState {
     );
   }
 }
+final factorFinderNotifierProvider = NotifierProvider.autoDispose<FactorFinderNotifier, FactorFinderState>(FactorFinderNotifier.new);
 
-@riverpod
-class FactorFinderNotifier extends _$FactorFinderNotifier {
+class FactorFinderNotifier extends AutoDisposeNotifier<FactorFinderState> {
   final _engine = FactorFinderEngine();
   Timer? _timer;
 

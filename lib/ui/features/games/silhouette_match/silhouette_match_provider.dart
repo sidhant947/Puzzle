@@ -1,8 +1,5 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'silhouette_match_engine.dart';
-
-part 'silhouette_match_provider.g.dart';
-
 class SilhouetteMatchState {
   final List<ProjectedCube> target;
   final List<List<ProjectedCube>> options;
@@ -42,9 +39,9 @@ class SilhouetteMatchState {
     );
   }
 }
+final silhouetteMatchNotifierProvider = NotifierProvider.autoDispose<SilhouetteMatchNotifier, SilhouetteMatchState>(SilhouetteMatchNotifier.new);
 
-@riverpod
-class SilhouetteMatchNotifier extends _$SilhouetteMatchNotifier {
+class SilhouetteMatchNotifier extends AutoDisposeNotifier<SilhouetteMatchState> {
   final _engine = SilhouetteMatchEngine();
 
   @override

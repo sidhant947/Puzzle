@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'quick_math_engine.dart';
-
-part 'quick_math_provider.g.dart';
-
 class QuickMathState {
   final MathProblem currentProblem;
   final String currentInput;
@@ -43,9 +40,9 @@ class QuickMathState {
     );
   }
 }
+final quickMathNotifierProvider = NotifierProvider.autoDispose<QuickMathNotifier, QuickMathState>(QuickMathNotifier.new);
 
-@riverpod
-class QuickMathNotifier extends _$QuickMathNotifier {
+class QuickMathNotifier extends AutoDisposeNotifier<QuickMathState> {
   final _engine = QuickMathEngine();
   Timer? _timer;
 

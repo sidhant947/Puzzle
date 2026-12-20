@@ -4,27 +4,35 @@ class SudokuEngine {
   static const int size = 9;
   static const int boxSize = 3;
 
+  final Random _random;
+  SudokuEngine({Random? random}) : _random = random ?? Random();
+
   List<List<int>> generateBoard() {
     List<List<int>> board = List.generate(size, (_) => List.filled(size, 0));
     _fillBoard(board);
     return board;
   }
 
-  static List<List<int>> generateFullBoard([dynamic _]) {
+  static List<List<int>> generateFullBoard([dynamic seed]) {
+    if (seed is int) {
+      return SudokuEngine(random: Random(seed)).generateBoard();
+    }
     return SudokuEngine().generateBoard();
   }
 
   static List<List<int>> generateInitialPuzzle(Map<String, dynamic> params) {
     final solved = params['solved'] as List<List<int>>;
     final clues = params['clues'] as int;
-    return SudokuEngine().createPuzzle(solved, clues);
+    final seed = params['seed'] as int?;
+    return SudokuEngine(random: seed != null ? Random(seed) : null)
+        .createPuzzle(solved, clues);
   }
 
   bool _fillBoard(List<List<int>> board) {
     for (int row = 0; row < size; row++) {
       for (int col = 0; col < size; col++) {
         if (board[row][col] == 0) {
-          List<int> numbers = List.generate(size, (i) => i + 1)..shuffle();
+          List<int> numbers = List.generate(size, (i) => i + 1)..shuffle(_random);
           for (int num in numbers) {
             if (_isValid(board, row, col, num)) {
               board[row][col] = num;
@@ -69,14 +77,13 @@ class SudokuEngine {
     int toRemove = totalCells - clues;
     toRemove = toRemove.clamp(0, totalCells - 17);
 
-    Random random = Random();
     List<List<int>> candidates = [];
     for (int r = 0; r < size; r++) {
       for (int c = 0; c < size; c++) {
         candidates.add([r, c]);
       }
     }
-    candidates.shuffle(random);
+    candidates.shuffle(_random);
 
     int removed = 0;
     for (var candidate in candidates) {

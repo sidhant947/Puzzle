@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'shadow_pivot_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'shadow_pivot_provider.g.dart';
-
 class ShadowPivotState {
   final List<List<List<bool>>> grid3D;
   final LightDirection lightDirection;
@@ -55,9 +52,9 @@ class ShadowPivotState {
     );
   }
 }
+final shadowPivotNotifierProvider = NotifierProvider.autoDispose<ShadowPivotNotifier, ShadowPivotState>(ShadowPivotNotifier.new);
 
-@riverpod
-class ShadowPivotNotifier extends _$ShadowPivotNotifier {
+class ShadowPivotNotifier extends AutoDisposeNotifier<ShadowPivotState> {
   final _engine = ShadowPivotEngine();
 
   @override

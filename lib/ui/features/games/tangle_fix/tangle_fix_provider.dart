@@ -1,10 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:puzzle/utils/haptic_feedback.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'tangle_fix_engine.dart';
-
-part 'tangle_fix_provider.g.dart';
-
 class TangleFixState {
   final List<TangleNode> nodes;
   final List<TangleEdge> edges;
@@ -41,9 +38,9 @@ class TangleFixState {
     );
   }
 }
+final tangleFixNotifierProvider = NotifierProvider.autoDispose<TangleFixNotifier, TangleFixState>(TangleFixNotifier.new);
 
-@riverpod
-class TangleFixNotifier extends _$TangleFixNotifier {
+class TangleFixNotifier extends AutoDisposeNotifier<TangleFixState> {
   final _engine = TangleFixEngine();
   static const int defaultNodeCount = 8;
 

@@ -1,19 +1,18 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/models/user_data.dart';
 import '../data/models/game_streak.dart';
 import '../data/repositories/user_repository.dart';
 
-part 'user_providers.g.dart';
-
-@Riverpod(keepAlive: true)
-UserRepository userRepository(UserRepositoryRef ref) {
+final userRepositoryProvider = Provider<UserRepository>((ref) {
   return UserRepository();
-}
+});
 
-@Riverpod(keepAlive: true)
-class UserDataNotifier extends _$UserDataNotifier {
+final userDataNotifierProvider =
+    NotifierProvider<UserDataNotifier, UserData>(UserDataNotifier.new);
+
+class UserDataNotifier extends Notifier<UserData> {
   @override
   UserData build() {
     return ref.read(userRepositoryProvider).getUserData();
@@ -130,8 +129,12 @@ class UserDataNotifier extends _$UserDataNotifier {
   }
 }
 
-@Riverpod(keepAlive: true)
-class GameStreakNotifier extends _$GameStreakNotifier {
+final gameStreakNotifierProvider =
+    NotifierProvider<GameStreakNotifier, Map<String, GameStreak>>(
+  GameStreakNotifier.new,
+);
+
+class GameStreakNotifier extends Notifier<Map<String, GameStreak>> {
   @override
   Map<String, GameStreak> build() {
     final streaks = ref.read(userRepositoryProvider).getAllGameStreaks();

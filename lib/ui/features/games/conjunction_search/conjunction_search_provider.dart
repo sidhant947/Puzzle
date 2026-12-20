@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'conjunction_search_engine.dart';
 import '../../../../providers/user_providers.dart';
-
-part 'conjunction_search_provider.g.dart';
-
 class ConjunctionSearchState {
   final List<SearchItem> items;
   final SearchItem target;
@@ -43,9 +40,9 @@ class ConjunctionSearchState {
     );
   }
 }
+final conjunctionSearchNotifierProvider = NotifierProvider.autoDispose<ConjunctionSearchNotifier, ConjunctionSearchState>(ConjunctionSearchNotifier.new);
 
-@riverpod
-class ConjunctionSearchNotifier extends _$ConjunctionSearchNotifier {
+class ConjunctionSearchNotifier extends AutoDisposeNotifier<ConjunctionSearchState> {
   final ConjunctionSearchEngine _engine = ConjunctionSearchEngine();
   static const int maxRounds = 5;
 

@@ -143,19 +143,23 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
               borderRadius: BorderRadius.circular(DesignSystem.radiusMD - 4),
             ),
             child: AspectRatio(
-              aspectRatio: MinesweeperNotifier.cols / MinesweeperNotifier.rows,
+              aspectRatio: (state.board.isEmpty ? 8 : state.board.first.length) /
+                  (state.board.isEmpty ? 10 : state.board.length),
               child: GridView.builder(
                 padding: const EdgeInsets.all(6),
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: MinesweeperNotifier.cols,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: state.board.isEmpty ? 8 : state.board.first.length,
                   crossAxisSpacing: 3,
                   mainAxisSpacing: 3,
                 ),
-                itemCount: MinesweeperNotifier.rows * MinesweeperNotifier.cols,
+                itemCount: state.board.isEmpty
+                    ? 0
+                    : state.board.length * state.board.first.length,
                 itemBuilder: (context, index) {
-                  final r = index ~/ MinesweeperNotifier.cols;
-                  final c = index % MinesweeperNotifier.cols;
+                  final cols = state.board.first.length;
+                  final r = index ~/ cols;
+                  final c = index % cols;
                   return RepaintBoundary(
                     child: MinesweeperCellWidget(row: r, col: c, isFlagMode: _isFlagMode),
                   );

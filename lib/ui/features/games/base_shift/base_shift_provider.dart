@@ -1,9 +1,6 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
 import 'base_shift_engine.dart';
-
-part 'base_shift_provider.g.dart';
-
 class BaseShiftState {
   final BaseShiftLevel? currentLevel;
   final int score;
@@ -35,9 +32,9 @@ class BaseShiftState {
     );
   }
 }
+final baseShiftNotifierProvider = NotifierProvider.autoDispose<BaseShiftNotifier, BaseShiftState>(BaseShiftNotifier.new);
 
-@riverpod
-class BaseShiftNotifier extends _$BaseShiftNotifier {
+class BaseShiftNotifier extends AutoDisposeNotifier<BaseShiftState> {
   final _engine = BaseShiftEngine();
 
   @override
