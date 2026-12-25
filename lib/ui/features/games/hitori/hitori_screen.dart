@@ -135,7 +135,7 @@ class _HitoriScreenState extends ConsumerState<HitoriScreen> {
       case HitoriMark.keep:
         background = colorScheme.surface;
       case HitoriMark.unknown:
-        background = colorScheme.surfaceContainerHighest;
+        background = Color.lerp(colorScheme.surface, colorScheme.onSurface, 0.22)!;
     }
 
     return GestureDetector(
@@ -146,7 +146,7 @@ class _HitoriScreenState extends ConsumerState<HitoriScreen> {
         decoration: BoxDecoration(
           color: background,
           border: Border.all(
-            color: colorScheme.outline.withValues(alpha: 0.3),
+            color: colorScheme.onSurface.withValues(alpha: 0.25),
             width: 0.5,
           ),
         ),
